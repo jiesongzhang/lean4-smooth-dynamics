@@ -58,3 +58,78 @@ example {u v : ℕ → ℝ} (hu : GrowthTransport.HasRate u (-2))
     ¬ ∀ᶠ n in Filter.atTop, v n ≤ C * u n := by
   intro h
   exact (by norm_num : ¬ (-1 : ℝ) ≤ -2) (hv.le_of_bounded hu hC h)
+
+/-- The linear saddle with multipliers 1/2 and 2 has a stable graph through zero. -/
+example : ∃ g : ℝ → ℝ, LipschitzWith (1 / 2) g ∧ ∀ z : ℝ × ℝ,
+    Filter.Tendsto (fun n : ℕ ↦ (fun p : ℝ × ℝ ↦ (p.1 / 2, 2 * p.2))^[n] z)
+      Filter.atTop (𝓝 0) ↔ z.2 = g z.1 := by
+  let F (p : ℝ × ℝ) := (p.1 / 2, 2 * p.2)
+  have h : StableGraph.IsCrossContracting F (1 / 2) := by
+    refine ⟨by norm_num, fun z w ↦ ?_, fun z w ↦ ?_, fun s u ↦ ⟨u / 2, ?_⟩⟩
+    · simp only [F, Prod.dist_eq, Real.dist_eq, ← sub_div, abs_div]
+      norm_num
+      rw [div_eq_mul_inv, mul_comm, one_div]
+      exact mul_le_mul_of_nonneg_left (le_max_left _ _) (by norm_num)
+    · refine le_trans ?_ (mul_le_mul_of_nonneg_left (le_max_right _ _) (by positivity))
+      simp only [F, Real.dist_eq, ← mul_sub, abs_mul]
+      norm_num
+      ring_nf
+      exact le_rfl
+    · simp only [F]
+      ring
+  exact h.exists_stableGraph (w := 0) (by simp [Function.IsFixedPt, F])
+
+/-- At a periodic point the derivative of the double period is the square. -/
+example {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {f : E → E}
+    (hf : Differentiable ℝ f) {x : E} {n : ℕ} (hx : f^[n] x = x) :
+    fderiv ℝ f^[n + n] x = (fderiv ℝ f^[n] x).comp (fderiv ℝ f^[n] x) := by
+  rw [DerivativeCocycle.fderiv_iterate_add hf, hx]
+
+section
+open Subordinate ConditionalCylinder ConditionalPlaques
+
+variable {X : Type*} [MeasurableSpace X] [StandardBorelSpace X]
+    {μ : Measure X} [IsFiniteMeasure μ] {T : X ≃ X}
+
+/-- A past name satisfies the two-step mass rule without a generator assumption. -/
+example (hT : MeasurePreserving T μ μ) (hi : Measurable T.symm)
+    {a : X → Bool} (ha : Measurable a) :
+    ∀ᵐ x ∂μ, mass μ T (past T a) x 2 =
+      mass μ T (past T a) x 1 * mass μ T (past T a) (T x) 1 := by
+  filter_upwards [ae_add hT (measurable_past hi ha) (increasing T a)] with x hx
+  exact hx 1 1
+
+/-- A single conull set suffices for every radius at the moving center. -/
+example [MetricSpace X] [OpensMeasurableSpace X] (hT : MeasurePreserving T μ μ)
+    {a : X → Bool} (ha : Measurable a) :
+    ∀ᵐ x ∂μ, ∀ r : ℝ, law μ (a ∘ T) x (T ⁻¹' ball (T x) r) =
+      law μ a (T x) (ball (T x) r) := by
+  filter_upwards [ConditionalTransport.ae_map_law hT ha] with x hx r
+  rw [← Measure.map_apply hT.measurable measurableSet_ball, hx]
+
+/-- The compact construction supplies subordinate names at rate 1/2. -/
+example [MetricSpace X] [CompactSpace X] [BorelSpace X] (hT : Measurable T)
+    (hi : MeasurePreserving T.symm μ μ) (hc : ContractsPast T 1 (1 / 2)) :
+    ∃ k : ℕ, ∃ a : X → Fin k → Bool, LocallySubordinate μ T 1 (1 / 2) (past T a) := by
+  obtain ⟨k, a, _, _, _, _, hs⟩ := exists_subordinate hT hi zero_lt_one
+    (by norm_num : (0 : ℝ) < 1 / 2) (by norm_num) hc
+  exact ⟨k, a, hs⟩
+
+/-- A mass decay rate of 1 at radius decay rate 2 yields local dimension 1/2
+also after restricting to any ball of positive radius. -/
+example [MetricSpace X] [OpensMeasurableSpace X] {x : X} {r : ℕ → ℝ} {R : ℝ} (hR : 0 < R)
+    (hr : GrowthTransport.HasRate r (-2))
+    (hm : GrowthTransport.HasRate (fun n ↦ μ.real (ball x (r n))) (-1)) :
+    LocalDimension.HasLocalDimension (μ.restrict (ball x R)) x (1 / 2) :=
+  (EntropyDimension.localDimension_of_rates (by norm_num : (0 : ℝ) < 2) hr hm).restrict
+    (ball_mem_nhds x hR)
+
+end
+
+open PesinBlocks in
+/-- The lower radius estimate applies to backward iterates with the same loss. -/
+example {X : Type*} [MeasurableSpace X] {T : X ≃ᵐ X} {c : X → ℝ} {ε : ℝ} {x : X}
+    (hx : Regular T c ε x) (hε : 0 ≤ ε) (n : ℕ) :
+    radius T c ε x * Real.exp (-ε * n) ≤ radius T c ε (T.symm^[n] x) := by
+  simpa only [orbit_neg_natCast, Int.cast_neg, Int.cast_natCast, abs_neg, Nat.abs_cast] using
+    (hx.radius_bounds hε (-n)).1

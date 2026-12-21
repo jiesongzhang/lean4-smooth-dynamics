@@ -1,0 +1,16 @@
+name = "smoothDynamicsErgodicTests"
+defaultTargets = ["SmoothDynamicsErgodic"]
+
+[[require]]
+name = "smoothDynamics"
+path = ".."
+
+[[require]]
+name = "ErgodicTheory"
+git = "https://github.com/marcmorningstar/lean4-ergodic-theory.git"
+rev = "ae16fa3851e3ff46b64d05e3a2639662ece39863"
+
+[[lean_lib]]
+name = "SmoothDynamicsErgodic"
+srcDir = ".."
+moreLeanArgs = ["-Dweak.linter.mathlibStandardSet=true", "-DwarningAsError=true"]

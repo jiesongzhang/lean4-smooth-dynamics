@@ -22,9 +22,15 @@ run_cmd do
       unless [`propext, `Classical.choice, `Quot.sound].contains ax do
         throwError "Unexpected axiom {ax} in {decl} ({mod})"
     n := n + 1
-  for mod in [`SmoothDynamics.FastLeaves, `SmoothDynamics.QuotientFlags,
-      `SmoothDynamics.ConditionalPlaques, `SmoothDynamics.BallVolume,
-      `SmoothDynamics.GraphDimension, `SmoothDynamics.GrowthTransport] do
+  for mod in [`SmoothDynamics.BallVolume, `SmoothDynamics.BoundaryClearance,
+      `SmoothDynamics.ConditionalCylinder, `SmoothDynamics.ConditionalPlaques,
+      `SmoothDynamics.ConditionalTower, `SmoothDynamics.ConditionalTransport,
+      `SmoothDynamics.DerivativeCocycle, `SmoothDynamics.EntropyDimension,
+      `SmoothDynamics.FastLeaves, `SmoothDynamics.GraphDimension,
+      `SmoothDynamics.GrowthTransport, `SmoothDynamics.InfoLimit,
+      `SmoothDynamics.LocalDimension, `SmoothDynamics.PesinBlocks,
+      `SmoothDynamics.QuotientFlags, `SmoothDynamics.StableGraph,
+      `SmoothDynamics.Subordinate] do
     unless byModule.contains mod do throwError "No declarations audited for {mod}"
     logInfo m!"{mod}: {byModule.getD mod 0} declarations"
   logInfo m!"Axiom audit passed for {n} declarations (including generated constants)."
