@@ -1,8 +1,7 @@
 # Smooth dynamics in Lean 4
 
 This library collects lemmas for smooth dynamics that can be used independently of any
-one paper. It uses Lean 4.36.0 and mathlib v4.36.0. The only direct package dependency is
-mathlib. [中文说明](README.zh.md)
+one paper. It uses Lean 4.36.0 and mathlib v4.36.0. The core library depends directly on mathlib alone. The optional conditional entropy module also uses [lean4-ergodic-theory](https://github.com/marcmorningstar/lean4-ergodic-theory). [中文说明](README.zh.md)
 
 ## Build and verify
 
@@ -17,7 +16,7 @@ lake env lean -DwarningAsError=true test/Axioms.lean
 ```
 
 The examples test the identity dynamics, the diagonal section, conditioning on singleton
-fibers and comparisons of negative rates. The audit checks declarations by source module,
+fibers, a linear saddle, periodic derivatives, conditional cylinder masses and local dimension. The audit checks declarations by source module,
 including compiler-generated declarations. It allows only `propext`, `Classical.choice` and
 `Quot.sound`. Explicit hypotheses in theorem statements still have to be proved in an application.
 
@@ -55,7 +54,51 @@ name = "smoothDynamics"
 path = "../lean4-smooth-dynamics"
 ```
 
-## Results
+## Partitions, rates and stable graphs
+
+| Module | Entry points | What is proved |
+|---|---|---|
+| [BoundaryClearance](SmoothDynamics/BoundaryClearance.lean) | `ae_summable_layers`, `exists_fine_label` | Integrating over radii gives summable boundary layers. Compactness and a finite invariant measure give arbitrarily fine finite observations with all-time clearance. |
+| [Subordinate](SmoothDynamics/Subordinate.lean) | `refinement`, `generating_of_injOn`, `exists_subordinate` | The next past refinement adds one symbol. Separation on a conull set gives generation. Under local uniform backward contraction, past atoms contain relative neighborhoods in the contracting sets and lie in those sets. |
+| [DerivativeCocycle](SmoothDynamics/DerivativeCocycle.lean) | `fderiv_semiconj`, `map_ker_eq`, `map_eq_of_growth_fst` | Derivative iterates intertwine and transport vertical kernels. For a product projection the two-sided growth estimates follow from the projection, given the regular splittings. |
+| [ConditionalTower](SmoothDynamics/ConditionalTower.lean) | `ae_bind_condExpKernel`, `ae_restrict_fiber` | Disintegration through nested labels gives a measure identity for restrictions to finer fibers, including zero-mass fibers. |
+| [ConditionalTransport](SmoothDynamics/ConditionalTransport.lean) | `ae_map_condExpKernel`, `ae_map_law` | A measure-preserving factor pushes the conditional law for the pullback to the target law, simultaneously for all measurable tests. |
+| [ConditionalCylinder](SmoothDynamics/ConditionalCylinder.lean) | `ae_add`, `ae_product` | Refined atom masses obey the multiplicative chain rule for increasing partitions, on one conull set for all times. |
+| [InfoLimit](SmoothDynamics/InfoLimit.lean) | `infoLimit` | A finite supremum of mean information gives positive limiting probability and identifies the log integral for decreasing finite approximations. |
+| [LocalDimension](SmoothDynamics/LocalDimension.lean) | `hasLocalDimension_iff_closedBall`, `HasLocalDimension.map_of_bilipschitz` | Open and closed balls, relative neighborhoods, positive normalization and bi-Lipschitz changes of coordinates preserve local dimension. |
+| [StableGraph](SmoothDynamics/StableGraph.lean) | `exists_stableGraph`, `isCrossContracting_perturbation` | Two metric contraction estimates and surjectivity on each vertical fiber give a global Lipschitz stable graph in a complete product. Includes small Lipschitz perturbations. |
+| [PesinBlocks](SmoothDynamics/PesinBlocks.lean) | `regular_of_sublinear`, `Regular.radius_bounds`, `exists_recurrent_block` | Two-sided sublinearity yields a slowly varying radius. Measurable data give uniform blocks with almost everywhere visits in both directions under ergodicity. |
+| [EntropyDimension](SmoothDynamics/EntropyDimension.lean) | `localDimension_of_sets`, `entropy_increment` | Set masses of rate $-h$ between balls of radius rate $-\chi$ yield local dimension $h/\chi$ for $\chi>0$. Two-sided relative mass estimates give the increment identity. |
+
+## Optional conditional entropy module
+
+[SmoothDynamicsErgodic.lean](SmoothDynamicsErgodic.lean) uses a separately pinned
+[Lake project](test/lakefile.toml). The commands below run from the repository root.
+
+```sh
+cd test
+lake exe cache get
+lake build
+lake env lean -DwarningAsError=true ErgodicAxioms.lean
+LEAN_NUM_THREADS=1 lake env leanchecker -v SmoothDynamicsErgodic
+```
+
+Let $a$ be a standard Borel label with increasing partition and let $p_n(x)$
+be the conditional probability given $a(x)$ of observing $a(T^n x)$ at time $n$.
+The theorem `SmoothDynamicsErgodic.cylinder_rate` proves
+
+$$
+\lim_{n\to\infty}\frac{1}{n}\log p_n(x)=-h
+\quad\text{almost everywhere}.
+$$
+
+It assumes an ergodic probability and a finite supremum $h$ of the conditional
+entropies of the canonical finite approximations to the next label. The information
+identity uses the finite conditional information theorem from the external library.
+The decay rate then follows from the multiplicative identity and Birkhoff's theorem.
+Generation of the full space and invertibility of the map are unnecessary here.
+
+## Fast sets, flags and Hausdorff dimension
 
 | Module | Entry points | What is proved |
 |---|---|---|

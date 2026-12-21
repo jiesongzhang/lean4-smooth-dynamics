@@ -6,13 +6,24 @@ Authors: Smooth Dynamics contributors
 module
 
 public import SmoothDynamics.BallVolume
+public import SmoothDynamics.BoundaryClearance
+public import SmoothDynamics.ConditionalCylinder
 public import SmoothDynamics.ConditionalPlaques
+public import SmoothDynamics.ConditionalTower
+public import SmoothDynamics.ConditionalTransport
+public import SmoothDynamics.DerivativeCocycle
+public import SmoothDynamics.EntropyDimension
 public import SmoothDynamics.FastLeaves
 public import SmoothDynamics.GraphDimension
 public import SmoothDynamics.GrowthTransport
+public import SmoothDynamics.InfoLimit
+public import SmoothDynamics.LocalDimension
+public import SmoothDynamics.PesinBlocks
 public import SmoothDynamics.QuotientFlags
+public import SmoothDynamics.StableGraph
+public import SmoothDynamics.Subordinate
 
 /-! # Smooth dynamics in Lean 4
 
-Reusable results on fast sets, splittings, conditional measures and dimension.
+Dynamics of stable graphs, past partitions, derivatives, conditional measures and dimension.
 -/

@@ -2,7 +2,7 @@
 
 [English](README.md) · [可运行的例子](test/Examples.lean) · [公理检查](test/Axioms.lean)
 
-项目直接依赖 mathlib，版本固定为 Lean 和 mathlib 4.36.0。每个模块可以单独导入。
+主库直接依赖 mathlib，版本固定为 Lean 和 mathlib 4.36.0。每个模块可以单独导入。
 在已安装 Git 和 elan 的电脑上，进入项目根目录后运行以下命令。
 
 ```sh
@@ -14,10 +14,42 @@ lake env lean -DwarningAsError=true test/Axioms.lean
 
 另可在 Bash 或 Git Bash 运行 `bash test/replay.sh`，逐个模块用 Lean 内核复核。
 
-使用 `import SmoothDynamics` 可以导入全部结果。只做条件测度时可以单独写
-`import SmoothDynamics.ConditionalPlaques`。各模块的定理都放在同名子命名空间中。
+使用 `import SmoothDynamics` 可以导入主库的全部结果。只做条件测度时可以单独写
+`import SmoothDynamics.ConditionalPlaques`。可选的条件熵模块有独立构建命令。
 
-## 从不变图问题出发
+## 从属分割与条件维数
+
+| 方向 | 模块 | 结论和条件 |
+|---|---|---|
+| 从属分割 | [BoundaryClearance](SmoothDynamics/BoundaryClearance.lean)、[Subordinate](SmoothDynamics/Subordinate.lean) | 对紧空间上的有限不变测度，用 Tonelli 和 Borel–Cantelli 选出边界可控的有限分割。若始终反向接近的点对满足统一指数收缩，则过去名字给出递增、生成、局部从属的分割。 |
+| 迭代导数 | [DerivativeCocycle](SmoothDynamics/DerivativeCocycle.lean) | 在赋范空间上证明半共轭下的导数关系、垂直核不变性，以及已知双向增长分解时的投影公式。 |
+| 条件测度 | [ConditionalTower](SmoothDynamics/ConditionalTower.lean)、[ConditionalTransport](SmoothDynamics/ConditionalTransport.lean) | 条件核满足塔式性质，且经保测因子推前后等于目标条件核。等式对所有可测测试集同时成立。 |
+| 柱集信息 | [ConditionalCylinder](SmoothDynamics/ConditionalCylinder.lean)、[InfoLimit](SmoothDynamics/InfoLimit.lean) | 递增分割的条件柱集质量满足乘法公式。平均信息有有限上确界时，递减概率的极限几乎处处为正且对数可积。 |
+| 局部维数 | [LocalDimension](SmoothDynamics/LocalDimension.lean) | 开闭球等价，限制到相对邻域、正数归一化、双 Lipschitz 换坐标都保持局部维数。 |
+| 稳定图 | [StableGraph](SmoothDynamics/StableGraph.lean) | 在完备乘积空间上，由两个收缩估计和逐纤维满射推出唯一不动点、全局 Lipschitz 稳定图和指数跟踪。包含小 Lipschitz 扰动的判据。 |
+| Pesin 块 | [PesinBlocks](SmoothDynamics/PesinBlocks.lean) | 双向次线性增长推出慢变半径。给定可测的半径和代价，在遍历情形下可选统一块，几乎处处正负向无穷次访问。 |
+| 熵与维数 | [EntropyDimension](SmoothDynamics/EntropyDimension.lean) | 若一族集合质量的指数为 $-h$，内外球半径指数均为 $-\chi<0$，则全尺度局部维数为 $h/\chi$。相邻层双边质量估计可推出维数增量公式。 |
+
+## 可选的条件熵模块
+
+[SmoothDynamicsErgodic.lean](SmoothDynamicsErgodic.lean) 复用
+[lean4-ergodic-theory](https://github.com/marcmorningstar/lean4-ergodic-theory)
+的有限分割信息公式及 Birkhoff 定理。设 $p_n(x)$ 为在当前标签条件下，
+经过 $n$ 步观察到实际标签的条件概率。`cylinder_rate` 证明
+$\log p_n(x)/n\to-h$ 几乎处处成立。需要遍历概率、递增的标准 Borel 标签分割，
+以及下一时刻标签的规范有限近似之条件熵有有限上确界 $h$。无需可逆性或生成性。
+
+在仓库根目录执行以下命令即可单独验证。主库仍可只装 mathlib。
+
+```sh
+cd test
+lake exe cache get
+lake build
+lake env lean -DwarningAsError=true ErgodicAxioms.lean
+LEAN_NUM_THREADS=1 lake env leanchecker -v SmoothDynamicsErgodic
+```
+
+## 不变图问题中的其他步骤
 
 设 $\pi\circ F=f\circ\pi$，$\pi\circ\Phi=\mathrm{id}$，$\nu=\Phi_*m$。
 考虑选定的快方向及其部分熵。下面六个模块分别处理证明中的独立步骤。
