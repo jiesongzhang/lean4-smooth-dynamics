@@ -150,3 +150,14 @@ example (a : ℝ) (ha : 0 < a) :
 example {X : Type*} [TopologicalSpace X] {D : Set X} {v : ℕ → X → ℝ} {s η : ℝ}
     (H : ConeRates.Tube D v s η) (h : ∀ n, ∀ x ∈ D, H.u n x = 0) :
     ConeRates.Decay D v s := H.no_expanding h
+
+/-- Shear one circle factor by a measurable function of another. -/
+example {g : TorusShear.UnitCircle → TorusShear.UnitCircle} (hg : Measurable g) :
+    MeasurePreserving (TorusShear.shear (0 : Fin 3) 2 (by decide) g) volume volume :=
+  TorusShear.shear_preserving _ hg
+
+/-- No continuity of the assigned velocity is needed. -/
+example {u : ℝ → ℝ} {a b K : ℝ}
+    (hu : ∀ t ∈ Icc a b, ∃ k : ℝ, HasDerivAt u k t ∧ |k| ≤ K) :
+    ∀ s ∈ Icc a b, ∀ t ∈ Icc a b, |u s - u t| ≤ K * |s - t| :=
+  (slope_bound hu).2
