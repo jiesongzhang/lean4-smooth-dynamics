@@ -11,13 +11,18 @@ public import SmoothDynamics.ConditionalCylinder
 public import SmoothDynamics.ConditionalPlaques
 public import SmoothDynamics.ConditionalTower
 public import SmoothDynamics.ConditionalTransport
+public import SmoothDynamics.ConeRates
 public import SmoothDynamics.DerivativeCocycle
 public import SmoothDynamics.EntropyDimension
+public import SmoothDynamics.ErgodicGraph
 public import SmoothDynamics.FastLeaves
 public import SmoothDynamics.GraphDimension
+public import SmoothDynamics.GraphPacking
 public import SmoothDynamics.GrowthTransport
+public import SmoothDynamics.HolderRemainder
 public import SmoothDynamics.InfoLimit
 public import SmoothDynamics.LocalDimension
+public import SmoothDynamics.PartialGrowth
 public import SmoothDynamics.PesinBlocks
 public import SmoothDynamics.QuotientFlags
 public import SmoothDynamics.RectangleMass
@@ -25,6 +30,7 @@ public import SmoothDynamics.StableGraph
 public import SmoothDynamics.Subordinate
 public import SmoothDynamics.TransverseDimension
 public import SmoothDynamics.TwoSpeed
+public import SmoothDynamics.WeightedPlaque
 
 /-! # Smooth dynamics in Lean 4
 

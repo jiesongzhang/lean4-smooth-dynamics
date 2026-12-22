@@ -152,6 +152,21 @@ $\mu$-almost every $x$ there is no pointwise Hölder bound of order $r$ at $x$. 
 constant and radius may vary with the point. The differentiability corollary concerns
 normed vector spaces.
 
+## Oscillation and dimension estimates
+
+The following modules can be imported separately. The final two use the optional ergodic theory dependency.
+
+| Module | Useful results |
+|---|---|
+| [ConeRates](SmoothDynamics/ConeRates.lean) | `exists_tube` constructs a neighborhood from perturbed block estimates. On a connected family, `Tube.separation` gives a witness at every sufficiently large time if uniform exponential decay fails. `Tube.improve` improves rates in a spectral gap. |
+| [HolderRemainder](SmoothDynamics/HolderRemainder.lean) | `holder_remainder` and `shifted_remainder` bound a nonlinear error along a segment in moving coordinates. |
+| [GraphPacking](SmoothDynamics/GraphPacking.lean) | `lowerBoxDim_graph` turns oscillation on connected pieces into a lower bound on covering numbers. `lowerBoxDim_eq_liminf` identifies the dimension with the logarithmic definition for totally bounded sets. |
+| [ErgodicGraph](SmoothDynamics/ErgodicGraph.lean) | `lowerHD_map_eq_restrict` allows restriction to any measurable positive-mass set in an ergodic system with a Lipschitz factor. |
+| [PartialGrowth](SmoothDynamics/PartialGrowth.lean) | `HasRate.partial_sum` preserves a positive exponential rate for sums of nonnegative terms. |
+| [WeightedPlaque](SmoothDynamics/WeightedPlaque.lean) | `loss_of_holes` and `power_tail` convert finite weighted covering estimates into a power bound. |
+| [ReturnWindow](SmoothDynamicsErgodic/ReturnWindow.lean) | `ae_hit` gives visits in every sufficiently large interval $(ut,vt)$ for $0<u<v$. `Visits.lower` and `Visits.upper` interpolate between visits. |
+| [LowerDimension](SmoothDynamicsErgodic/LowerDimension.lean) | `ae_ball_bound_of_lowerHD` gives eventual upper bounds on ball masses at every fixed exponent below the lower Hausdorff dimension. |
+
 ## Scope and contributions
 
 The fast sets are defined metrically. Identifying them with Pesin manifolds requires a

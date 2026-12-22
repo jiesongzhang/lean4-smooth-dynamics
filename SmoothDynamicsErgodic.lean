@@ -7,9 +7,11 @@ module
 
 public import SmoothDynamicsErgodic.Basic
 public import SmoothDynamicsErgodic.ExactDimension
+public import SmoothDynamicsErgodic.LowerDimension
 public import SmoothDynamicsErgodic.FiltrationInfo
 public import SmoothDynamicsErgodic.MovingMaker
 public import SmoothDynamicsErgodic.RectangleRate
+public import SmoothDynamicsErgodic.ReturnWindow
 public import SmoothDynamicsErgodic.LedrappierYoung
 
 /-! # Conditional entropy, two-speed observations and dimensions of conditional measures -/

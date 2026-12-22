@@ -85,6 +85,19 @@ bash replay-ergodic.sh
 则对每个固定的 $r>d/(d+\eta)$，截面在 $m$ 几乎处处没有 $r$ 阶逐点 Hölder 估计。
 这里允许估计常数和邻域半径依赖于点。取 $r=1$ 即排除逐点 Lipschitz 估计。
 
+## 振荡与维数估计
+
+| 模块 | 主要结论 |
+|---|---|
+| [ConeRates](SmoothDynamics/ConeRates.lean) | 从带扰动的分块估计构造局部管状邻域。在连通参数族上，若一致指数衰减失败，则每个充分大的时刻都有分离点。也证明了谱隙内的速率提升。 |
+| [HolderRemainder](SmoothDynamics/HolderRemainder.lean) | 对线段上的非线性余项作估计，允许参考导数取在线段以外，并计入移动坐标的放大。 |
+| [GraphPacking](SmoothDynamics/GraphPacking.lean) | 沿连通集的振荡推出图的下盒维数界。对全有界集，覆盖数的幂次定义与对数下极限定义等价。 |
+| [ErgodicGraph](SmoothDynamics/ErgodicGraph.lean) | 遍历系统有 Lipschitz 因子时，先限制在任意正测可测集上再推前，下 Hausdorff 维数保持不变。 |
+| [PartialGrowth](SmoothDynamics/PartialGrowth.lean) | 非负数列有正的指数增长率时，部分和保持同一增长率。 |
+| [WeightedPlaque](SmoothDynamics/WeightedPlaque.lean) | 用有限覆盖中的质量损失与加权积分估计推出幂次尾界。 |
+| [ReturnWindow](SmoothDynamicsErgodic/ReturnWindow.lean)（可选） | 对任意 $0<u<v$，几乎每条轨道在所有充分大的 $(ut,vt)$ 中均访问给定正测集，再将回访时刻的估计推广至所有充分小的半径。 |
+| [LowerDimension](SmoothDynamicsErgodic/LowerDimension.lean)（可选） | 对每个严格小于下 Hausdorff 维数的固定指数，在几乎每个中心得到小球质量上界。 |
+
 ## 证明边界
 
 证明由 OpenAI Codex 辅助编写。公理检查的允许列表为 `propext`、`Classical.choice` 和
