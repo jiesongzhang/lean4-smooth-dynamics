@@ -133,3 +133,9 @@ example {X : Type*} [MeasurableSpace X] {T : X ≃ᵐ X} {c : X → ℝ} {ε : �
     radius T c ε x * Real.exp (-ε * n) ≤ radius T c ε (T.symm^[n] x) := by
   simpa only [orbit_neg_natCast, Int.cast_neg, Int.cast_natCast, abs_neg, Nat.abs_cast] using
     (hx.radius_bounds hε (-n)).1
+
+/-- A full-length rectangle is exactly the ordinary past cylinder, even
+if nothing is assumed about the symbols or the underlying measure. -/
+example {X I J : Type*} (T : X ≃ X) (p : X → I) (b : I → J) (x : X) (n : ℕ) :
+    TwoSpeed.rect T p b x n n = ConditionalCylinder.atom T (Subordinate.past T p) x n :=
+  TwoSpeed.rect_diag T p b x n

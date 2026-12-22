@@ -30,7 +30,8 @@ run_cmd do
       `SmoothDynamics.GrowthTransport, `SmoothDynamics.InfoLimit,
       `SmoothDynamics.LocalDimension, `SmoothDynamics.PesinBlocks,
       `SmoothDynamics.QuotientFlags, `SmoothDynamics.StableGraph,
-      `SmoothDynamics.Subordinate] do
+      `SmoothDynamics.Subordinate, `SmoothDynamics.TwoSpeed, `SmoothDynamics.RectangleMass,
+      `SmoothDynamics.TransverseDimension] do
     unless byModule.contains mod do throwError "No declarations audited for {mod}"
     logInfo m!"{mod}: {byModule.getD mod 0} declarations"
   logInfo m!"Axiom audit passed for {n} declarations (including generated constants)."
