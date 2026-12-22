@@ -15,7 +15,35 @@ lake env lean -DwarningAsError=true test/Axioms.lean
 另可在 Bash 或 Git Bash 运行 `bash test/replay.sh`，逐个模块用 Lean 内核复核。
 
 使用 `import SmoothDynamics` 可以导入主库的全部结果。只做条件测度时可以单独写
-`import SmoothDynamics.ConditionalPlaques`。可选的条件熵模块有独立构建命令。
+`import SmoothDynamics.ConditionalPlaques`。可选的遍历论模块有独立构建命令。
+
+## 切空间分解与体积
+
+以下结果适用于带连续黎曼度量、以欧氏空间为模型的紧致无边界流形。前三个模块只用 mathlib。
+
+| 模块 | 在 `SmoothDynamics` 下的入口 | 结论 |
+|---|---|---|
+| [Frame](SmoothDynamics/Frame.lean) | `Frame.choose`、`Frame.mat_spec` | 构造可测标架，标架及其逆的范数有统一上界。$C^1$ 映射的导数在这些标架下有界可测。 |
+| [Submersion](SmoothDynamics/Submersion.lean) | `Frame.surjective_mfderiv_at` | 浸没在该点的微分满射，此处无需紧致性。 |
+| [RiemannianVolume](SmoothDynamics/RiemannianVolume.lean) | `RiemannianVolume.euclidean_ball_bound` | 坐标下有光滑正密度的测度满足 $m(B(x,r))\le C r^d$，同一常数适用于所有球心及半径 $r>0$。 |
+
+可选模块 [BundleSpectrum](SmoothDynamicsErgodic/BundleSpectrum.lean) 调用
+`lean4-ergodic-theory` 的双边矩阵版乘法遍历定理。对带遍历不变概率的 $C^1$ 微分同胚 $F$，
+`SmoothDynamics.Frame.oseledets_splitting` 在切空间中给出 Oseledets 分解。
+各指数空间在所选标架下可测，随 $DF$ 等变，维数几乎处处恒定。
+
+若 $\pi F=f\pi$，其中 $F,f$ 是 $C^1$ 微分同胚，$\pi$ 是纤维维数为正的 $C^1$ 浸没，
+则 `SmoothDynamics.Frame.spectrum` 在同一满测度集上对所有实数 $\lambda$ 证明
+
+$$
+D\pi_z E^F_\lambda(z)=E^f_\lambda(\pi z),\qquad
+m_F(\lambda)=m_f(\lambda)+
+\dim(E^F_\lambda(z)\cap\ker D\pi_z).
+$$
+
+底空间和垂直方向可以有相同的指数。对每个高于垂直最大指数的阈值，微分在相应快子空间之间给出同构。
+该定理允许从可逆遍历保概率系统经可测半共轭观测 $F$。参见[恒等观测的例子](test/ErgodicExamples.lean)
+和下文可选模块的验证命令。
 
 ## 从属分割与条件维数
 
@@ -48,11 +76,11 @@ $$
 主库的 [RectangleMass](SmoothDynamics/RectangleMass.lean) 给出有限时间等式。
 [TransverseDimension](SmoothDynamics/TransverseDimension.lean) 另证一个横向维数下界。具有 Besicovitch 覆盖性质时，若细原子下维数至少为 $d$，沿细原子常值的局部 $\alpha$-Hölder 横向坐标给出的投影下维数至少为 $c$，则粗原子下维数至少为 $d+\alpha c$。这一步参考了冯德军的平面证明和[对应 Lean 实现](https://github.com/sascha2718/lean-fractal-geometry/blob/2f3f2589cf364811ba240b2195a583cd2228f870/FractalGeometry/SelfAffine/FengLedrappierYoung.lean)。上面的双速率等式由矩形质量直接证明。
 
-## 可选的条件熵模块
+## 可选的遍历论模块
 
 [SmoothDynamicsErgodic.lean](SmoothDynamicsErgodic.lean) 复用
 [lean4-ergodic-theory](https://github.com/marcmorningstar/lean4-ergodic-theory)
-的有限分割信息公式及 Birkhoff 定理。设 $p_n(x)$ 为在当前标签条件下，
+的双边矩阵版乘法遍历定理、有限分割信息公式及 Birkhoff 定理。设 $p_n(x)$ 为在当前标签条件下，
 经过 $n$ 步观察到实际标签的条件概率。`cylinder_rate` 证明
 $\log p_n(x)/n\to-h$ 几乎处处成立。需要遍历概率、递增的标准 Borel 标签分割，
 以及下一时刻标签的规范有限近似之条件熵有有限上确界 $h$。无需可逆性或生成性。
@@ -63,6 +91,7 @@ $\log p_n(x)/n\to-h$ 几乎处处成立。需要遍历概率、递增的标准 B
 cd test
 lake exe cache get
 lake build
+lake env lean -DwarningAsError=true ErgodicExamples.lean
 lake env lean -DwarningAsError=true ErgodicAxioms.lean
 bash replay-ergodic.sh
 ```

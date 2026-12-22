@@ -16,6 +16,7 @@ public import SmoothDynamics.DerivativeCocycle
 public import SmoothDynamics.EntropyDimension
 public import SmoothDynamics.ErgodicGraph
 public import SmoothDynamics.FastLeaves
+public import SmoothDynamics.Frame
 public import SmoothDynamics.GraphDimension
 public import SmoothDynamics.GraphPacking
 public import SmoothDynamics.GrowthTransport
@@ -27,7 +28,9 @@ public import SmoothDynamics.PartialGrowth
 public import SmoothDynamics.PesinBlocks
 public import SmoothDynamics.QuotientFlags
 public import SmoothDynamics.RectangleMass
+public import SmoothDynamics.RiemannianVolume
 public import SmoothDynamics.StableGraph
+public import SmoothDynamics.Submersion
 public import SmoothDynamics.Subordinate
 public import SmoothDynamics.TorusShear
 public import SmoothDynamics.TransverseDimension
