@@ -30,6 +30,24 @@ lake env lean -DwarningAsError=true test/Axioms.lean
 | Pesin 块 | [PesinBlocks](SmoothDynamics/PesinBlocks.lean) | 双向次线性增长推出慢变半径。给定可测的半径和代价，在遍历情形下可选统一块，几乎处处正负向无穷次访问。 |
 | 熵与维数 | [EntropyDimension](SmoothDynamics/EntropyDimension.lean) | 若一族集合质量的指数为 $-h$，内外球半径指数均为 $-\chi<0$，则全尺度局部维数为 $h/\chi$。相邻层双边质量估计可推出维数增量公式。 |
 
+## 两个扩张速率
+
+令有限观测为 $p$，慢观测为 $b\circ p$。完整原子固定 $p$ 的过去，快原子还固定慢观测的全部未来。记给定快原子和完整原子时下一符号的条件熵分别为 $h_1,h_2$。
+在可逆遍历保概率系统上，[rectangle_rate](SmoothDynamicsErgodic/RectangleRate.lean) 证明，给定过去后，观察 $k(n)$ 步完整符号及 $n$ 步慢符号所得矩形的负对数概率除以 $n$，几乎处处趋于 $h_2-(1-\theta)h_1$，其中 $k(n)/n\to\theta$。两类符号允许相关。
+
+取 $\theta=\chi_2/\chi_1$。若快柱集及矩形分别满足相应速率的相对内外球包含，
+[two_rate](SmoothDynamicsErgodic/LedrappierYoung.lean) 给出
+
+$$
+\delta_1=h_1/\chi_1,\qquad
+\delta_2=\delta_1+(h_2-h_1)/\chi_2.
+$$
+
+[exact_on_plaques](SmoothDynamicsErgodic/ExactDimension.lean) 进一步识别几乎每个原子上条件测度的上下 Hausdorff 维数，包含零维情形。应用于一般光滑系统时，仍需验证编码、速率和叶片的几何估计。
+
+主库的 [RectangleMass](SmoothDynamics/RectangleMass.lean) 给出有限时间等式。
+[TransverseDimension](SmoothDynamics/TransverseDimension.lean) 另证一个横向维数下界。具有 Besicovitch 覆盖性质时，若细原子下维数至少为 $d$，沿细原子常值的局部 $\alpha$-Hölder 横向坐标给出的投影下维数至少为 $c$，则粗原子下维数至少为 $d+\alpha c$。这一步参考了冯德军的平面证明和[对应 Lean 实现](https://github.com/sascha2718/lean-fractal-geometry/blob/2f3f2589cf364811ba240b2195a583cd2228f870/FractalGeometry/SelfAffine/FengLedrappierYoung.lean)。上面的双速率等式由矩形质量直接证明。
+
 ## 可选的条件熵模块
 
 [SmoothDynamicsErgodic.lean](SmoothDynamicsErgodic.lean) 复用
@@ -46,7 +64,7 @@ cd test
 lake exe cache get
 lake build
 lake env lean -DwarningAsError=true ErgodicAxioms.lean
-LEAN_NUM_THREADS=1 lake env leanchecker -v SmoothDynamicsErgodic
+bash replay-ergodic.sh
 ```
 
 ## 不变图问题中的其他步骤
@@ -71,7 +89,7 @@ LEAN_NUM_THREADS=1 lake env leanchecker -v SmoothDynamicsErgodic
 
 证明由 OpenAI Codex 辅助编写。公理检查的允许列表为 `propext`、`Classical.choice` 和
 `Quot.sound`。请另行阅读定理前提。库中没有断言已完成 Pesin 流形定理、
-Ledrappier–Young 公式或等熵时的刚性定理。欢迎提交独立可复用的引理和对定理表述的审查。
+一般光滑情形的 Ledrappier–Young 公式或等熵时的刚性定理。欢迎提交独立可复用的引理和对定理表述的审查。
 
 ## 开源许可
 

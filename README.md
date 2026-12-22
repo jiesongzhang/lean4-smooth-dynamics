@@ -70,6 +70,38 @@ path = "../lean4-smooth-dynamics"
 | [PesinBlocks](SmoothDynamics/PesinBlocks.lean) | `regular_of_sublinear`, `Regular.radius_bounds`, `exists_recurrent_block` | Two-sided sublinearity yields a slowly varying radius. Measurable data give uniform blocks with almost everywhere visits in both directions under ergodicity. |
 | [EntropyDimension](SmoothDynamics/EntropyDimension.lean) | `localDimension_of_sets`, `entropy_increment` | Set masses of rate $-h$ between balls of radius rate $-\chi$ yield local dimension $h/\chi$ for $\chi>0$. Two-sided relative mass estimates give the increment identity. |
 
+## Two expansion rates
+
+The [two-rate theorem](SmoothDynamicsErgodic/LedrappierYoung.lean) uses a finite observation
+$p$ and a slow observable $b \circ p$. The full plaque fixes the past of $p$. The fast
+plaque also fixes the entire slow itinerary. Let $h_2,h_1$ be the conditional entropies
+of the next symbol given the full and fast plaques, respectively. For an invertible
+ergodic probability system, `SmoothDynamicsErgodic.rectangle_rate` proves that the
+conditional probability of the rectangle recording $k(n)$ full and $n$ slow symbols
+has negative logarithm per step tending to $h_2-(1-\theta)h_1$ for $k(n)/n\to\theta$.
+This allows dependence between the two observations.
+
+When the fast cylinders and these rectangles fit between relative metric balls
+at the matching exponential scales, `SmoothDynamicsErgodic.two_rate` yields
+
+$$
+\delta_1=\frac{h_1}{\chi_1},\qquad
+\delta_2=\delta_1+\frac{h_2-h_1}{\chi_2}.
+$$
+
+The [exact dimensionality lemma](SmoothDynamicsErgodic/ExactDimension.lean) identifies
+both Hausdorff dimensions of the conditional laws, including zero dimension.
+A general smooth application still needs suitable coding, identification of
+the metric rates, and geometric estimates for the plaques.
+
+The mathlib-only proof of the [conditional chain rule](SmoothDynamics/RectangleMass.lean)
+is independent of the optional entropy package. [TransverseDimension](SmoothDynamics/TransverseDimension.lean)
+also proves a lower bound $d+\alpha c$ in a space with the Besicovitch covering
+property, from a fine lower dimension $d$ and projected lower dimension $c$ under
+a locally $\alpha$-Hölder transverse coordinate constant on the fine plaques.
+This estimate was motivated by Feng's planar proof and [its Lean implementation](https://github.com/sascha2718/lean-fractal-geometry/blob/2f3f2589cf364811ba240b2195a583cd2228f870/FractalGeometry/SelfAffine/FengLedrappierYoung.lean).
+The two-rate equality above uses rectangle probabilities directly.
+
 ## Optional conditional entropy module
 
 [SmoothDynamicsErgodic.lean](SmoothDynamicsErgodic.lean) uses a separately pinned
@@ -80,7 +112,7 @@ cd test
 lake exe cache get
 lake build
 lake env lean -DwarningAsError=true ErgodicAxioms.lean
-LEAN_NUM_THREADS=1 lake env leanchecker -v SmoothDynamicsErgodic
+bash replay-ergodic.sh
 ```
 
 Let $a$ be a standard Borel label with increasing partition and let $p_n(x)$
@@ -125,7 +157,7 @@ normed vector spaces.
 The fast sets are defined metrically. Identifying them with Pesin manifolds requires a
 geometric theorem. The splitting lemmas use specified growth data at a regular point.
 The volume estimates require coordinate control. The development does not establish
-the Pesin manifold theorem, the Ledrappier–Young formula or an entropy rigidity criterion.
+the Pesin manifold theorem, the general smooth Ledrappier–Young formula or an entropy rigidity criterion.
 
 Small self-contained contributions are welcome. Check for an existing result in mathlib,
 state the remaining hypotheses explicitly, and include an example when adding an interface.
