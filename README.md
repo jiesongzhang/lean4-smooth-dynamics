@@ -1,7 +1,7 @@
 # Smooth dynamics in Lean 4
 
 This library collects lemmas for smooth dynamics that can be used independently of any
-one paper. It uses Lean 4.36.0 and mathlib v4.36.0. The core library depends directly on mathlib alone. The optional conditional entropy module also uses [lean4-ergodic-theory](https://github.com/marcmorningstar/lean4-ergodic-theory). [中文说明](README.zh.md)
+one paper. It uses Lean 4.36.0 and mathlib v4.36.0. The core library depends directly on mathlib alone. The optional ergodic theory library also uses [lean4-ergodic-theory](https://github.com/marcmorningstar/lean4-ergodic-theory). [中文说明](README.zh.md)
 
 ## Build and verify
 
@@ -54,6 +54,39 @@ name = "smoothDynamics"
 path = "../lean4-smooth-dynamics"
 ```
 
+## Tangent splittings and volume
+
+The following results use compact manifolds without boundary, Euclidean model spaces
+and continuous Riemannian metrics. The first three modules belong to the core library.
+
+| Module | Entry point in `SmoothDynamics` | Conclusion |
+|---|---|---|
+| [Frame](SmoothDynamics/Frame.lean) | `Frame.choose`, `Frame.mat_spec` | A Borel choice of frames has uniformly bounded norms and inverse norms. Derivatives of $C^1$ maps have bounded measurable coefficients. |
+| [Submersion](SmoothDynamics/Submersion.lean) | `Frame.surjective_mfderiv_at` | A submersion has surjective differential, even without compactness. |
+| [RiemannianVolume](SmoothDynamics/RiemannianVolume.lean) | `RiemannianVolume.euclidean_ball_bound` | Smooth positive densities in charts give $m(B(x,r))\le C r^d$ for all centers and all $r>0$ in Riemannian distance. |
+
+The optional [BundleSpectrum](SmoothDynamicsErgodic/BundleSpectrum.lean) module uses the
+two-sided matrix theorem from `lean4-ergodic-theory`. For a $C^1$ diffeomorphism $F$
+with an ergodic invariant probability, `SmoothDynamics.Frame.oseledets_splitting`
+constructs a splitting in the tangent spaces. The spaces are measurable in the selected
+frames and equivariant under $DF$. Their dimensions are constant almost everywhere.
+
+Suppose $\pi F=f\pi$ for a $C^1$ submersion with positive-dimensional fibers and
+$C^1$ diffeomorphisms $F,f$. The theorem `SmoothDynamics.Frame.spectrum` gives, on one
+conull set for all real $\lambda$,
+
+$$
+D\pi_z E^F_\lambda(z)=E^f_\lambda(\pi z),\qquad
+m_F(\lambda)=m_f(\lambda)+
+\dim(E^F_\lambda(z)\cap\ker D\pi_z).
+$$
+
+The equality includes repeated rates. For every cutoff above the largest vertical
+exponent, the differential restricts to an isomorphism of the corresponding fast sums.
+One may observe $F$ through any measurable semiconjugacy from an invertible ergodic
+probability system. See the [examples](test/ErgodicExamples.lean) for the identity
+observation and the [optional build](#optional-ergodic-theory-modules) for verification.
+
 ## Partitions, rates and stable graphs
 
 | Module | Entry points | What is proved |
@@ -102,7 +135,7 @@ a locally $\alpha$-Hölder transverse coordinate constant on the fine plaques.
 This estimate was motivated by Feng's planar proof and [its Lean implementation](https://github.com/sascha2718/lean-fractal-geometry/blob/2f3f2589cf364811ba240b2195a583cd2228f870/FractalGeometry/SelfAffine/FengLedrappierYoung.lean).
 The two-rate equality above uses rectangle probabilities directly.
 
-## Optional conditional entropy module
+## Optional ergodic theory modules
 
 [SmoothDynamicsErgodic.lean](SmoothDynamicsErgodic.lean) uses a separately pinned
 [Lake project](test/lakefile.toml). The commands below run from the repository root.
@@ -111,6 +144,7 @@ The two-rate equality above uses rectangle probabilities directly.
 cd test
 lake exe cache get
 lake build
+lake env lean -DwarningAsError=true ErgodicExamples.lean
 lake env lean -DwarningAsError=true ErgodicAxioms.lean
 bash replay-ergodic.sh
 ```
@@ -172,8 +206,8 @@ The following modules can be imported separately. The final two use the optional
 ## Scope and contributions
 
 The fast sets are defined metrically. Identifying them with Pesin manifolds requires a
-geometric theorem. The splitting lemmas use specified growth data at a regular point.
-The volume estimates require coordinate control. The development does not establish
+geometric theorem. The manifold results above provide the tangent splitting and the
+volume estimate from their stated smooth hypotheses. The development does not establish
 the Pesin manifold theorem, the general smooth Ledrappier–Young formula or an entropy rigidity criterion.
 
 Small self-contained contributions are welcome. Check for an existing result in mathlib,

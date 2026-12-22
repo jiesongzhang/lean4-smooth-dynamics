@@ -11,14 +11,26 @@ set_option maxHeartbeats 0 in
 run_cmd do
   let env ← getEnv
   let mut n : Nat := 0
+  let mut byModule : NameMap Nat := {}
   for (decl, _) in env.constants do
     let some idx := env.getModuleIdxFor? decl | continue
-    unless (`SmoothDynamicsErgodic).isPrefixOf env.header.moduleNames[idx.toNat]! do continue
+    let mod := env.header.moduleNames[idx.toNat]!
+    unless (`SmoothDynamicsErgodic).isPrefixOf mod do continue
+    byModule := byModule.insert mod (byModule.getD mod 0 + 1)
     for ax in ← collectAxioms decl do
       unless [`propext, `Classical.choice, `Quot.sound].contains ax do
         throwError "Unexpected axiom {ax} in {decl}"
     n := n + 1
-  if n == 0 then throwError "The optional module was not checked"
+  for mod in [`SmoothDynamicsErgodic.Basic, `SmoothDynamicsErgodic.BundleSpectrum,
+      `SmoothDynamicsErgodic.ConstantRanks, `SmoothDynamicsErgodic.ExactDimension,
+      `SmoothDynamicsErgodic.ExactFlags, `SmoothDynamicsErgodic.FiltrationInfo,
+      `SmoothDynamicsErgodic.Generator, `SmoothDynamicsErgodic.LedrappierYoung,
+      `SmoothDynamicsErgodic.LowerDimension, `SmoothDynamicsErgodic.MatrixFlags,
+      `SmoothDynamicsErgodic.MovingMaker, `SmoothDynamicsErgodic.Orbit,
+      `SmoothDynamicsErgodic.Project, `SmoothDynamicsErgodic.RectangleRate,
+      `SmoothDynamicsErgodic.ReturnWindow, `SmoothDynamicsErgodic.Tangent] do
+    unless byModule.contains mod do throwError "No declarations audited for {mod}"
+    logInfo m!"{mod}: {byModule.getD mod 0} declarations"
   logInfo m!"SmoothDynamicsErgodic passed the audit for {n} declarations."
 
 
@@ -31,3 +43,6 @@ run_cmd do
 #print axioms SmoothDynamicsErgodic.ReturnWindow.ae_hit
 #print axioms SmoothDynamicsErgodic.ReturnWindow.Visits.lower
 #print axioms SmoothDynamicsErgodic.ReturnWindow.Visits.upper
+#print axioms SmoothDynamics.Frame.oseledets_splitting
+#print axioms SmoothDynamics.Frame.spectrum
+#print axioms SmoothDynamics.ExactFlags.ae_result
