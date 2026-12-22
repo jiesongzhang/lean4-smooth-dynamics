@@ -161,3 +161,27 @@ example {u : ℝ → ℝ} {a b K : ℝ}
     (hu : ∀ t ∈ Icc a b, ∃ k : ℝ, HasDerivAt u k t ∧ |k| ≤ K) :
     ∀ s ∈ Icc a b, ∀ t ∈ Icc a b, |u s - u t| ≤ K * |s - t| :=
   (slope_bound hu).2
+
+section Manifold
+open Manifold Bundle
+
+local notation "E" => EuclideanSpace ℝ (Fin 2)
+local notation "I" => 𝓘(ℝ, E)
+
+variable {M : Type} [MetricSpace M] [CompactSpace M] [MeasurableSpace M] [BorelSpace M]
+    [ChartedSpace E M] [IsManifold I 1 M] [RiemannianBundle (fun x : M => TangentSpace I x)]
+    [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
+
+/-- On a compact surface the estimate has the ordinary quadratic exponent. -/
+example [IsRiemannianManifold I M] {μ : Measure M}
+    (h : RiemannianVolume.SmoothPositiveVolume E μ volume) :
+    ∃ C : ℝ, 0 < C ∧ ∀ x : M, ∀ r : ℝ, 0 < r → μ.real (ball x r) ≤ C * r ^ 2 := by
+  simpa using RiemannianVolume.euclidean_ball_bound h
+
+/-- Automatic frame selection gives bounded measurable derivative coordinates. -/
+example {f : M → M} (hf : ContMDiff I I 1 f) :
+    let a := Frame.choose 2 M
+    Measurable (Frame.mat a a f) ∧ ∃ C : ℝ, 0 < C ∧ ∀ x, ‖Frame.mat a a f x‖ ≤ C :=
+  Frame.mat_spec _ _ hf
+
+end Manifold
