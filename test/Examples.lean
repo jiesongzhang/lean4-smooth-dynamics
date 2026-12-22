@@ -139,3 +139,14 @@ if nothing is assumed about the symbols or the underlying measure. -/
 example {X I J : Type*} (T : X ≃ X) (p : X → I) (b : I → J) (x : X) (n : ℕ) :
     TwoSpeed.rect T p b x n n = ConditionalCylinder.atom T (Subordinate.past T p) x n :=
   TwoSpeed.rect_diag T p b x n
+
+/-- For a pure exponential, positive growth survives summing all preceding terms. -/
+example (a : ℝ) (ha : 0 < a) :
+    GrowthTransport.HasRate
+      (fun n : ℕ => ∑ i ∈ Finset.range (n + 1), Real.exp (a * i)) a :=
+  (GrowthTransport.hasRate_exp a).partial_sum ha (fun _ => (Real.exp_pos _).le)
+
+/-- If all nonzero parameters contract in the tube, no escape is possible. -/
+example {X : Type*} [TopologicalSpace X] {D : Set X} {v : ℕ → X → ℝ} {s η : ℝ}
+    (H : ConeRates.Tube D v s η) (h : ∀ n, ∀ x ∈ D, H.u n x = 0) :
+    ConeRates.Decay D v s := H.no_expanding h

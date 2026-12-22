@@ -27,3 +27,7 @@ run_cmd do
 #print axioms SmoothDynamicsErgodic.rectangle_rate
 #print axioms SmoothDynamicsErgodic.two_rate
 #print axioms SmoothDynamicsErgodic.exact_on_plaques
+#print axioms SmoothDynamicsErgodic.ae_ball_bound_of_lowerHD
+#print axioms SmoothDynamicsErgodic.ReturnWindow.ae_hit
+#print axioms SmoothDynamicsErgodic.ReturnWindow.Visits.lower
+#print axioms SmoothDynamicsErgodic.ReturnWindow.Visits.upper
