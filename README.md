@@ -164,6 +164,8 @@ The following modules can be imported separately. The final two use the optional
 | [ErgodicGraph](SmoothDynamics/ErgodicGraph.lean) | `lowerHD_map_eq_restrict` allows restriction to any measurable positive-mass set in an ergodic system with a Lipschitz factor. |
 | [PartialGrowth](SmoothDynamics/PartialGrowth.lean) | `HasRate.partial_sum` preserves a positive exponential rate for sums of nonnegative terms. |
 | [WeightedPlaque](SmoothDynamics/WeightedPlaque.lean) | `loss_of_holes` and `power_tail` convert finite weighted covering estimates into a power bound. |
+| [TorusShear](SmoothDynamics/TorusShear.lean) | Product measure is invariant under a measurable translation in one coordinate depending on another. Applies to coordinate shears on a unit torus of any finite dimension. |
+| [IntervalVelocity](SmoothDynamics/IntervalVelocity.lean) | A pointwise bound on real velocities gives a uniform difference estimate on a closed interval. |
 | [ReturnWindow](SmoothDynamicsErgodic/ReturnWindow.lean) | `ae_hit` gives visits in every sufficiently large interval $(ut,vt)$ for $0<u<v$. `Visits.lower` and `Visits.upper` interpolate between visits. |
 | [LowerDimension](SmoothDynamicsErgodic/LowerDimension.lean) | `ae_ball_bound_of_lowerHD` gives eventual upper bounds on ball masses at every fixed exponent below the lower Hausdorff dimension. |
 

@@ -21,6 +21,7 @@ public import SmoothDynamics.GraphPacking
 public import SmoothDynamics.GrowthTransport
 public import SmoothDynamics.HolderRemainder
 public import SmoothDynamics.InfoLimit
+public import SmoothDynamics.IntervalVelocity
 public import SmoothDynamics.LocalDimension
 public import SmoothDynamics.PartialGrowth
 public import SmoothDynamics.PesinBlocks
@@ -28,6 +29,7 @@ public import SmoothDynamics.QuotientFlags
 public import SmoothDynamics.RectangleMass
 public import SmoothDynamics.StableGraph
 public import SmoothDynamics.Subordinate
+public import SmoothDynamics.TorusShear
 public import SmoothDynamics.TransverseDimension
 public import SmoothDynamics.TwoSpeed
 public import SmoothDynamics.WeightedPlaque

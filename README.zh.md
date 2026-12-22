@@ -95,6 +95,8 @@ bash replay-ergodic.sh
 | [ErgodicGraph](SmoothDynamics/ErgodicGraph.lean) | 遍历系统有 Lipschitz 因子时，先限制在任意正测可测集上再推前，下 Hausdorff 维数保持不变。 |
 | [PartialGrowth](SmoothDynamics/PartialGrowth.lean) | 非负数列有正的指数增长率时，部分和保持同一增长率。 |
 | [WeightedPlaque](SmoothDynamics/WeightedPlaque.lean) | 用有限覆盖中的质量损失与加权积分估计推出幂次尾界。 |
+| [TorusShear](SmoothDynamics/TorusShear.lean) | 由另一坐标决定的可测平移保持乘积测度。特别地，任意有限维单位环面上的坐标剪切保持 Haar 体积。 |
+| [IntervalVelocity](SmoothDynamics/IntervalVelocity.lean) | 由逐点的实速度界推出闭区间上的一致差分估计。 |
 | [ReturnWindow](SmoothDynamicsErgodic/ReturnWindow.lean)（可选） | 对任意 $0<u<v$，几乎每条轨道在所有充分大的 $(ut,vt)$ 中均访问给定正测集，再将回访时刻的估计推广至所有充分小的半径。 |
 | [LowerDimension](SmoothDynamicsErgodic/LowerDimension.lean)（可选） | 对每个严格小于下 Hausdorff 维数的固定指数，在几乎每个中心得到小球质量上界。 |
 
