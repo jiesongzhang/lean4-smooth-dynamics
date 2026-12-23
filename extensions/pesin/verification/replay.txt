@@ -1,3 +1,4 @@
+Batch 1, tools/replay.py
 replaying InvariantGraphs.Leaves
 replaying InvariantGraphs.Projection
 replaying InvariantGraphs.Spectrum
@@ -7,33 +8,61 @@ replaying PesinBridge.Backwards
 replaying PesinBridge.Band
 replaying PesinBridge.BiLipschitz
 replaying PesinBridge.Blocks
+replaying PesinBridge.BorelLift
 replaying PesinBridge.Center
+replaying PesinBridge.ChangeRate
 replaying PesinBridge.Composition
+replaying PesinBridge.Conditioning
+replaying PesinBridge.CrossPositive
 replaying PesinBridge.Discs
 replaying PesinBridge.Entire
+replaying PesinBridge.EntropyRigidity
+replaying PesinBridge.FastGeneration
+replaying PesinBridge.FiniteNames
+replaying PesinBridge.FiniteRate
+replaying PesinBridge.FiniteShannon
+replaying PesinBridge.GeneratingLaws
 replaying PesinBridge.Germ
+replaying PesinBridge.Gibbs
 replaying PesinBridge.Global
+replaying PesinBridge.GraphEntropy
+replaying PesinBridge.GraphLoss
+replaying PesinBridge.GraphSubordinate
 replaying PesinBridge.Immersion
 replaying PesinBridge.Intrinsic
 replaying PesinBridge.Inverse
+replaying PesinBridge.JoinMass
+replaying PesinBridge.KernelCode
+replaying PesinBridge.LawCode
 replaying PesinBridge.Leaves
 replaying PesinBridge.Lift
+replaying PesinBridge.LiftEntropy
+replaying PesinBridge.LiftLabel
 replaying PesinBridge.LinearFast
 replaying PesinBridge.LocalInverse
+replaying PesinBridge.LossDichotomy
 replaying PesinBridge.Manifold
+replaying PesinBridge.MassRatio
+replaying PesinBridge.MeanTransfer
 replaying PesinBridge.Nonlinear
 replaying PesinBridge.Orbit
 replaying PesinBridge.Paired
 replaying PesinBridge.Paper
+replaying PesinBridge.PartialEntropy
 replaying PesinBridge.Plateau
+replaying PesinBridge.PositiveStep
 replaying PesinBridge.Projection
 replaying PesinBridge.Rates
 replaying PesinBridge.Saturation
+replaying PesinBridge.SaturationLaws
+replaying PesinBridge.ShannonLimit
 replaying PesinBridge.Shift
 replaying PesinBridge.SmoothFactor
 replaying PesinBridge.Spectrum
 replaying PesinBridge.Submersion
 replaying PesinBridge.Support
+replaying PesinBridge.SupportGerm
+replaying PesinBridge.TheoremAEntropy
 replaying PesinBridge.Transfer
 replaying PesinBridge.Tube
 replaying PesinBridge.TubeGlobal
@@ -42,4 +71,8 @@ replaying PesinBridge.TubeMeasurable
 replaying PesinBridge.Uniform
 replaying PesinBridge.UniformPair
 replaying PesinBridge.Whole
-PASS. Replayed 44 modules from their imports.
+PASS. Replayed 72 modules from their imports.
+
+Batch 2, leanchecker -v PesinBridge.EntropyGap
+replaying PesinBridge.EntropyGap
+PASS. All 73 source modules replayed.

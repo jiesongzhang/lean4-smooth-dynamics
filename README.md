@@ -209,15 +209,17 @@ The [fast leaf extension](extensions/pesin/README.md) constructs injectively imm
 fast leaves at positive spectral gaps. For an invariant graph and a base exponent
 above all vertical exponents, the projection is a local diffeomorphism at the
 marked center and a bijection of entire leaves. For continuous sections the extension
-also proves a local criterion for saturation. Its separate Lake project keeps the
-default dependency list unchanged.
+proves that zero partial entropy loss is equivalent to saturation of almost every
+entire leaf, given an increasing subordinate base partition with finite entropy
+and full local conditional support. The extension constructs the graph partition.
+Its separate Lake project keeps the default dependency list unchanged.
 
 ## Scope and contributions
 
 The core library defines fast sets metrically. The optional Pesin extension identifies
-them with immersed manifolds when the fast band has positive dimension. General
-smooth Ledrappier–Young formulas and the deduction of saturation from partial entropy
-equality remain open in this development.
+them with immersed manifolds when the fast band has positive dimension. Constructing
+the required base partition from smooth volume and proving the general smooth
+Ledrappier–Young formulas remain open in this development.
 
 Small self-contained contributions are welcome. Check for an existing result in mathlib,
 state the remaining hypotheses explicitly, and include an example when adding an interface.

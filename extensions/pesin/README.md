@@ -1,4 +1,4 @@
-# Pesin fast leaves and projections
+# Pesin fast leaves, projection and partial entropy
 
 [中文说明](README.zh.md) · [Axiom audit](test/Axioms.lean) · [Proof replay](tools/replay.py)
 
@@ -39,11 +39,57 @@ Closed backward tubes isolate the chosen local branch. Compactness makes
 the good-center conditions Borel, and recurrence for rational radii upgrades
 the local inverse to a bijection on entire leaves.
 
-This work addresses the geometric part of
+## Entropy and saturation in Theorem A
+
+[TheoremAEntropy.lean](PesinBridge/TheoremAEntropy.lean) proves
+`InvariantGraphs.theoremA_entropy` for the continuous section above. It
+selects a common spectral cut before any partitions are supplied. Given
+a base partition as specified below, it constructs an increasing
+subordinate generator for the graph measure. The loss of partial
+entropy from the base to the graph is nonnegative.
+
+- Zero loss is equivalent to equality of the projected graph conditional
+  and the base conditional almost everywhere for this pair of labels.
+  It is also equivalent to the section mapping almost every entire base
+  fast leaf onto its lifted fast leaf.
+- Positive loss is equivalent to failure of that equality of leaves at
+  almost every center.
+
+[LossDichotomy.lean](PesinBridge/LossDichotomy.lean) spells out
+`BasePartition`. Its standard Borel label is measurable and increasing.
+Almost every atom is contained in the fast leaf and contains a backward
+tube of positive radius. The one-step conditional Shannon entropies of
+all finite codings have a common upper bound. The base conditional has
+full support near its center in leaf coordinates, expressed by
+`TubeSupport`. This is stronger than support at the center alone. No
+absolute continuity of the graph conditionals is assumed.
+
+### Reusable steps
+
+- [FastGeneration.lean](PesinBridge/FastGeneration.lean) uses recurrence
+  of the conditional pair measure to prove generation from backward
+  asymptoticity within the atoms.
+- [LiftLabel.lean](PesinBridge/LiftLabel.lean) codes the lifted atoms by
+  conditional laws. [GraphSubordinate.lean](PesinBridge/GraphSubordinate.lean)
+  checks both inclusions defining subordination on a conull Borel set.
+- [FiniteRate.lean](PesinBridge/FiniteRate.lean) identifies expected
+  information with the supremum of finite conditional entropies.
+  [EntropyRigidity.lean](PesinBridge/EntropyRigidity.lean) propagates the
+  equality case of the logarithmic inequality to all cylinders.
+- [PartialEntropy.lean](PesinBridge/PartialEntropy.lean) proves that the
+  rate is independent of the increasing subordinate label by calculating
+  a joint cylinder mass in two orders. The resulting transfer function
+  need not be integrable. [EntropyGap.lean](PesinBridge/EntropyGap.lean)
+  proves uniqueness of realized rates across cuts in one open spectral gap.
+- [SupportGerm.lean](PesinBridge/SupportGerm.lean) and
+  [SaturationLaws.lean](PesinBridge/SaturationLaws.lean) pass from
+  conditional invariance to a graph neighborhood and then to entire leaves.
+
+This is a partial formalization of
 [A nonuniform non-fractal invariance principle](https://jiesongzhang.github.io/jzm/2612.0001/).
-The zero-dimensional fast case, measurable families of parametrizations,
-general smooth Ledrappier–Young theory and the implication from zero partial
-entropy loss to local graph containment remain outside the results here.
+Constructing the required base partition from smooth volume, extending the
+center regularity to every point on a typical leaf, the general smooth
+Ledrappier–Young formulas and the dimension bounds remain open here.
 
 ## Build and verification
 

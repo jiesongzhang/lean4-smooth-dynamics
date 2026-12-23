@@ -13,6 +13,23 @@ import Lean
 #print axioms InvariantGraphs.bijective_fast_projection
 #print axioms InvariantGraphs.graph_germ_criterion
 
+#print axioms InvariantGraphs.exists_increasing_lift_label
+#print axioms InvariantGraphs.nameGenerates_of_fast
+#print axioms InvariantGraphs.finiteStep_iff_bddAbove
+#print axioms InvariantGraphs.entropy_rigidity
+#print axioms InvariantGraphs.FastRefinement.conditional_invariance
+#print axioms InvariantGraphs.FastRefinement.graph_subordinate
+#print axioms InvariantGraphs.FastRefinement.comparison
+#print axioms InvariantGraphs.conditional_fast_iff_saturation
+#print axioms InvariantGraphs.BasePartition.loss_dichotomy
+#print axioms InvariantGraphs.SubordinateMod.cross_positive
+#print axioms InvariantGraphs.mean_transfer
+#print axioms InvariantGraphs.stepRate_of_overlap
+#print axioms InvariantGraphs.IncreasingSubordinate.same_rate
+#print axioms InvariantGraphs.HasFastEntropy.unique
+#print axioms InvariantGraphs.HasFastEntropy.unique_in_gap
+#print axioms InvariantGraphs.theoremA_entropy
+
 /- Check every declaration in the bridge and the three paper modules,
 including private theorems, by the source module in the environment. -/
 open Lean Elab Command
@@ -22,18 +39,28 @@ run_cmd do
   let expected := [
     `PesinBridge.Affine, `PesinBridge.Atlas, `PesinBridge.Backwards,
     `PesinBridge.Band, `PesinBridge.BiLipschitz, `PesinBridge.Blocks,
-    `PesinBridge.Center, `PesinBridge.Composition, `PesinBridge.Discs,
-    `PesinBridge.Entire, `PesinBridge.Germ, `PesinBridge.Global,
-    `PesinBridge.Immersion, `PesinBridge.Intrinsic, `PesinBridge.Inverse,
-    `PesinBridge.Leaves, `PesinBridge.Lift, `PesinBridge.LinearFast,
-    `PesinBridge.LocalInverse, `PesinBridge.Manifold, `PesinBridge.Nonlinear,
-    `PesinBridge.Orbit, `PesinBridge.Paired, `PesinBridge.Paper,
-    `PesinBridge.Plateau, `PesinBridge.Projection, `PesinBridge.Rates,
-    `PesinBridge.Saturation, `PesinBridge.Shift, `PesinBridge.SmoothFactor,
-    `PesinBridge.Spectrum, `PesinBridge.Submersion, `PesinBridge.Support,
-    `PesinBridge.Transfer, `PesinBridge.Tube, `PesinBridge.TubeGlobal,
-    `PesinBridge.TubeLocal, `PesinBridge.TubeMeasurable, `PesinBridge.Uniform,
-    `PesinBridge.UniformPair, `PesinBridge.Whole,
+    `PesinBridge.BorelLift, `PesinBridge.Center, `PesinBridge.ChangeRate,
+    `PesinBridge.Composition, `PesinBridge.Conditioning, `PesinBridge.CrossPositive,
+    `PesinBridge.Discs, `PesinBridge.Entire, `PesinBridge.EntropyGap,
+    `PesinBridge.EntropyRigidity,
+    `PesinBridge.FastGeneration, `PesinBridge.FiniteNames, `PesinBridge.FiniteRate,
+    `PesinBridge.FiniteShannon, `PesinBridge.GeneratingLaws, `PesinBridge.Germ,
+    `PesinBridge.Gibbs, `PesinBridge.Global, `PesinBridge.GraphEntropy,
+    `PesinBridge.GraphLoss, `PesinBridge.GraphSubordinate, `PesinBridge.Immersion,
+    `PesinBridge.Intrinsic, `PesinBridge.Inverse, `PesinBridge.JoinMass,
+    `PesinBridge.KernelCode, `PesinBridge.LawCode, `PesinBridge.Leaves,
+    `PesinBridge.Lift, `PesinBridge.LiftEntropy, `PesinBridge.LiftLabel,
+    `PesinBridge.LinearFast, `PesinBridge.LocalInverse, `PesinBridge.LossDichotomy,
+    `PesinBridge.Manifold, `PesinBridge.MassRatio, `PesinBridge.MeanTransfer,
+    `PesinBridge.Nonlinear, `PesinBridge.Orbit, `PesinBridge.Paired,
+    `PesinBridge.Paper, `PesinBridge.PartialEntropy, `PesinBridge.Plateau,
+    `PesinBridge.PositiveStep, `PesinBridge.Projection, `PesinBridge.Rates,
+    `PesinBridge.Saturation, `PesinBridge.SaturationLaws, `PesinBridge.ShannonLimit,
+    `PesinBridge.Shift, `PesinBridge.SmoothFactor, `PesinBridge.Spectrum,
+    `PesinBridge.Submersion, `PesinBridge.Support, `PesinBridge.SupportGerm,
+    `PesinBridge.TheoremAEntropy, `PesinBridge.Transfer, `PesinBridge.Tube,
+    `PesinBridge.TubeGlobal, `PesinBridge.TubeLocal, `PesinBridge.TubeMeasurable,
+    `PesinBridge.Uniform, `PesinBridge.UniformPair, `PesinBridge.Whole,
     `InvariantGraphs.Leaves, `InvariantGraphs.Spectrum, `InvariantGraphs.Projection]
   let mut stats : NameMap Nat := {}
   let mut total : Nat := 0

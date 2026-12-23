@@ -9,39 +9,84 @@
 'InvariantGraphs.fast_projection_of_submersion' depends on axioms: [propext, Classical.choice, Quot.sound]
 'InvariantGraphs.bijective_fast_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
 'InvariantGraphs.graph_germ_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.exists_increasing_lift_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.nameGenerates_of_fast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.finiteStep_iff_bddAbove' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.entropy_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.FastRefinement.conditional_invariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.FastRefinement.graph_subordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.FastRefinement.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.conditional_fast_iff_saturation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.BasePartition.loss_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.SubordinateMod.cross_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.mean_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.stepRate_of_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.IncreasingSubordinate.same_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.HasFastEntropy.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.HasFastEntropy.unique_in_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.theoremA_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
 PesinBridge.Affine  15
 PesinBridge.Atlas  7
 PesinBridge.Backwards  3
 PesinBridge.Band  10
 PesinBridge.BiLipschitz  1
 PesinBridge.Blocks  2
+PesinBridge.BorelLift  4
 PesinBridge.Center  6
+PesinBridge.ChangeRate  2
 PesinBridge.Composition  4
+PesinBridge.Conditioning  8
+PesinBridge.CrossPositive  2
 PesinBridge.Discs  6
 PesinBridge.Entire  8
+PesinBridge.EntropyGap  3
+PesinBridge.EntropyRigidity  6
+PesinBridge.FastGeneration  8
+PesinBridge.FiniteNames  2
+PesinBridge.FiniteRate  8
+PesinBridge.FiniteShannon  6
+PesinBridge.GeneratingLaws  3
 PesinBridge.Germ  14
+PesinBridge.Gibbs  1
 PesinBridge.Global  19
+PesinBridge.GraphEntropy  8
+PesinBridge.GraphLoss  22
+PesinBridge.GraphSubordinate  11
 PesinBridge.Immersion  1
 PesinBridge.Intrinsic  3
 PesinBridge.Inverse  3
+PesinBridge.JoinMass  8
+PesinBridge.KernelCode  1
+PesinBridge.LawCode  1
 PesinBridge.Leaves  36
 PesinBridge.Lift  13
+PesinBridge.LiftEntropy  13
+PesinBridge.LiftLabel  2
 PesinBridge.LinearFast  6
 PesinBridge.LocalInverse  4
+PesinBridge.LossDichotomy  30
 PesinBridge.Manifold  1
+PesinBridge.MassRatio  3
+PesinBridge.MeanTransfer  8
 PesinBridge.Nonlinear  37
 PesinBridge.Orbit  2
 PesinBridge.Paired  12
 PesinBridge.Paper  5
+PesinBridge.PartialEntropy  22
 PesinBridge.Plateau  1
+PesinBridge.PositiveStep  5
 PesinBridge.Projection  19
 PesinBridge.Rates  3
 PesinBridge.Saturation  12
+PesinBridge.SaturationLaws  12
+PesinBridge.ShannonLimit  7
 PesinBridge.Shift  51
 PesinBridge.SmoothFactor  3
 PesinBridge.Spectrum  15
 PesinBridge.Submersion  9
 PesinBridge.Support  8
+PesinBridge.SupportGerm  11
+PesinBridge.TheoremAEntropy  8
 PesinBridge.Transfer  9
 PesinBridge.Tube  3
 PesinBridge.TubeGlobal  4
@@ -53,4 +98,4 @@ PesinBridge.Whole  6
 InvariantGraphs.Leaves  78
 InvariantGraphs.Spectrum  72
 InvariantGraphs.Projection  29
-PASS. Audited 565 declarations in the bridge and the paper modules.
+PASS. Audited 790 declarations in the bridge and the paper modules.

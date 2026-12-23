@@ -1,4 +1,4 @@
-# 非一致非分形不变原理的 Pesin 快叶
+# 非一致非分形不变原理的 Pesin 快叶与部分熵
 
 这是针对 [A nonuniform non-fractal invariance principle](https://jiesongzhang.github.io/jzm/2612.0001/) 的独立 Lean 4 工程。论文原工程中定义快集的三个模块保持原样。入口为 `import PesinBridge`。
 
@@ -33,6 +33,34 @@ $$
 
 等式成立时，截面在中心附近的叶坐标中与投影的局部逆一致。判据本身没有熵假设。整叶投影双射只给出每个基底点在提升叶中有唯一原像，截面是否恰好取这个原像是另一个问题。
 
+## Theorem A 的熵与饱和性
+
+入口是 [TheoremAEntropy.lean](PesinBridge/TheoremAEntropy.lean) 中的 `InvariantGraphs.theoremA_entropy`。在以上光滑性与谱隙假设下取连续不变截面，先得到共同阈值 $0<\tau<a$ 和几乎处处定义的快叶。给定满足下述条件的底分割 $\xi$，定理构造图测度 $\nu=\phi_*\mu$ 的递增从属生成分割 $\zeta$。两边的部分熵均有限。记 $\Delta=h_\mu(f,W_f)-h_\nu(F,W_F)$，则 $\Delta\ge 0$，并且
+
+$$
+\begin{aligned}
+\Delta=0
+&\iff \pi_*\nu^{\zeta}_{\phi x}=\mu^\xi_x \quad (\mu\text{-a.e. }x)\\
+&\iff \phi(W_f(x))=W_F(\phi x) \quad (\mu\text{-a.e. }x),\\
+\Delta>0
+&\iff \phi(W_f(x))\ne W_F(\phi x) \quad (\mu\text{-a.e. }x).
+\end{aligned}
+$$
+
+这里的条件测度等式对应构造出的这一对分割。饱和情形的局部正则性由 `FastPairAt` 的最后一项给出，作用在典型中心附近。
+
+### 还需提供的底空间数据
+
+[LossDichotomy.lean](PesinBridge/LossDichotomy.lean) 中的 `BasePartition` 要求标准 Borel 标签可测且递增，几乎处处原子包含于快叶且包含以中心为基点的一个正半径反向管。还要求所有有限编码的一步 Shannon 条件熵有共同上界，以及底空间条件测度满足 `TubeSupport`。后者等价于局部叶坐标下的满支撑。它要求一小片底盘的每个非空相对开集都有正质量，仅知道中心在支撑里还不够。定理没有假设提升叶上的绝对连续性。
+
+### 证明中的独立结果
+
+1. [FastGeneration.lean](PesinBridge/FastGeneration.lean) 对完整未来名字作条件抽样。一对同名点反向渐近，而条件对测度具有回归性，因此两点几乎处处相同。
+2. [LiftLabel.lean](PesinBridge/LiftLabel.lean) 用基底标签和叶上提升后的条件概率构造分割。[GraphSubordinate.lean](PesinBridge/GraphSubordinate.lean) 在图测度的同一个 Borel 满测集上验证从属性。[GraphEntropy.lean](PesinBridge/GraphEntropy.lean) 把条件概率和熵传回总空间。
+3. [FiniteRate.lean](PesinBridge/FiniteRate.lean) 将有限编码的 Shannon 上确界与一步条件原子质量的负对数积分联系起来。[EntropyRigidity.lean](PesinBridge/EntropyRigidity.lean) 用质量比的积分界和对数的严格不等式刻画等号，再由一步质量沿轨道的乘积推出全部条件分布相等。
+4. [SupportGerm.lean](PesinBridge/SupportGerm.lean) 用底盘支撑、截面连续性和叶上投影单射得到局部图像包含。[SaturationLaws.lean](PesinBridge/SaturationLaws.lean) 得到整叶结论。
+5. [PartialEntropy.lean](PesinBridge/PartialEntropy.lean) 证明任何两个递增从属标签都给出相同的部分熵。交叉条件质量几乎处处为正，两种计算共同细分质量的方式给出一个余边界。证明无需假设转移函数可积。[EntropyGap.lean](PesinBridge/EntropyGap.lean) 还证明同一开谱隙中两个已实现的熵值一致。
+
 ## 如何从 Castro 的全不稳定叶得到快叶
 
 1. [Shift.lean](PesinBridge/Shift.lean) 把线性余循环 $A$ 换成 $e^{-\sigma}A$。Lean 证明每个非零向量的指数恰好减少 $\sigma$，正反向对数可积性仍成立。在这个余循环上调用 Castro 的适配标架定理。还原比例以后，原导数的两个块分别满足下界 $e^{a-\varepsilon}$ 和上界 $e^{\sigma+\varepsilon}$。[Spectrum.lean](PesinBridge/Spectrum.lean) 处理重数与共同谱隙。
@@ -52,11 +80,11 @@ $$
 
 - 快叶构造处理阈值上方有指数的情形。一般的零维快空间分支、可测参数化族和从属生成分割的完整构造仍待处理。
 - 这里的投影主定理针对不变图测度及 $a$ 大于所有垂直指数的情形。未对任意因子测度、任意阈值证明相同结论。中心处的局部微分同胚性质尚未传递到叶上每个点。
-- 仍需从部分熵相等推出局部图像包含。工程未覆盖一般光滑情形的 Ledrappier–Young 公式和整篇 Theorem A 的无条件证明。
+- 尚需从光滑体积等原始假设构造满足上述全部条件的底分割，特别是证明局部满支撑和熵上界。一般光滑情形的 Ledrappier–Young 公式以及正损失时的维数估计仍未完成。
 
 ## 验证结果
 
-Lean 4.36.0。41 个扩展模块与 3 个论文模块，共 565 项声明通过公理检查。允许的公理只有 `propext`、`Classical.choice`、`Quot.sound`。逐模块 `leanchecker` 重放全部通过。日志见 [构建](verification/build.txt)、[公理](verification/axioms.txt) 和 [重放](verification/replay.txt)。[依赖差异](verification/imports.txt) 每行记录调整的相对模块路径、原始 SHA-256 和调整后的 SHA-256。
+Lean 4.36.0。70 个扩展模块与 3 个论文模块，共 790 项声明通过公理检查。允许的公理只有 `propext`、`Classical.choice`、`Quot.sound`。逐模块 `leanchecker` 重放全部通过。日志见 [构建](verification/build.txt)、[公理](verification/axioms.txt) 和 [重放](verification/replay.txt)。[依赖差异](verification/imports.txt) 每行记录调整的相对模块路径、原始 SHA-256 和调整后的 SHA-256。
 
 ## 复现
 
