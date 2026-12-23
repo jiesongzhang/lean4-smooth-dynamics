@@ -35,7 +35,9 @@ $$
 
 ## Theorem A 的熵与饱和性
 
-入口是 [TheoremAEntropy.lean](PesinBridge/TheoremAEntropy.lean) 中的 `InvariantGraphs.theoremA_entropy`。在以上光滑性与谱隙假设下取连续不变截面，先得到共同阈值 $0<\tau<a$ 和几乎处处定义的快叶。给定满足下述条件的底分割 $\xi$，定理构造图测度 $\nu=\phi_*\mu$ 的递增从属生成分割 $\zeta$。两边的部分熵均有限。记 $\Delta=h_\mu(f,W_f)-h_\nu(F,W_F)$，则 $\Delta\ge 0$，并且
+[TheoremAPartitions.lean](PesinBridge/TheoremAPartitions.lean) 中的 `InvariantGraphs.theoremA_partitions` 从上述光滑性、遍历性、谱隙和连续不变截面假设出发，选取共同阈值 $0<\tau<a$，构造底空间和图测度的两个递增从属生成分割 $\xi,\zeta$。两者的从属性与生成性都不要求条件绝对连续性或熵上界。图上从属性在同一个满测 Borel 集内表述。
+
+[TheoremADensity.lean](PesinBridge/TheoremADensity.lean) 中的 `InvariantGraphs.theoremA_density` 还给出标签空间上的可测核 $K$，在几乎每个原子上等于 $d_u$ 维 Hausdorff 体积的限制，质量有限且有局部满支撑。这里 $d_u$ 是快叶维数。提供下面两项几何输入后，定理给出条件密度和部分熵公式。记 $\nu=\phi_*\mu$，$\Delta=h_\mu(f,W_f)-h_\nu(F,W_F)$，则两边的部分熵均有限，$\Delta\ge 0$，并且
 
 $$
 \begin{aligned}
@@ -49,9 +51,27 @@ $$
 
 这里的条件测度等式对应构造出的这一对分割。饱和情形的局部正则性由 `FastPairAt` 的最后一项给出，作用在典型中心附近。
 
-### 还需提供的底空间数据
+### 还需从光滑体积证明的两项几何输入
 
-[LossDichotomy.lean](PesinBridge/LossDichotomy.lean) 中的 `BasePartition` 要求标准 Borel 标签可测且递增，几乎处处原子包含于快叶且包含以中心为基点的一个正半径反向管。还要求所有有限编码的一步 Shannon 条件熵有共同上界，以及底空间条件测度满足 `TubeSupport`。后者等价于局部叶坐标下的满支撑。它要求一小片底盘的每个非空相对开集都有正质量，仅知道中心在支撑里还不够。定理没有假设提升叶上的绝对连续性。
+1. [FastFubini.lean](PesinBridge/FastFubini.lean) 中的 `FastFubini` 要求每条快叶上 $d_u$ 维 Hausdorff 测度都为零的 Borel 集是 $\mu$ 零集。`fastFubini_of_plaque_chart` 给出一个充分条件。只需一个可测的乘积参数化，其乘积测度像与 $\mu$ 不互相奇异。几乎每个纵切片须落在一条快叶上，切片参数测度对同维 Hausdorff 测度绝对连续，切片映射的逆为 Lipschitz。切片间无需统一常数，也无需和分割标签相容。遍历性把这个局部结果推广到全空间。[TubeCountable.lean](PesinBridge/TubeCountable.lean) 在去掉一个零集后证明每条快叶只遇到可数多个标签，[FubiniAtoms.lean](PesinBridge/FubiniAtoms.lean) 据此推出 $\mu_x^\xi\ll K_{\xi(x)}$。
+2. [VolumeJacobian.lean](PesinBridge/VolumeJacobian.lean) 中的 `VolumeJacobian` 要求可测可积的对数 Jacobian $\psi$、叶体积的一步换元公式，以及每个有界反向管内沿过去轨道的畸变控制。允许 Hölder 常数以 $e^{\varepsilon n}$ 增长，只需 $\varepsilon<\beta\tau$，对管内叶体积几乎处处成立即可。[FastArea.lean](PesinBridge/FastArea.lean) 利用 Castro 的面积公式，将换元问题化为核对 $e^\psi$ 与参数化快叶上的切向 Jacobian 相符。全局 Hölder 情形另有 `volumeJacobian_of_holder`。
+
+[FastDensity.lean](PesinBridge/FastDensity.lean) 调用 Castro 的收缩原子密度定理。以 $K_x$ 简记 $K_{\xi(x)}$，则对几乎每个 $x$，
+
+$$
+W_x(y)=\exp\!\sum_{n\ge1}\big(\psi(f^{-n}x)-\psi(f^{-n}y)\big),\quad
+Z_x=\int W_x\,dK_x,\quad
+\mu_x^\xi=\frac{W_x}{Z_x}K_x.
+$$
+
+因此 $K_x\ll\mu_x^\xi$，局部满支撑传给条件测度。[JacobianEntropy.lean](PesinBridge/JacobianEntropy.lean) 证明
+
+$$
+-\log\mu_x^\xi(f^{-1}\xi(fx))
+=\psi(x)+\log Z_x-\log Z_{fx},\qquad h_\mu(f,W_f)=\int\psi\,d\mu.
+$$
+
+这里无需假设 $\log Z$ 可积。[TheoremAEntropy.lean](PesinBridge/TheoremAEntropy.lean) 保留了另一种用法。若已有满足 [BasePartition](PesinBridge/LossDichotomy.lean) 的标签，可以直接从有限熵和局部满支撑推出损失判据。两条路线都没有假设图测度的条件绝对连续性。
 
 ### 证明中的独立结果
 
@@ -78,13 +98,13 @@ $$
 
 ## 证明范围
 
-- 快叶构造处理阈值上方有指数的情形。一般的零维快空间分支、可测参数化族和从属生成分割的完整构造仍待处理。
+- 快叶构造处理阈值上方有指数的情形。零维快空间分支和一般的可测参数化族仍待处理。构造分割和叶体积核时，无需选择可测参数化族。
 - 这里的投影主定理针对不变图测度及 $a$ 大于所有垂直指数的情形。未对任意因子测度、任意阈值证明相同结论。中心处的局部微分同胚性质尚未传递到叶上每个点。
-- 尚需从光滑体积等原始假设构造满足上述全部条件的底分割，特别是证明局部满支撑和熵上界。一般光滑情形的 Ledrappier–Young 公式以及正损失时的维数估计仍未完成。
+- 尚需从论文的光滑体积假设推出上述快叶 Fubini 性质，并构造满足换元和畸变估计的可测对数 Jacobian。一般光滑情形的 Ledrappier–Young 公式以及正损失时的维数估计仍未完成。
 
 ## 验证结果
 
-Lean 4.36.0。70 个扩展模块与 3 个论文模块，共 790 项声明通过公理检查。允许的公理只有 `propext`、`Classical.choice`、`Quot.sound`。逐模块 `leanchecker` 重放全部通过。日志见 [构建](verification/build.txt)、[公理](verification/axioms.txt) 和 [重放](verification/replay.txt)。[依赖差异](verification/imports.txt) 每行记录调整的相对模块路径、原始 SHA-256 和调整后的 SHA-256。
+Lean 4.36.0。99 个扩展模块与 3 个论文模块，共 994 项声明通过公理检查。允许的公理只有 `propext`、`Classical.choice`、`Quot.sound`。逐模块 `leanchecker` 重放全部通过。日志见 [构建](verification/build.txt)、[公理](verification/axioms.txt) 和 [重放](verification/replay.txt)。[依赖差异](verification/imports.txt) 每行记录调整的相对模块路径、原始 SHA-256 和调整后的 SHA-256。
 
 ## 复现
 
@@ -100,11 +120,11 @@ lake --packages=.lake/compact.json env python tools/replay.py
 
 内存有限时可把环境变量 `LEAN_NUM_THREADS` 设为 2。Linux 本次编译使用 3。逐模块重放默认串行，可通过 `REPLAY_JOBS` 调整。新模块开启警告即错误。公理检查覆盖所有新增模块和三份论文模块中的声明，包括生成和私有声明。重放以各模块导入后的环境为起点，不单独重放整个 Mathlib。
 
-扩展按相对路径引用仓库根目录。验证时用 Lake 的本地路径覆盖指向固定版本的外部依赖，使用标准 Mathlib 缓存。[compact.py](tools/compact.py) 在 `.lake/compact-pesin` 中创建独立副本，将 Castro 库七处 `import Mathlib` 换为所需子模块，在一处补入 Hausdorff 测度的导入。只调整导入，不改定义、定理、证明或选项。脚本生成的两个源码目录已与实测依赖逐文件比对。原始整包导入配置未完成全量测试。
+扩展按相对路径引用仓库根目录。验证时用 Lake 的本地路径覆盖指向固定版本的外部依赖，使用标准 Mathlib 缓存。[compact.py](tools/compact.py) 在 `.lake/compact-pesin` 中创建独立副本，将 Castro 库九处 `import Mathlib` 换为所需子模块，补入一处 Hausdorff 测度导入，并将 SRB 定义文件中的 Section2EM 导入缩减为所需的概率核模块。只调整导入，不改定义、定理、证明或选项。脚本生成的两个源码目录已与实测依赖逐文件比对。原始整包导入配置未完成全量测试。
 
 ## 依赖和来源
 
-- M. M. Castro 的 [Lean 工程](https://github.com/Manzatto/exponencial_mixing_implies_wip_for_SRB_measures/tree/c1d64fefda04df5a24ee4cdb93ed32deb82dcb69) 提供 Lyapunov 范数、适配标架、局部坐标、图变换与叶组装等基础定理。这里按固定版本引入依赖。压缩包不包含该仓库的源码。
+- M. M. Castro 的 [Lean 工程](https://github.com/Manzatto/exponencial_mixing_implies_wip_for_SRB_measures/tree/c1d64fefda04df5a24ee4cdb93ed32deb82dcb69) 提供 Lyapunov 范数、适配标架、局部坐标、图变换、叶组装、面积公式与密度识别等定理。这里按固定版本引入依赖。压缩包不包含该仓库的源码。
 - [本仓库根目录](../../README.zh.md) 提供快集、切空间分解和谱传递。其可选的 `SmoothDynamicsErgodic.BundleSpectrum` 复用 Castro 依赖自带的 `ErgodicTheory` 子集，避免重复注册同名模块。将来与整篇论文合并时，应统一 `ErgodicTheory` 来源，原论文的熵模块还需要更完整的依赖。
 - 论文原工程 `TheoremA-Geometry-Lean4` 的 `InvariantGraphs/Leaves.lean`、`InvariantGraphs/Spectrum.lean`、`InvariantGraphs/Projection.lean` 按原文件纳入，已逐字节比对。本包独立于原论文工程。
 - [验证记录](verification/) 给出构建、公理检查、逐模块重放及依赖导入调整的摘要。

@@ -35,6 +35,27 @@ import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Ring
 """
 ROOTS = {
+ 'Basic': """import Mathlib.Probability.BrownianMotion.GaussianProjectiveFamily
+import Mathlib.Probability.Distributions.Gaussian.Real
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.Dynamics.Ergodic.Ergodic
+import Mathlib.Dynamics.BirkhoffSum.NormedSpace
+import Mathlib.Topology.ContinuousMap.Compact
+import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousMap
+import Mathlib.Tactic.FunProp
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Linarith
+""",
+ 'Pesin/Maldonado/Proofs/SRBDensityAux': """import Mathlib.Probability.Kernel.CompProdEqIff
+import Mathlib.Probability.Kernel.Composition.WithDensity
+import Mathlib.Analysis.SpecialFunctions.Exp
+import Mathlib.Analysis.SpecificLimits.Normed
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Ring
+""",
+
  'Manifold/RiemannianDistance': BASE,
  'Pesin/Defs/Regularity': BASE,
  'Pesin/Oseledets/Splitting': BASE,
@@ -44,6 +65,15 @@ ROOTS = {
  'Pesin/Charts/ExponentialApproximation': POW,
 }
 def compact(folder):
+    # SRB only needs the kernel API from the Section2EM import tree.
+    srb = folder / 'RenormalisationCLT/Pesin/Defs/SRB.lean'
+    orig = srb.read_bytes().replace(b'\r\n', b'\n')
+    old = b'import RenormalisationCLT.Section2EM\n'
+    if orig.count(old) != 1:
+        raise ValueError(f'Unexpected source header in {srb}')
+    new = orig.replace(old, b'import Mathlib.Probability.Kernel.CompProdEqIff\n')
+    srb.write_bytes(new)
+    print('Pesin/Defs/SRB', hashlib.sha256(orig).hexdigest(), hashlib.sha256(new).hexdigest())
     unstable = folder / 'RenormalisationCLT/Pesin/Defs/Unstable.lean'
     original = unstable.read_bytes().replace(b'\r\n', b'\n')
     updated = b'import Mathlib.MeasureTheory.Measure.Hausdorff\n' + original

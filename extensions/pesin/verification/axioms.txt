@@ -25,6 +25,20 @@
 'InvariantGraphs.HasFastEntropy.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
 'InvariantGraphs.HasFastEntropy.unique_in_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'InvariantGraphs.theoremA_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.measurable_hausdorff_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.ae_finite_tube_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.exists_fast_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.ae_tube_subset_fastLeaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.FastAtoms.reference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.countable_fast_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.fastFubini_of_plaque_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.FastFubini.law_ac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.ae_fastLeaf_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.LeafJacobian.density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.LeafJacobian.entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.theoremA_partitions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.theoremA_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+PesinBridge.AEPast  3
 PesinBridge.Affine  15
 PesinBridge.Atlas  7
 PesinBridge.Backwards  3
@@ -34,6 +48,8 @@ PesinBridge.Blocks  2
 PesinBridge.BorelLift  4
 PesinBridge.Center  6
 PesinBridge.ChangeRate  2
+PesinBridge.CompactBlock  1
+PesinBridge.CompactHausdorff  10
 PesinBridge.Composition  4
 PesinBridge.Conditioning  8
 PesinBridge.CrossPositive  2
@@ -41,10 +57,17 @@ PesinBridge.Discs  6
 PesinBridge.Entire  8
 PesinBridge.EntropyGap  3
 PesinBridge.EntropyRigidity  6
+PesinBridge.FastArea  9
+PesinBridge.FastAtoms  12
+PesinBridge.FastDensity  18
+PesinBridge.FastFubini  4
 PesinBridge.FastGeneration  8
+PesinBridge.FastPartition  9
+PesinBridge.FiberDomination  3
 PesinBridge.FiniteNames  2
 PesinBridge.FiniteRate  8
 PesinBridge.FiniteShannon  6
+PesinBridge.FubiniAtoms  2
 PesinBridge.GeneratingLaws  3
 PesinBridge.Germ  14
 PesinBridge.Gibbs  1
@@ -55,9 +78,13 @@ PesinBridge.GraphSubordinate  11
 PesinBridge.Immersion  1
 PesinBridge.Intrinsic  3
 PesinBridge.Inverse  3
+PesinBridge.JacobianDistortion  7
+PesinBridge.JacobianEntropy  7
+PesinBridge.JacobianIterate  3
 PesinBridge.JoinMass  8
 PesinBridge.KernelCode  1
 PesinBridge.LawCode  1
+PesinBridge.LeafVolumeSupport  18
 PesinBridge.Leaves  36
 PesinBridge.Lift  13
 PesinBridge.LiftEntropy  13
@@ -68,6 +95,7 @@ PesinBridge.LossDichotomy  30
 PesinBridge.Manifold  1
 PesinBridge.MassRatio  3
 PesinBridge.MeanTransfer  8
+PesinBridge.MeasurableAnchor  2
 PesinBridge.Nonlinear  37
 PesinBridge.Orbit  2
 PesinBridge.Paired  12
@@ -77,6 +105,7 @@ PesinBridge.Plateau  1
 PesinBridge.PositiveStep  5
 PesinBridge.Projection  19
 PesinBridge.Rates  3
+PesinBridge.ReturnShrink  5
 PesinBridge.Saturation  12
 PesinBridge.SaturationLaws  12
 PesinBridge.ShannonLimit  7
@@ -86,16 +115,29 @@ PesinBridge.Spectrum  15
 PesinBridge.Submersion  9
 PesinBridge.Support  8
 PesinBridge.SupportGerm  11
+PesinBridge.TheoremADensity  8
 PesinBridge.TheoremAEntropy  8
+PesinBridge.TheoremAPartitions  8
 PesinBridge.Transfer  9
 PesinBridge.Tube  3
+PesinBridge.TubeBlock  9
+PesinBridge.TubeClearance  3
+PesinBridge.TubeCode  4
+PesinBridge.TubeCountable  2
+PesinBridge.TubeDistance  15
+PesinBridge.TubeFinite  12
 PesinBridge.TubeGlobal  4
+PesinBridge.TubeKernel  5
+PesinBridge.TubeLabel  2
+PesinBridge.TubeLeaf  2
 PesinBridge.TubeLocal  8
 PesinBridge.TubeMeasurable  3
+PesinBridge.TubeReference  8
 PesinBridge.Uniform  6
 PesinBridge.UniformPair  8
+PesinBridge.VolumeJacobian  13
 PesinBridge.Whole  6
 InvariantGraphs.Leaves  78
 InvariantGraphs.Spectrum  72
 InvariantGraphs.Projection  29
-PASS. Audited 790 declarations in the bridge and the paper modules.
+PASS. Audited 994 declarations in the bridge and the paper modules.
