@@ -239,6 +239,10 @@ The [sequence model](extensions/pesin/PesinBridge/AbsoluteHolonomy.lean)
 also gives two-sided absolute continuity between parallel transversals.
 The separate Lake project keeps the default dependency list unchanged.
 
+## Center graphs and factor comparisons
+
+The [C¹ dimension criterion](extensions/pesin/PesinBridge/DRegularity.lean) uses smooth fast leaves only on the base. Under the vertical growth bound, absence of a dimension gain forces pointwise Lipschitz estimates on typical fast leaves. The [center application](extensions/pesin/PesinBridge/DCenter.lean) uses a typical patch and slope comparisons. The [joint extension](extensions/ly-graphs/README.md) connects the geometric flags of the independent Ledrappier–Young library to Theorem B and the exact formula in Theorem D. Both applications retain explicit geometric hypotheses.
+
 ## Scope and contributions
 
 The extension treats positive-dimensional fast bands on compact connected

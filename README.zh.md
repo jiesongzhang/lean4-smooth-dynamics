@@ -141,6 +141,12 @@ bash replay-ergodic.sh
 
 [非自治坐标模型](extensions/pesin/PesinBridge/AbsoluteHolonomy.lean) 还给出了平行横截面之间快叶 holonomy 的双向绝对连续性。扩展使用独立的 Lake 工程，主库的默认依赖保持不变。
 
+## 中心图与因子比较
+
+[提升映射只需 $C^1$ 的维数判据](extensions/pesin/PesinBridge/DRegularity.lean) 从维数没有增加推出典型快叶上的点态 Lipschitz 估计。[中心图的证明说明](extensions/pesin/TheoremD.zh.md) 列出具体扰动还需验证的几何条件。
+
+[联合工程](extensions/ly-graphs/README.md) 接入独立的 Ledrappier–Young 库。[Theorem B](extensions/ly-graphs/TheoremB.lean) 从几何旗标和叶片投影推出因子比较，双向相加的等式还需局部乘积维数恒等式。[Theorem D 的联合入口](extensions/ly-graphs/CenterJoint.lean) 从中心图几何得到严格维数增益，利用因子比较得到第二层熵上界，并在正反向几何旗标等条件下证明图测度精确维及其公式。
+
 ## 证明边界
 
 证明由 OpenAI Codex 辅助编写。公理检查只允许 `propext`、`Classical.choice` 和 `Quot.sound`。快叶扩展处理快空间维数为正的情形。一般光滑情形的 Ledrappier–Young 公式仍待完成，Theorem A 的证明不依赖该公式。欢迎提交可复用的引理和对定理表述的审查。
