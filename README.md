@@ -231,6 +231,10 @@ $\underline{\dim}_B\Phi(M)\ge k+1-b/a$, where $k=\dim M$.
 The proof estimates the probability of a graph ball using one fast foliation
 and the vertical growth along the graph.
 
+[theoremC](extensions/pesin/PesinBridge/TheoremC.lean) selects a rate $\gamma$ that is zero or a positive vertical exponent. At positive entropy loss the intrinsic oscillation has lower and upper logarithmic exponents in $[\gamma/A,\gamma/a]$, where $A$ is the largest base exponent. The lower box dimension is at least $k+1-\gamma/a$. See the [proof notes in Chinese](extensions/pesin/TheoremC.zh.md) for positivity and the pointwise rigidity criterion.
+
+[two_graphs](extensions/pesin/PesinBridge/ExampleGraphs.lean) constructs two projective skew products over the same cat map. Their vertical spectra in the affine chart agree, yet their oscillation exponents differ at every center. The proof uses uniform two-sided power bounds. It treats the first cosine mode and computes derivatives in the affine chart. A global smooth manifold instance for the projective bundle and a Haar entropy calculation are outside this example.
+
 The [sequence model](extensions/pesin/PesinBridge/AbsoluteHolonomy.lean)
 also gives two-sided absolute continuity between parallel transversals.
 The separate Lake project keeps the default dependency list unchanged.

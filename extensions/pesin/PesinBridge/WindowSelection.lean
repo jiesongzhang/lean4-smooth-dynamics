@@ -53,17 +53,18 @@ variable [MetricSpace X] [BorelSpace X] [MetricSpace Z]
     {f : X ≃ X} {F : Z → Z} {φ : X → Z} {K : ℝ≥0} {r u : ℝ}
 
 set_option maxHeartbeats 600000 in
-/-- Uniformize a local two-term estimate, allowing a rate with small mean
-in place of the fixed rate on the exceptional set. -/
-theorem window_selection (hφ : Continuous φ) (hsem : Function.Semiconj φ f F)
-    (hF : LipschitzWith K F) (hr : 0 < r) (hru : r < u)
+/-- Also applies to negative target rates. The given rate remains a pointwise
+lower bound, so an auxiliary distance decaying at that rate can be included. -/
+theorem window_selection_signed {W : Type*} [MetricSpace W] {q : X → W}
+    (hq : Continuous q) (hφ : Continuous φ) (hsem : Function.Semiconj φ f F)
+    (hF : LipschitzWith K F) (hru : r < u)
     (hloc : ∀ᵐ x ∂μ, ∀ᶠ m : ℕ in atTop, ∃ C : ℝ, 0 < C ∧ ∀ᶠ y in 𝓝 x,
       dist (φ (f^[m] x)) (φ (f^[m] y)) ≤ Real.exp ((m : ℝ) * r) * dist (φ x) (φ y) ∨
-      dist (φ (f^[m] x)) (φ (f^[m] y)) ≤ C * dist x y) :
+      dist (φ (f^[m] x)) (φ (f^[m] y)) ≤ C * dist (q x) (q y)) :
     ∃ m : ℕ, 0 < m ∧ ∃ C δ : ℝ, 0 < C ∧ 0 < δ ∧ ∃ A : X → ℝ, Measurable A ∧
-      Integrable A μ ∧ (∫ x, A x ∂μ) < u ∧ ∀ x y, dist x y < δ →
+      Integrable A μ ∧ (∫ x, A x ∂μ) < u ∧ (∀ x, r ≤ A x) ∧ ∀ x y, dist x y < δ →
       dist (φ (f^[m] x)) (φ (f^[m] y)) ≤ Real.exp ((m : ℝ) * A x) * dist (φ x) (φ y) ∨
-      dist (φ (f^[m] x)) (φ (f^[m] y)) ≤ C * dist x y := by
+      dist (φ (f^[m] x)) (φ (f^[m] y)) ≤ C * dist (q x) (q y) := by
   let C := fun n : ℕ => (n : ℝ) + 1
   let δ := fun n => 1 / C n
   have hc (n) : 0 < C n := by unfold C; positivity
@@ -72,7 +73,7 @@ theorem window_selection (hφ : Continuous φ) (hsem : Function.Semiconj φ f F)
     fun i j hij => one_div_le_one_div_of_le (hc i) (hc' hij)
   let B := fun m n : ℕ => {x | ∀ y, δ n ≤ dist x y ∨
     dist (φ (f^[m] x)) (φ (f^[m] y)) ≤ Real.exp ((m : ℝ) * r) * dist (φ x) (φ y) ∨
-    dist (φ (f^[m] x)) (φ (f^[m] y)) ≤ C n * dist x y}
+    dist (φ (f^[m] x)) (φ (f^[m] y)) ≤ C n * dist (q x) (q y)}
   have hB (m n : ℕ) : MeasurableSet (B m n) := by
     have ht : Continuous fun x => φ (f^[m] x) := by
       simp_rw [hsem.iterate_right m _]
@@ -84,7 +85,7 @@ theorem window_selection (hφ : Continuous φ) (hsem : Function.Semiconj φ f F)
       (isClosed_le continuous_const (continuous_id.dist continuous_const)).union
         ((isClosed_le (ht.dist continuous_const) (continuous_const.mul
           (hφ.dist continuous_const))).union (isClosed_le (ht.dist continuous_const)
-            (continuous_const.mul (continuous_id.dist continuous_const))))
+            (continuous_const.mul (hq.dist continuous_const))))
   have hmono (m) : Monotone (B m) := by
     intro i j hij x hx y
     rcases hx y with hxy | hxy | hxy
@@ -107,14 +108,15 @@ theorem window_selection (hφ : Continuous φ) (hsem : Function.Semiconj φ f F)
     have hy : y ∈ ball x η := mem_ball.mpr (by rw [dist_comm]; exact hl.trans h1)
     exact .inr ((hs hy).imp_right fun he =>
       he.trans (mul_le_mul_of_nonneg_right h2 dist_nonneg))
-  let L := Real.log ((K : ℝ) + 2)
-  have hL : 0 < L := Real.log_pos (by linarith only [K.coe_nonneg])
+  let L := Real.log ((K : ℝ) + 2) + |r|
+  have hL : 0 < L := add_pos_of_pos_of_nonneg
+    (Real.log_pos (by linarith only [K.coe_nonneg])) (abs_nonneg _)
   obtain ⟨m, hm, n, hn⟩ := window_large_block hmono hlarge (div_pos (sub_pos.mpr hru) hL)
   let g := (B m n)ᶜ.indicator (fun _ => L)
   have hg : Integrable g μ := (integrable_const L).indicator (hB m n).compl
   refine ⟨m, hm, C n, δ n, hc n, one_div_pos.mpr (hc n), fun x => r + g x,
     measurable_const.add (measurable_const.indicator (hB m n).compl),
-    (integrable_const r).add hg, ?_, ?_⟩
+    (integrable_const r).add hg, ?_, ?_, ?_⟩
   · rw [integral_add (integrable_const r) hg, integral_const]
     unfold g
     rw [integral_indicator (hB m n).compl, setIntegral_const, measureReal_compl (hB m n),
@@ -122,6 +124,8 @@ theorem window_selection (hφ : Continuous φ) (hsem : Function.Semiconj φ f F)
     have hb : (1 - μ.real (B m n)) * L < u - r :=
       (lt_div_iff₀ hL).mp (by linarith only [hn])
     linarith only [hb]
+  · exact fun x => le_add_of_nonneg_right
+      (indicator_nonneg (fun _ _ => hL.le) x)
   intro x y hxy
   dsimp only
   by_cases hx : x ∈ B m n
@@ -131,13 +135,29 @@ theorem window_selection (hφ : Continuous φ) (hsem : Function.Semiconj φ f F)
   · left
     have he : g x = L := indicator_of_mem hx _
     have hK : (K : ℝ) ≤ Real.exp (r + L) := by
-      refine le_trans (b := Real.exp L) ?_ (Real.exp_le_exp.mpr (le_add_of_nonneg_left hr.le))
-      unfold L
+      refine le_trans (b := Real.exp (Real.log ((K : ℝ) + 2))) ?_
+        (Real.exp_le_exp.mpr (by unfold L; linarith only [neg_le_abs r]))
       rw [Real.exp_log (by positivity)]
       exact le_add_of_nonneg_right (by norm_num)
     rw [he, hsem.iterate_right m x, hsem.iterate_right m y, Real.exp_nat_mul]
     refine ((hF.iterate m).dist_le_mul _ _).trans ?_
     rw [NNReal.coe_pow]
     exact mul_le_mul_of_nonneg_right (pow_le_pow_left₀ K.coe_nonneg hK _) dist_nonneg
+
+/-- Uniformize a local two-term estimate, allowing a rate with small mean
+in place of the fixed rate on the exceptional set. -/
+theorem window_selection (hφ : Continuous φ) (hsem : Function.Semiconj φ f F)
+    (hF : LipschitzWith K F) (hr : 0 < r) (hru : r < u)
+    (hloc : ∀ᵐ x ∂μ, ∀ᶠ m : ℕ in atTop, ∃ C : ℝ, 0 < C ∧ ∀ᶠ y in 𝓝 x,
+      dist (φ (f^[m] x)) (φ (f^[m] y)) ≤ Real.exp ((m : ℝ) * r) * dist (φ x) (φ y) ∨
+      dist (φ (f^[m] x)) (φ (f^[m] y)) ≤ C * dist x y) :
+    ∃ m : ℕ, 0 < m ∧ ∃ C δ : ℝ, 0 < C ∧ 0 < δ ∧ ∃ A : X → ℝ, Measurable A ∧
+      Integrable A μ ∧ (∫ x, A x ∂μ) < u ∧ ∀ x y, dist x y < δ →
+      dist (φ (f^[m] x)) (φ (f^[m] y)) ≤ Real.exp ((m : ℝ) * A x) * dist (φ x) (φ y) ∨
+      dist (φ (f^[m] x)) (φ (f^[m] y)) ≤ C * dist x y := by
+  have _ := hr
+  obtain ⟨m, hm, C, δ, hC, hδ, A, hA, hi, hu, _, hs⟩ :=
+    window_selection_signed continuous_id hφ hsem hF hru hloc
+  exact ⟨m, hm, C, δ, hC, hδ, A, hA, hi, hu, hs⟩
 
 end InvariantGraphs

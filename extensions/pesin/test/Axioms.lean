@@ -136,6 +136,15 @@ import Lean
 #print axioms InvariantGraphs.window_packing
 #print axioms InvariantGraphs.window_gain
 #print axioms InvariantGraphs.theoremA
+#print axioms InvariantGraphs.theoremC
+#print axioms InvariantGraphs.ExampleCat.two_graphs
+#print axioms InvariantGraphs.ExampleProjective.compact_plane
+#print axioms InvariantGraphs.ExampleProjective.skew_rates
+#print axioms InvariantGraphs.ae_leafBall_topology
+#print axioms InvariantGraphs.critical_disk_rate
+#print axioms InvariantGraphs.ae_leafBall_separation
+#print axioms InvariantGraphs.ae_leafBall_upper
+#print axioms InvariantGraphs.tube_lift_of_vertical_positive
 
 /- Check every declaration in the bridge and the three paper modules,
 including private theorems, by the source module in the environment. -/
@@ -144,6 +153,49 @@ set_option maxHeartbeats 0 in
 run_cmd do
   let env ← getEnv
   let expected := [
+    `PesinBridge.ExampleCat,
+    `PesinBridge.ExampleGraphs,
+    `PesinBridge.ExampleOscillation,
+    `PesinBridge.ExampleProjective,
+    `PesinBridge.ExampleProjectiveChart,
+    `PesinBridge.ExampleProjectiveSkew,
+    `PesinBridge.ExampleRecurrence,
+    `PesinBridge.ExampleScalar,
+    `PesinBridge.ExampleSeparation,
+    `PesinBridge.ExampleSpectrum,
+    `PesinBridge.ExampleSpectrumDefs,
+    `PesinBridge.ExampleUpper,
+    `PesinBridge.CChoose,
+    `PesinBridge.CFlag,
+    `PesinBridge.CGaps,
+    `PesinBridge.CGapsChart,
+    `PesinBridge.CGapsLower,
+    `PesinBridge.CGapsPast,
+    `PesinBridge.CGapsReturn,
+    `PesinBridge.CGapsWitness,
+    `PesinBridge.CGeometry,
+    `PesinBridge.CInnerBlocks,
+    `PesinBridge.CInnerDecay,
+    `PesinBridge.CInnerInverse,
+    `PesinBridge.CInnerLeaf,
+    `PesinBridge.CInnerPositive,
+    `PesinBridge.CInnerSelection,
+    `PesinBridge.CInnerSmooth,
+    `PesinBridge.CInnerVertical,
+    `PesinBridge.CLength,
+    `PesinBridge.CLengthBlock,
+    `PesinBridge.CLengthCone,
+    `PesinBridge.CLengthDisk,
+    `PesinBridge.CLengthLift,
+    `PesinBridge.CLengthLocal,
+    `PesinBridge.CLengthMeas,
+    `PesinBridge.CLengthPair,
+    `PesinBridge.CLengthTopology,
+    `PesinBridge.CLengthUpper,
+    `PesinBridge.CPointwise,
+    `PesinBridge.CResult,
+    `PesinBridge.CSelect,
+    `PesinBridge.TheoremC,
     `PesinBridge.AEPast, `PesinBridge.AbsoluteHolonomy, `PesinBridge.Affine,
     `PesinBridge.AffinePatch, `PesinBridge.AlignedBox, `PesinBridge.AlignedProjection,
     `PesinBridge.AreaBound, `PesinBridge.Atlas, `PesinBridge.AtomBound,

@@ -1,6 +1,10 @@
-# 非一致非分形不变原理的 Theorem A 与 Pesin 快叶
+# 非一致非分形不变原理的 Theorem A、C 与 Pesin 快叶
 
 这是针对 [A nonuniform non-fractal invariance principle](https://jiesongzhang.github.io/jzm/2612.0001/) 的独立 Lean 4 工程。论文原工程中定义快集的三个模块保持原样。入口为 `import PesinBridge`。
+
+## Theorem C 和 §6 的例子
+
+[theoremC](PesinBridge/TheoremC.lean) 在正损失下选出零或一个正垂直指数 $\gamma$，将内蕴振荡的对数比限制在 $[\gamma/A,\gamma/a]$ 之间，并将下盒维估计改进为 $k+1-\gamma/a$。[two_graphs](PesinBridge/ExampleGraphs.lean) 在同一个猫映射上构造垂直谱相同、每个中心的振荡指数都不同的两个射影斜积。[中文说明](TheoremC.zh.md) 给出证明和适用范围。
 
 ## Theorem A
 
@@ -165,11 +169,11 @@ $$
 
 - 快叶构造处理阈值上方有指数的情形。零维快空间分支和一般的可测参数化族仍待处理。构造分割和叶体积核时，无需选择可测参数化族。
 - 这里的投影主定理针对不变图测度及 $a$ 大于所有垂直指数的情形。未对任意因子测度、任意阈值证明相同结论。
-- 正损失分支使用单个快叶分割的直接证明。一般光滑情形的 Ledrappier–Young 公式、图测度精确维以及原文的其他主定理不在本结论内。
+- 正损失分支使用单个快叶分割的直接证明。一般光滑情形的 Ledrappier–Young 公式、图测度精确维以及原文的 Theorem B、D不在本结论内。
 
 ## 验证结果
 
-Lean 4.36.0。254 个扩展模块与 3 个论文模块，共 2205 项声明通过公理检查。允许的公理只有 `propext`、`Classical.choice`、`Quot.sound`。逐模块 `leanchecker` 重放全部通过。日志见 [构建](verification/build.txt)、[公理](verification/axioms.txt) 和 [重放](verification/replay.txt)。[依赖差异](verification/imports.txt) 每行记录调整的相对模块路径、原始 SHA-256 和调整后的 SHA-256。
+Lean 4.36.0。297 个扩展模块与 3 个论文模块，共 2572 项声明通过公理检查。允许的公理只有 `propext`、`Classical.choice`、`Quot.sound`。逐模块 `leanchecker` 重放全部通过。日志见 [构建](verification/build.txt)、[公理](verification/axioms.txt) 和 [重放](verification/replay.txt)。[依赖差异](verification/imports.txt) 每行记录调整的相对模块路径、原始 SHA-256 和调整后的 SHA-256。
 
 ## 复现
 

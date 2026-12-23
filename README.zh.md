@@ -137,6 +137,8 @@ bash replay-ergodic.sh
 
 [theoremA](extensions/pesin/PesinBridge/TheoremA.lean) 将上述结论与正损失分支合并。记基底维数为 $k$，图测度为 $\nu$。若 $\Delta>0$，则最大垂直指数满足 $0<b<a$，并有 $\underline{\dim}_H\nu\ge k+(1/b-1/a)\Delta>k$ 和 $\underline{\dim}_B\Phi(M)\ge k+1-b/a$。[中文证明说明](extensions/pesin/TheoremA.zh.md) 介绍如何只用所选快叶和垂直方向推出这两条下界。
 
+[theoremC](extensions/pesin/PesinBridge/TheoremC.lean) 在正损失下选出零或一个正垂直指数 $\gamma$，将内蕴振荡的对数比限制在 $[\gamma/A,\gamma/a]$ 之间，并将下盒维估计改进为 $k+1-\gamma/a$。[two_graphs](extensions/pesin/PesinBridge/ExampleGraphs.lean) 在同一个猫映射上构造垂直谱相同、每个中心的振荡指数都不同的两个射影斜积。[中文说明](extensions/pesin/TheoremC.zh.md) 给出证明和适用范围。
+
 [非自治坐标模型](extensions/pesin/PesinBridge/AbsoluteHolonomy.lean) 还给出了平行横截面之间快叶 holonomy 的双向绝对连续性。扩展使用独立的 Lake 工程，主库的默认依赖保持不变。
 
 ## 证明边界

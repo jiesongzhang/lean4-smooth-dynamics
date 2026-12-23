@@ -1,10 +1,16 @@
-# Pesin fast leaves and Theorem A for invariant graphs
+# Pesin fast leaves and Theorems A and C for invariant graphs
 
 [中文说明](README.zh.md) · [Axiom audit](test/Axioms.lean) · [Proof replay](tools/replay.py)
 
 This optional Lean 4.36.0 project studies fast unstable manifolds at an
 intermediate Lyapunov gap. The total space may have **positive** exponents
 below the cut. The default `SmoothDynamics` build is unchanged.
+
+## Theorem C and the example in §6
+
+[theoremC](PesinBridge/TheoremC.lean) selects a rate $\gamma$ that is zero or a positive vertical exponent. At positive entropy loss the intrinsic oscillation has lower and upper logarithmic exponents in $[\gamma/A,\gamma/a]$, where $A$ is the largest base exponent. The lower box dimension is at least $k+1-\gamma/a$. See the [proof notes in Chinese](TheoremC.zh.md) for positivity and the pointwise rigidity criterion.
+
+[two_graphs](PesinBridge/ExampleGraphs.lean) constructs two projective skew products over the same cat map. Their vertical spectra in the affine chart agree, yet their oscillation exponents differ at every center. The proof uses uniform two-sided power bounds. It treats the first cosine mode and computes derivatives in the affine chart. A global smooth manifold instance for the projective bundle and a Haar entropy calculation are outside this example.
 
 ## Theorem A
 
@@ -310,8 +316,7 @@ absolute continuity upstairs.
 The endpoint above addresses Theorem A of
 [A nonuniform non-fractal invariance principle](https://jiesongzhang.github.io/jzm/2612.0001/)
 for connected manifolds. It uses the explicit submersion and absolute
-continuity hypotheses stated above. Other results of the paper and the
-general smooth Ledrappier–Young formulas are outside this theorem.
+continuity hypotheses stated above. The general smooth Ledrappier–Young formulas remain open in this project.
 
 ## Build and verification
 
@@ -325,8 +330,8 @@ lake --packages=.lake/compact.json env lean -DwarningAsError=true test/Axioms.le
 lake --packages=.lake/compact.json env python tools/replay.py
 ```
 
-All 2,205 declarations in 257 source modules passed the axiom audit and all
-257 modules passed separate kernel replay. See [verification](verification/).
+All 2,572 declarations in 300 source modules passed the axiom audit and all
+300 modules passed separate kernel replay. See [verification](verification/).
 
 Use `import PesinBridge` in this project. The axiom audit includes all
 declarations in the extension and the three original `InvariantGraphs`

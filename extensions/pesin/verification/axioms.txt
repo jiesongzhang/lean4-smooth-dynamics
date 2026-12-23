@@ -134,6 +134,58 @@
 'InvariantGraphs.window_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
 'InvariantGraphs.window_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
 'InvariantGraphs.theoremA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.theoremC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.ExampleCat.two_graphs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.ExampleProjective.compact_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.ExampleProjective.skew_rates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.ae_leafBall_topology' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.critical_disk_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.ae_leafBall_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.ae_leafBall_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.tube_lift_of_vertical_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+PesinBridge.ExampleCat  38
+PesinBridge.ExampleGraphs  38
+PesinBridge.ExampleOscillation  11
+PesinBridge.ExampleProjective  32
+PesinBridge.ExampleProjectiveChart  16
+PesinBridge.ExampleProjectiveSkew  14
+PesinBridge.ExampleRecurrence  4
+PesinBridge.ExampleScalar  21
+PesinBridge.ExampleSeparation  4
+PesinBridge.ExampleSpectrum  11
+PesinBridge.ExampleSpectrumDefs  8
+PesinBridge.ExampleUpper  6
+PesinBridge.CChoose  9
+PesinBridge.CFlag  17
+PesinBridge.CGaps  2
+PesinBridge.CGapsChart  4
+PesinBridge.CGapsLower  1
+PesinBridge.CGapsPast  3
+PesinBridge.CGapsReturn  1
+PesinBridge.CGapsWitness  1
+PesinBridge.CGeometry  10
+PesinBridge.CInnerBlocks  4
+PesinBridge.CInnerDecay  2
+PesinBridge.CInnerInverse  8
+PesinBridge.CInnerLeaf  2
+PesinBridge.CInnerPositive  10
+PesinBridge.CInnerSelection  1
+PesinBridge.CInnerSmooth  10
+PesinBridge.CInnerVertical  1
+PesinBridge.CLength  6
+PesinBridge.CLengthBlock  2
+PesinBridge.CLengthCone  1
+PesinBridge.CLengthDisk  5
+PesinBridge.CLengthLift  5
+PesinBridge.CLengthLocal  2
+PesinBridge.CLengthMeas  7
+PesinBridge.CLengthPair  2
+PesinBridge.CLengthTopology  3
+PesinBridge.CLengthUpper  9
+PesinBridge.CPointwise  7
+PesinBridge.CResult  6
+PesinBridge.CSelect  12
+PesinBridge.TheoremC  10
 PesinBridge.AEPast  3
 PesinBridge.AbsoluteHolonomy  16
 PesinBridge.Affine  15
@@ -380,7 +432,7 @@ PesinBridge.WindowOuter  1
 PesinBridge.WindowPacking  2
 PesinBridge.WindowReverse  3
 PesinBridge.WindowSecant  8
-PesinBridge.WindowSelection  2
+PesinBridge.WindowSelection  3
 PesinBridge.WindowSeparation  4
 PesinBridge.WindowSmooth  9
 PesinBridge.WindowTangent  11
@@ -391,4 +443,4 @@ PesinBridge.WindowVertical  1
 InvariantGraphs.Leaves  78
 InvariantGraphs.Spectrum  72
 InvariantGraphs.Projection  29
-PASS. Audited 2205 declarations in the bridge and the paper modules.
+PASS. Audited 2572 declarations in the bridge and the paper modules.

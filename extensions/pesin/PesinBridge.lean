@@ -14,3 +14,6 @@ import PesinBridge.FastEntropyFormula
 import PesinBridge.TheoremAZero
 import PesinBridge.WeakFlag
 import PesinBridge.TheoremA
+import PesinBridge.CLengthTopology
+import PesinBridge.TheoremC
+import PesinBridge.ExampleGraphs
