@@ -135,6 +135,16 @@
 'InvariantGraphs.window_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
 'InvariantGraphs.theoremA' depends on axioms: [propext, Classical.choice, Quot.sound]
 'InvariantGraphs.theoremC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.theoremD_of_slope_comparisons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.no_gain_leaf_Lipschitz_C1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.strict_gain_of_rough_C1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.CenterArc.Flow.Typical.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.CenterArc.InvariantLine.singular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.CenterProjective.InvariantFrame.vertical_rates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InvariantGraphs.WindowTracking.tube_of_no_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.SlopeSum.signed_error' depends on axioms: [propext, Classical.choice, Quot.sound]
 'InvariantGraphs.ExampleCat.two_graphs' depends on axioms: [propext, Classical.choice, Quot.sound]
 'InvariantGraphs.ExampleProjective.compact_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
 'InvariantGraphs.ExampleProjective.skew_rates' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -143,6 +153,41 @@
 'InvariantGraphs.ae_leafBall_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
 'InvariantGraphs.ae_leafBall_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
 'InvariantGraphs.tube_lift_of_vertical_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+PesinBridge.DArcAE  7
+PesinBridge.DArcCenter  22
+PesinBridge.DArcCross  31
+PesinBridge.DArcEstimates  47
+PesinBridge.DArcFlow  4
+PesinBridge.DArcLength  9
+PesinBridge.DArcODE  38
+PesinBridge.DArcPatch  2
+PesinBridge.DArcSingular  5
+PesinBridge.DArcWitness  3
+PesinBridge.DBase  11
+PesinBridge.DBox  7
+PesinBridge.DCenter  34
+PesinBridge.DFastClosed  2
+PesinBridge.DFastCode  2
+PesinBridge.DFastLabel  4
+PesinBridge.DFastLip  9
+PesinBridge.DFastSupport  3
+PesinBridge.DFromAngle  9
+PesinBridge.DGain  2
+PesinBridge.DOscillation  12
+PesinBridge.DOscillationAE  7
+PesinBridge.DOscillationRate  14
+PesinBridge.DOscillationVisit  6
+PesinBridge.DProjective  13
+PesinBridge.DProjectiveChart  53
+PesinBridge.DProjectiveIntrinsic  9
+PesinBridge.DProjectiveRates  9
+PesinBridge.DRegularity  9
+PesinBridge.DSlopeComparisons  39
+PesinBridge.DSlopeError  5
+PesinBridge.DSlopeSum  49
+PesinBridge.DVertical  9
+PesinBridge.DVerticalCharts  28
+PesinBridge.DVerticalGrowth  18
 PesinBridge.ExampleCat  38
 PesinBridge.ExampleGraphs  38
 PesinBridge.ExampleOscillation  11
@@ -443,4 +488,4 @@ PesinBridge.WindowVertical  1
 InvariantGraphs.Leaves  78
 InvariantGraphs.Spectrum  72
 InvariantGraphs.Projection  29
-PASS. Audited 2572 declarations in the bridge and the paper modules.
+PASS. Audited 3103 declarations in the bridge and the paper modules.

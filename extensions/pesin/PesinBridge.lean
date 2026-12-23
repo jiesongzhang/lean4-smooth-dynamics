@@ -17,3 +17,4 @@ import PesinBridge.TheoremA
 import PesinBridge.CLengthTopology
 import PesinBridge.TheoremC
 import PesinBridge.ExampleGraphs
+import PesinBridge.DCenter

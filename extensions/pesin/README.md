@@ -12,6 +12,10 @@ below the cut. The default `SmoothDynamics` build is unchanged.
 
 [two_graphs](PesinBridge/ExampleGraphs.lean) constructs two projective skew products over the same cat map. Their vertical spectra in the affine chart agree, yet their oscillation exponents differ at every center. The proof uses uniform two-sided power bounds. It treats the first cosine mode and computes derivatives in the affine chart. A global smooth manifold instance for the projective bundle and a Haar entropy calculation are outside this example.
 
+## A dimension criterion for C¹ lifts
+
+[no_gain_leaf_Lipschitz_C1](PesinBridge/DRegularity.lean) proves pointwise Lipschitz bounds on typical fast leaves when the graph measure has no dimension gain and vertical growth is below the cut. It uses smooth Pesin theory only on the base. [theoremD_of_slope_comparisons](PesinBridge/DCenter.lean) derives the three endpoint conclusions for center graphs from a typical patch, projective fiber charts and strong-arc comparisons. Constructing these data for perturbations of a product remains open. See the [proof and hypotheses in Chinese](TheoremD.zh.md).
+
 ## Theorem A
 
 [InvariantGraphs.theoremA](PesinBridge/TheoremA.lean) treats a smooth
@@ -330,8 +334,8 @@ lake --packages=.lake/compact.json env lean -DwarningAsError=true test/Axioms.le
 lake --packages=.lake/compact.json env python tools/replay.py
 ```
 
-All 2,572 declarations in 300 source modules passed the axiom audit and all
-300 modules passed separate kernel replay. See [verification](verification/).
+All 3,103 declarations in 335 source modules passed the axiom audit and all
+335 modules passed separate kernel replay. See [verification](verification/).
 
 Use `import PesinBridge` in this project. The axiom audit includes all
 declarations in the extension and the three original `InvariantGraphs`

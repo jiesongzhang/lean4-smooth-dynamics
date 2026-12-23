@@ -68,6 +68,41 @@ replaying PesinBridge.ComplementProjection
 replaying PesinBridge.Composition
 replaying PesinBridge.Conditioning
 replaying PesinBridge.CrossPositive
+replaying PesinBridge.DArcAE
+replaying PesinBridge.DArcCenter
+replaying PesinBridge.DArcCross
+replaying PesinBridge.DArcEstimates
+replaying PesinBridge.DArcFlow
+replaying PesinBridge.DArcLength
+replaying PesinBridge.DArcODE
+replaying PesinBridge.DArcPatch
+replaying PesinBridge.DArcSingular
+replaying PesinBridge.DArcWitness
+replaying PesinBridge.DBase
+replaying PesinBridge.DBox
+replaying PesinBridge.DCenter
+replaying PesinBridge.DFastClosed
+replaying PesinBridge.DFastCode
+replaying PesinBridge.DFastLabel
+replaying PesinBridge.DFastLip
+replaying PesinBridge.DFastSupport
+replaying PesinBridge.DFromAngle
+replaying PesinBridge.DGain
+replaying PesinBridge.DOscillation
+replaying PesinBridge.DOscillationAE
+replaying PesinBridge.DOscillationRate
+replaying PesinBridge.DOscillationVisit
+replaying PesinBridge.DProjective
+replaying PesinBridge.DProjectiveChart
+replaying PesinBridge.DProjectiveIntrinsic
+replaying PesinBridge.DProjectiveRates
+replaying PesinBridge.DRegularity
+replaying PesinBridge.DSlopeComparisons
+replaying PesinBridge.DSlopeError
+replaying PesinBridge.DSlopeSum
+replaying PesinBridge.DVertical
+replaying PesinBridge.DVerticalCharts
+replaying PesinBridge.DVerticalGrowth
 replaying PesinBridge.DenseProjection
 replaying PesinBridge.Discs
 replaying PesinBridge.DisjointPatches
@@ -298,4 +333,4 @@ replaying PesinBridge.WindowTower
 replaying PesinBridge.WindowTracking
 replaying PesinBridge.WindowTrackingStep
 replaying PesinBridge.WindowVertical
-PASS. Replayed 300 modules from their imports.
+PASS. Replayed 335 modules from their imports.

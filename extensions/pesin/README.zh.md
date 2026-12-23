@@ -6,6 +6,10 @@
 
 [theoremC](PesinBridge/TheoremC.lean) 在正损失下选出零或一个正垂直指数 $\gamma$，将内蕴振荡的对数比限制在 $[\gamma/A,\gamma/a]$ 之间，并将下盒维估计改进为 $k+1-\gamma/a$。[two_graphs](PesinBridge/ExampleGraphs.lean) 在同一个猫映射上构造垂直谱相同、每个中心的振荡指数都不同的两个射影斜积。[中文说明](TheoremC.zh.md) 给出证明和适用范围。
 
+## 提升映射为 $C^1$ 时的维数判据
+
+[no_gain_leaf_Lipschitz_C1](PesinBridge/DRegularity.lean) 只需基底的光滑快叶理论。当垂直增长率低于快叶阈值时，图测度下 Hausdorff 维数没有增加会迫使截面沿典型快叶点态 Lipschitz。[中心图应用](PesinBridge/DCenter.lean) 在典型小盘、射影坐标和强叶斜率比较等假设下，得到 Theorem D 的三个端点结论。小扰动下这些假设的验证仍待完成。[证明与几何条件](TheoremD.zh.md)
+
 ## Theorem A
 
 主入口为 [TheoremA.lean](PesinBridge/TheoremA.lean) 中的 `InvariantGraphs.theoremA`。设基底和总空间为紧连通无边界光滑黎曼流形，光滑投影是纤维维数为正的下沉映射，两个微分同胚分别为 $C^{1+\alpha}$ 和 $C^{1+\beta}$，$\Phi$ 为连续等变截面。记 $k=\dim M$，设基底的遍历不变概率 $\mu\ll\mathcal H^k$，$\nu=\Phi_*\mu$。正基底指数 $a$ 几乎处处大于图上的每个垂直指数。
@@ -173,7 +177,7 @@ $$
 
 ## 验证结果
 
-Lean 4.36.0。297 个扩展模块与 3 个论文模块，共 2572 项声明通过公理检查。允许的公理只有 `propext`、`Classical.choice`、`Quot.sound`。逐模块 `leanchecker` 重放全部通过。日志见 [构建](verification/build.txt)、[公理](verification/axioms.txt) 和 [重放](verification/replay.txt)。[依赖差异](verification/imports.txt) 每行记录调整的相对模块路径、原始 SHA-256 和调整后的 SHA-256。
+Lean 4.36.0。332 个扩展模块与 3 个论文模块，共 3103 项声明通过公理检查。允许的公理只有 `propext`、`Classical.choice`、`Quot.sound`。逐模块 `leanchecker` 重放全部通过。日志见 [构建](verification/build.txt)、[公理](verification/axioms.txt) 和 [重放](verification/replay.txt)。[依赖差异](verification/imports.txt) 每行记录调整的相对模块路径、原始 SHA-256 和调整后的 SHA-256。
 
 ## 复现
 

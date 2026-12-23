@@ -137,6 +137,14 @@ import Lean
 #print axioms InvariantGraphs.window_gain
 #print axioms InvariantGraphs.theoremA
 #print axioms InvariantGraphs.theoremC
+#print axioms InvariantGraphs.theoremD_of_slope_comparisons
+#print axioms InvariantGraphs.no_gain_leaf_Lipschitz_C1
+#print axioms InvariantGraphs.strict_gain_of_rough_C1
+#print axioms InvariantGraphs.CenterArc.Flow.Typical.witness
+#print axioms InvariantGraphs.CenterArc.InvariantLine.singular
+#print axioms InvariantGraphs.CenterProjective.InvariantFrame.vertical_rates
+#print axioms InvariantGraphs.WindowTracking.tube_of_no_gain
+#print axioms InvariantGraphs.SlopeSum.signed_error
 #print axioms InvariantGraphs.ExampleCat.two_graphs
 #print axioms InvariantGraphs.ExampleProjective.compact_plane
 #print axioms InvariantGraphs.ExampleProjective.skew_rates
@@ -153,6 +161,41 @@ set_option maxHeartbeats 0 in
 run_cmd do
   let env ← getEnv
   let expected := [
+    `PesinBridge.DArcAE,
+    `PesinBridge.DArcCenter,
+    `PesinBridge.DArcCross,
+    `PesinBridge.DArcEstimates,
+    `PesinBridge.DArcFlow,
+    `PesinBridge.DArcLength,
+    `PesinBridge.DArcODE,
+    `PesinBridge.DArcPatch,
+    `PesinBridge.DArcSingular,
+    `PesinBridge.DArcWitness,
+    `PesinBridge.DBase,
+    `PesinBridge.DBox,
+    `PesinBridge.DCenter,
+    `PesinBridge.DFastClosed,
+    `PesinBridge.DFastCode,
+    `PesinBridge.DFastLabel,
+    `PesinBridge.DFastLip,
+    `PesinBridge.DFastSupport,
+    `PesinBridge.DFromAngle,
+    `PesinBridge.DGain,
+    `PesinBridge.DOscillation,
+    `PesinBridge.DOscillationAE,
+    `PesinBridge.DOscillationRate,
+    `PesinBridge.DOscillationVisit,
+    `PesinBridge.DProjective,
+    `PesinBridge.DProjectiveChart,
+    `PesinBridge.DProjectiveIntrinsic,
+    `PesinBridge.DProjectiveRates,
+    `PesinBridge.DRegularity,
+    `PesinBridge.DSlopeComparisons,
+    `PesinBridge.DSlopeError,
+    `PesinBridge.DSlopeSum,
+    `PesinBridge.DVertical,
+    `PesinBridge.DVerticalCharts,
+    `PesinBridge.DVerticalGrowth,
     `PesinBridge.ExampleCat,
     `PesinBridge.ExampleGraphs,
     `PesinBridge.ExampleOscillation,
