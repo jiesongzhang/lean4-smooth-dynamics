@@ -21,8 +21,10 @@ run_cmd do
       unless [`propext, `Classical.choice, `Quot.sound].contains ax do
         throwError "Unexpected axiom {ax} in {decl}"
     n := n + 1
-  for mod in [`SmoothDynamicsErgodic.Basic, `SmoothDynamicsErgodic.BundleSpectrum,
+  for mod in [`SmoothDynamicsErgodic.Ambiguity, `SmoothDynamicsErgodic.Approximate,
+      `SmoothDynamicsErgodic.Basic, `SmoothDynamicsErgodic.BundleSpectrum,
       `SmoothDynamicsErgodic.ConstantRanks, `SmoothDynamicsErgodic.ExactDimension,
+      `SmoothDynamicsErgodic.Exceptional, `SmoothDynamicsErgodic.Recovery,
       `SmoothDynamicsErgodic.ExactFlags, `SmoothDynamicsErgodic.FiltrationInfo,
       `SmoothDynamicsErgodic.Generator, `SmoothDynamicsErgodic.LedrappierYoung,
       `SmoothDynamicsErgodic.LowerDimension, `SmoothDynamicsErgodic.MatrixFlags,
