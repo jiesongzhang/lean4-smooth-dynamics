@@ -123,6 +123,36 @@ Deriving the required coordinate alignment and packing from finite covers
 is still open. With the tangential data described below, the theorem also
 gives the conditional density, entropy and saturation conclusions.
 
+### Obtaining the multiplicity bound from local estimates
+
+[TerminalComparison.lean](PesinBridge/TerminalComparison.lean) proves
+`FastBox.returnPacking_of_terminal`. On a compact returning slice, give each
+center $x$ a packet for the closed $d$-ball of radius $r$ with source
+region $W_x$. Here $d$ is continuous, symmetric and zero on the diagonal.
+For intersecting $W_x,W_y$ it suffices to have terminal coordinates
+$z_x,z_y\in\mathbb R^k$ satisfying
+
+$$
+d(x,y)\le L\|z_x-z_y\|,\qquad \|z_x-z_y\|\le Lr .
+$$
+
+Only $L$ needs to be uniform in depth. [SeparatedCenters.lean](PesinBridge/SeparatedCenters.lean)
+selects finitely many centers more than $r$ apart whose closed neighborhoods
+cover the entire slice. [TerminalPacking.lean](PesinBridge/TerminalPacking.lean)
+bounds the multiplicity by counting points more than $r/L$ apart in a
+ball of radius $Lr$. This gives the full returning mass in the sum.
+
+[TerminalOrbit.lean](PesinBridge/TerminalOrbit.lean) uses the distance
+$\max_{0\le i\le n}e^{-c(n-i)}\operatorname{dist}(P_i x,P_i y)$ for a
+family of continuous orbit maps. For two points on one affine section,
+[SlowCone.lean](PesinBridge/SlowCone.lean) bounds the coordinate difference
+at depth $i$ by $e^{\ell(n-i)}$ times the difference at depth $n$.
+This absorbs a chart factor $B e^{\varepsilon(n-i)}$ if $\ell+\varepsilon\le c$.
+Applying this criterion to the actual plaques still requires the local
+packet on each closed neighborhood, a common terminal coordinate for
+the source regions, and compatible charts with these bounds for intersecting
+pairs.
+
 ### A local criterion on one family of plaques
 
 [TheoremABox.lean](PesinBridge/TheoremABox.lean) gives `InvariantGraphs.theoremA_box`.
@@ -258,8 +288,8 @@ lake --packages=.lake/compact.json env lean -DwarningAsError=true test/Axioms.le
 lake --packages=.lake/compact.json env python tools/replay.py
 ```
 
-All 1629 declarations in 166 source modules passed the axiom audit and all
-166 modules passed separate kernel replay. See [verification](verification/).
+All 1651 declarations in 171 source modules passed the axiom audit and all
+171 modules passed separate kernel replay. See [verification](verification/).
 
 Use `import PesinBridge` in this project. The axiom audit includes all
 declarations in the extension and the three original `InvariantGraphs`

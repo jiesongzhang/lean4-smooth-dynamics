@@ -176,3 +176,12 @@ Lean 4.36.0, empty extension build directory, relative-path core and pinned loca
 ✔ [7792/7796] Built PesinBridge.TheoremAPacking (6.1s)
 ✔ [7794/7796] Built PesinBridge (2.2s)
 Build completed successfully (7796 jobs).
+
+Incremental build after adding the five terminal comparison modules
+✔ [7794/7806] Built PesinBridge.SeparatedCenters (2.8s)
+✔ [7796/7806] Built PesinBridge.TerminalPacking (3.0s)
+✔ [7798/7806] Built PesinBridge.SlowCone (3.4s)
+✔ [7800/7806] Built PesinBridge.TerminalComparison (2.5s)
+✔ [7802/7806] Built PesinBridge.TerminalOrbit (3.4s)
+✔ [7804/7806] Built PesinBridge (2.7s)
+Build completed successfully (7806 jobs).

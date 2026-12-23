@@ -111,6 +111,7 @@ replaying PesinBridge.ReturnDistortion
 replaying PesinBridge.ReturnShrink
 replaying PesinBridge.Saturation
 replaying PesinBridge.SaturationLaws
+replaying PesinBridge.SeparatedCenters
 replaying PesinBridge.SequenceAtlas
 replaying PesinBridge.SequenceBlock
 replaying PesinBridge.SequenceBounds
@@ -126,6 +127,7 @@ replaying PesinBridge.ShannonLimit
 replaying PesinBridge.SheetParameter
 replaying PesinBridge.Shift
 replaying PesinBridge.SliceTransfer
+replaying PesinBridge.SlowCone
 replaying PesinBridge.SmoothFactor
 replaying PesinBridge.SmoothVolumeClass
 replaying PesinBridge.Spectrum
@@ -133,6 +135,9 @@ replaying PesinBridge.SublinearVisits
 replaying PesinBridge.Submersion
 replaying PesinBridge.Support
 replaying PesinBridge.SupportGerm
+replaying PesinBridge.TerminalComparison
+replaying PesinBridge.TerminalOrbit
+replaying PesinBridge.TerminalPacking
 replaying PesinBridge.TheoremABox
 replaying PesinBridge.TheoremADensity
 replaying PesinBridge.TheoremAEntropy
@@ -164,4 +169,4 @@ replaying PesinBridge.UniformPair
 replaying PesinBridge.UniformSlope
 replaying PesinBridge.VolumeJacobian
 replaying PesinBridge.Whole
-PASS. Replayed 166 modules from their imports.
+PASS. Replayed 171 modules from their imports.

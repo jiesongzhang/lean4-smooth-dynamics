@@ -76,6 +76,18 @@ $$
 
 [RecurrentSlices.lean](PesinBridge/RecurrentSlices.lean) 已证明有正测度的一组水平参数，使回访横向体积无穷多次超过同一正下界。比较映射及其行列式界也已经证明。从有限开覆盖得到所需的坐标对齐与重数控制仍待完成。补上下述切向数据后，`theoremA_packing` 还能给出条件密度、部分熵公式及饱和性判据。
 
+### 从局部估计推出重数界
+
+[TerminalComparison.lean](PesinBridge/TerminalComparison.lean) 中的 `FastBox.returnPacking_of_terminal` 已证明如下判据。在一个紧的回访切片上，取连续、对称、对角线上为零的函数 $d$。设每个中心 $x$ 的半径 $r$ 闭邻域都能在一组坐标中完成上述配对，源区域记作 $W_x$。当 $W_x$ 与 $W_y$ 相交时，只需在末端坐标 $z_x,z_y\in\mathbb R^k$ 中证明
+
+$$
+d(x,y)\le L\|z_x-z_y\|,\qquad \|z_x-z_y\|\le Lr .
+$$
+
+其中 $L$ 对深度一致，$r$ 可以依赖深度。[SeparatedCenters.lean](PesinBridge/SeparatedCenters.lean) 选出有限多个间距大于 $r$ 的中心，它们的闭邻域覆盖整个切片。[TerminalPacking.lean](PesinBridge/TerminalPacking.lean) 在半径 $Lr$ 的欧氏球中对间距大于 $r/L$ 的点计数，得到统一重数界。这条路线可以在体积求和中保留全部回访质量。
+
+[TerminalOrbit.lean](PesinBridge/TerminalOrbit.lean) 对连续轨道映射族取 $d(x,y)=\max_{0\le i\le n}e^{-c(n-i)}\operatorname{dist}(P_i x,P_i y)$。[SlowCone.lean](PesinBridge/SlowCone.lean) 证明同一仿射截面上两点在深度 $i$ 的坐标差至多是深度 $n$ 处的 $e^{\ell(n-i)}$ 倍。因此 $\ell+\varepsilon\le c$ 时允许坐标 Lipschitz 界按 $B e^{\varepsilon(n-i)}$ 增长。在真实快叶片上，还须构造各闭邻域的局部配对和源区域的共同末端坐标，并为相交区域找到满足这些估计的相容轨道图。
+
 ### 用一族局部快叶片检验几何条件
 
 [TheoremABox.lean](PesinBridge/TheoremABox.lean) 中的 `InvariantGraphs.theoremA_box` 在选定谱隙后，同时构造分割、叶体积核和一族快叶片。以下三个环节说明还需要在哪些地方使用动力学估计。
@@ -151,7 +163,7 @@ $$
 
 ## 验证结果
 
-Lean 4.36.0。163 个扩展模块与 3 个论文模块，共 1629 项声明通过公理检查。允许的公理只有 `propext`、`Classical.choice`、`Quot.sound`。逐模块 `leanchecker` 重放全部通过。日志见 [构建](verification/build.txt)、[公理](verification/axioms.txt) 和 [重放](verification/replay.txt)。[依赖差异](verification/imports.txt) 每行记录调整的相对模块路径、原始 SHA-256 和调整后的 SHA-256。
+Lean 4.36.0。168 个扩展模块与 3 个论文模块，共 1651 项声明通过公理检查。允许的公理只有 `propext`、`Classical.choice`、`Quot.sound`。逐模块 `leanchecker` 重放全部通过。日志见 [构建](verification/build.txt)、[公理](verification/axioms.txt) 和 [重放](verification/replay.txt)。[依赖差异](verification/imports.txt) 每行记录调整的相对模块路径、原始 SHA-256 和调整后的 SHA-256。
 
 ## 复现
 
