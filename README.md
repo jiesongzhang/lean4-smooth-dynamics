@@ -215,7 +215,14 @@ continuous holonomy. Under local transverse and tangential estimates with
 positive chart densities, [theoremA_box](extensions/pesin/PesinBridge/TheoremABox.lean)
 identifies the base conditional density and entropy. Zero partial entropy
 loss is then equivalent to saturation of almost every entire leaf.
-Its separate Lake project keeps the default dependency list unchanged.
+The separate Lake project keeps the default dependency list unchanged.
+
+[AbsoluteHolonomy.lean](extensions/pesin/PesinBridge/AbsoluteHolonomy.lean)
+proves two-sided absolute continuity between parallel sections for a
+sequence of global chart maps with a spectral gap. The slow direction
+may expand. On the manifold, [theoremA_packing](extensions/pesin/PesinBridge/TheoremAPacking.lean)
+constructs a positive compact family with finite-time tracking and reduces
+the transverse estimate to a covering condition on returning centers.
 
 ## Scope and contributions
 

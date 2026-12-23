@@ -133,6 +133,8 @@ bash replay-ergodic.sh
 
 [快叶扩展](extensions/pesin/README.zh.md) 在正谱隙中构造单射浸入快叶，识别中心切空间，并证明谱隙内的阈值独立性。对于不变图和高于所有垂直指数的正基底指数，投影在中心是叶坐标下的局部微分同胚，在整条叶上是双射。对连续截面，扩展构造底空间和图上的递增从属生成分割，以及底分割的叶体积核，并在正测度紧集上构造有连续 holonomy 的一族快叶片。在正坐标密度、局部横向估计和切向 Jacobian 条件下，[theoremA_box](extensions/pesin/PesinBridge/TheoremABox.lean) 证明底空间条件密度与部分熵公式，并证明零熵损失等价于几乎处处整叶饱和。扩展使用独立的 Lake 工程，主库的默认依赖保持不变。
 
+[AbsoluteHolonomy.lean](extensions/pesin/PesinBridge/AbsoluteHolonomy.lean) 在非自治全局坐标模型中证明平行横截面间快叶 holonomy 的双向绝对连续性，允许慢方向膨胀。对流形上的系统，[theoremA_packing](extensions/pesin/PesinBridge/TheoremAPacking.lean) 构造具有有限时间跟踪性质的正测度紧叶片族，将横向估计归结为回访点的覆盖条件。
+
 ## 证明边界
 
 证明由 OpenAI Codex 辅助编写。公理检查的允许列表为 `propext`、`Classical.choice` 和

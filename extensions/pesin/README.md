@@ -60,6 +60,69 @@ and nonnegative entropy loss from the base to the graph.
 - Positive loss is equivalent to failure of that equality of leaves at
   almost every center.
 
+### Fast holonomy for a sequence of global chart maps
+
+[AbsoluteHolonomy.lean](PesinBridge/AbsoluteHolonomy.lean) proves
+`SmoothDynamics.Pesin.absolute_continuity_gap_holonomy` independently of
+the measure and the invariant graph. In [GapSequence.lean](PesinBridge/GapSequence.lean)
+the maps on $E_u\times E_s$ fix the origin. Their derivatives there are
+block diagonal with fast conorm at least $e^a$, slow norm at most $e^b$,
+and uniform bounds on the derivative and its inverse. Both nonlinear
+remainders have Lipschitz constant at most $\delta$ and the derivative
+has $\beta$-Hölder constant at most $\delta$, with $0<\beta\leq1$.
+
+For $\max(0,b)<t<a$ and sufficiently small $\delta$, each pair of
+parallel sections at $u,v$ admits a unique homeomorphism $H$ of the slow
+coordinates. Write $P_n$ for the composition going back $n$ steps.
+The equation $H(x)=y$ is equivalent to
+$\sup_{n\geq0}e^{tn}\|P_n(u,x)-P_n(v,y)\|<\infty$.
+The supremum is at most $\|u-v\|$. For any fixed bound on $\|u-v\|$,
+one constant $J$ works for every sequence with the same parameters,
+every Haar measure $\kappa$ and every subset $U$ of the slow space.
+
+$$
+\kappa(H(U))\leq J\kappa(U),\qquad
+\kappa(H^{-1}(U))\leq J\kappa(U).
+$$
+
+[SequenceZoom.lean](PesinBridge/SequenceZoom.lean) multiplies the coordinates
+at time $-n$ by $e^{\sigma n}$ for $\max(0,b)<\sigma<t$. This lowers both
+rates by $\sigma$ and makes Castro's graph transform and projected Jacobian
+bounds applicable even when $b>0$. [GapPartner.lean](PesinBridge/GapPartner.lean)
+matches the oldest slow coordinate of a finite orbit segment, then uses
+cone estimates and compactness. [GapHolonomy.lean](PesinBridge/GapHolonomy.lean)
+and [HolonomyLimit.lean](PesinBridge/HolonomyLimit.lean) give uniform
+finite-time comparisons, uniqueness and the passage to arbitrary sets.
+
+### Returning centers on the manifold
+
+[theoremA_packing](PesinBridge/TheoremAPacking.lean) constructs a positive
+compact subfamily of the plaques below. [TrackedSubbox.lean](PesinBridge/TrackedSubbox.lean)
+identifies the past orbit in the moving charts on each plaque. At any fixed
+depth a finite open cover allows nearby plaques to use the same sequence
+and initial chart. The cover may depend on the depth.
+
+For $\mu\ll\mathcal H^k$, [ReturnPacking](PesinBridge/RecurrentComparison.lean)
+at one reference level suffices for conditional absolute continuity. For
+each positive compact subset of centers and almost every horizontal level,
+the following data must exist at all sufficiently large depths.
+
+- The sum of the volumes of finitely many compact targets must reach a
+  fixed positive fraction of the transverse volume of the returning centers.
+- In each [packet](PesinBridge/PatchCover.lean), the target points must
+  pair with reference labels on two parallel sections after a common
+  affine change with $\|A-I\|\leq1/4$. The pairs track through that depth.
+- The regions containing the eligible finite-time neighbors on the source
+  section must have almost everywhere bounded multiplicity. The bound and
+  fraction may depend on the compact subset and level, but are uniform in depth.
+
+[RecurrentSlices.lean](PesinBridge/RecurrentSlices.lean) supplies a positive
+measure of levels with positive returning volume bounded away from zero
+infinitely often. The comparison maps and their determinant bounds are proved.
+Deriving the required coordinate alignment and packing from finite covers
+is still open. With the tangential data described below, the theorem also
+gives the conditional density, entropy and saturation conclusions.
+
 ### A local criterion on one family of plaques
 
 [TheoremABox.lean](PesinBridge/TheoremABox.lean) gives `InvariantGraphs.theoremA_box`.
@@ -195,8 +258,8 @@ lake --packages=.lake/compact.json env lean -DwarningAsError=true test/Axioms.le
 lake --packages=.lake/compact.json env python tools/replay.py
 ```
 
-All 1227 declarations in 131 source modules passed the axiom audit and all
-131 modules passed separate kernel replay. See [verification](verification/).
+All 1629 declarations in 166 source modules passed the axiom audit and all
+166 modules passed separate kernel replay. See [verification](verification/).
 
 Use `import PesinBridge` in this project. The axiom audit includes all
 declarations in the extension and the three original `InvariantGraphs`
@@ -215,7 +278,9 @@ the set-theoretic definition of a fast leaf and earlier interfaces.
 The tested configuration uses a private build copy of the external dependency.
 [compact.py](tools/compact.py) narrows nine umbrella imports, replaces the SRB
 module’s Section2EM import with the kernel API and adds the Hausdorff
-measure and Portmanteau imports, leaving all mathematical declarations and proofs
-unchanged. See the [import hashes](verification/imports.txt). No upstream
+measure and Portmanteau imports. Four explicit Mathlib imports supply
+kernel definitions, contractions, geometric sums and the linear arithmetic
+preprocessor for the chart and holonomy modules. All external mathematical
+declarations and proofs are unchanged. See the [import hashes](verification/imports.txt). No upstream
 source is copied into this repository. A full build with the original
 umbrella imports was not tested. The extension was developed with OpenAI Codex.

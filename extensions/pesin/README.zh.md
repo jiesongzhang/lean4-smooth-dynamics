@@ -51,6 +51,31 @@ $$
 
 这里的条件测度等式对应构造出的这一对分割。饱和情形的局部正则性由 `FastPairAt` 的最后一项给出，作用在典型中心附近。
 
+### 全局坐标模型中的快叶 holonomy
+
+[AbsoluteHolonomy.lean](PesinBridge/AbsoluteHolonomy.lean) 中的 `SmoothDynamics.Pesin.absolute_continuity_gap_holonomy` 可以独立调用。考虑固定原点的非自治微分同胚序列，作用在 $E_u\times E_s$ 上。原点处导数分块对角，快块最小伸长率至少为 $e^a$，慢块范数至多为 $e^b$，导数及其逆在原点一致有界。正逆映射的非线性余项的 Lipschitz 常数和正向导数的 $\beta$-Hölder 常数均不超过 $\delta$，其中 $0<\beta\leq1$。完整定义见 [GapSequence.lean](PesinBridge/GapSequence.lean)。
+
+当 $\max(0,b)<t<a$ 且 $\delta$ 足够小时，任意两张平行横截面 $\{u\}\times E_s$ 和 $\{v\}\times E_s$ 之间存在唯一的快叶 holonomy $H$。记 $P_n$ 为向过去迭代 $n$ 步，$H(x)=y$ 当且仅当 $\sup_{n\geq0}e^{tn}\|P_n(u,x)-P_n(v,y)\|$ 有限，此时上确界至多为 $\|u-v\|$。$H$ 是同胚。给定 $\|u-v\|$ 的上界，同一组参数下的所有序列共用一个常数 $J$，对任意 Haar 测度 $\kappa$ 和任意子集 $U$ 都有
+
+$$
+\kappa(H(U))\leq J\kappa(U),\qquad
+\kappa(H^{-1}(U))\leq J\kappa(U).
+$$
+
+[SequenceZoom.lean](PesinBridge/SequenceZoom.lean) 取 $\max(0,b)<\sigma<t$，把时刻 $-n$ 的坐标乘以 $e^{\sigma n}$。两块的指数同时减去 $\sigma$，因而在 $b>0$ 时也能使用 Castro 的图变换和投影 Jacobian 估计。[GapPartner.lean](PesinBridge/GapPartner.lean) 在有限轨道段的最早时刻匹配慢坐标，再用锥估计与紧性得到全程配对。[GapHolonomy.lean](PesinBridge/GapHolonomy.lean) 和 [HolonomyLimit.lean](PesinBridge/HolonomyLimit.lean) 用有限时间比较证明唯一性和双向体积估计。
+
+### 流形上的回访点与覆盖
+
+[theoremA_packing](PesinBridge/TheoremAPacking.lean) 从下面的紧叶片族中选出正测度紧子族。[TrackedSubbox.lean](PesinBridge/TrackedSubbox.lean) 证明每张叶片的过去轨道都能在移动坐标中精确表示。每个固定深度都有有限开覆盖，覆盖中每一组邻近叶片可共用一个初始坐标和同一组轨道映射。
+
+当 $\mu\ll\mathcal H^k$ 时，只要在一个参考层证明 [ReturnPacking](PesinBridge/RecurrentComparison.lean)，即可推出条件绝对连续性。对任意正测度紧中心集，在几乎每个水平参数上，所有充分大的深度都需要满足以下条件。
+
+- 有限多个紧目标集的体积之和至少达到回访中心横向体积的一个固定正比例。
+- 每组目标点与参考层上的标签能按 [PatchCover.lean](PesinBridge/PatchCover.lean) 配对。经同一个满足 $\|A-I\|\leq1/4$ 的仿射变换后，两端位于平行截面，配对点跟踪至指定深度。
+- 在源截面上，包含所有符合有限时间跟踪条件的邻点的区域，其覆盖重数几乎处处有界。重数上界和体积比例允许依赖紧集与水平参数，须对深度一致。
+
+[RecurrentSlices.lean](PesinBridge/RecurrentSlices.lean) 已证明有正测度的一组水平参数，使回访横向体积无穷多次超过同一正下界。比较映射及其行列式界也已经证明。从有限开覆盖得到所需的坐标对齐与重数控制仍待完成。补上下述切向数据后，`theoremA_packing` 还能给出条件密度、部分熵公式及饱和性判据。
+
 ### 用一族局部快叶片检验几何条件
 
 [TheoremABox.lean](PesinBridge/TheoremABox.lean) 中的 `InvariantGraphs.theoremA_box` 在选定谱隙后，同时构造分割、叶体积核和一族快叶片。以下三个环节说明还需要在哪些地方使用动力学估计。
@@ -126,7 +151,7 @@ $$
 
 ## 验证结果
 
-Lean 4.36.0。128 个扩展模块与 3 个论文模块，共 1227 项声明通过公理检查。允许的公理只有 `propext`、`Classical.choice`、`Quot.sound`。逐模块 `leanchecker` 重放全部通过。日志见 [构建](verification/build.txt)、[公理](verification/axioms.txt) 和 [重放](verification/replay.txt)。[依赖差异](verification/imports.txt) 每行记录调整的相对模块路径、原始 SHA-256 和调整后的 SHA-256。
+Lean 4.36.0。163 个扩展模块与 3 个论文模块，共 1629 项声明通过公理检查。允许的公理只有 `propext`、`Classical.choice`、`Quot.sound`。逐模块 `leanchecker` 重放全部通过。日志见 [构建](verification/build.txt)、[公理](verification/axioms.txt) 和 [重放](verification/replay.txt)。[依赖差异](verification/imports.txt) 每行记录调整的相对模块路径、原始 SHA-256 和调整后的 SHA-256。
 
 ## 复现
 
@@ -142,7 +167,7 @@ lake --packages=.lake/compact.json env python tools/replay.py
 
 内存有限时可把环境变量 `LEAN_NUM_THREADS` 设为 2。Linux 本次编译使用 5。逐模块重放默认串行，可通过 `REPLAY_JOBS` 调整。新模块开启警告即错误。公理检查覆盖所有新增模块和三份论文模块中的声明，包括生成和私有声明。重放以各模块导入后的环境为起点，不单独重放整个 Mathlib。
 
-扩展按相对路径引用仓库根目录。验证时用 Lake 的本地路径覆盖指向固定版本的外部依赖，使用标准 Mathlib 缓存。[compact.py](tools/compact.py) 在 `.lake/compact-pesin` 中创建独立副本，将 Castro 库九处 `import Mathlib` 换为所需子模块，补入 Hausdorff 测度和 Portmanteau 定理的导入，并将 SRB 定义文件中的 Section2EM 导入缩减为所需的概率核模块。只调整导入，不改定义、定理、证明或选项。脚本生成的两个源码目录已与实测依赖逐文件比对。原始整包导入配置未完成全量测试。
+扩展按相对路径引用仓库根目录。验证时用 Lake 的本地路径覆盖指向固定版本的外部依赖，使用标准 Mathlib 缓存。[compact.py](tools/compact.py) 在 `.lake/compact-pesin` 中创建独立副本，将 Castro 库九处 `import Mathlib` 换为所需子模块，补入 Hausdorff 测度和 Portmanteau 定理的导入，为坐标和 holonomy 证明显式导入概率核定义、压缩映射、几何级数和线性算术预处理模块，并将 SRB 定义文件中的 Section2EM 导入缩减为所需的概率核模块。只调整导入，不改定义、定理、证明或选项。脚本生成的两个源码目录已与实测依赖逐文件比对。原始整包导入配置未完成全量测试。
 
 ## 依赖和来源
 

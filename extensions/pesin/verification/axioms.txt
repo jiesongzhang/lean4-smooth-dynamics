@@ -55,8 +55,22 @@
 'InvariantGraphs.ae_area_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'InvariantGraphs.FastAtoms.volumeJacobian_of_block' depends on axioms: [propext, Classical.choice, Quot.sound]
 'InvariantGraphs.theoremA_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmoothDynamics.Pesin.absolute_continuity_gap_holonomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmoothDynamics.Pesin.GapSequence.IsFastHolonomy.measureClass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SmoothDynamics.Pesin.GapSequence.IsFastHolonomy.comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmoothDynamics.Pesin.exists_uniform_patches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmoothDynamics.Pesin.UniformPatches.volume_of_covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmoothDynamics.Pesin.exists_uniform_det_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.exists_tracked_subbox' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.FastBox.recurrent_slices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.FastBox.fastFubini_of_return_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.theoremA_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
 PesinBridge.AEPast  3
+PesinBridge.AbsoluteHolonomy  16
 PesinBridge.Affine  15
+PesinBridge.AffinePatch  2
 PesinBridge.AreaBound  1
 PesinBridge.Atlas  7
 PesinBridge.AtomBound  3
@@ -78,12 +92,14 @@ PesinBridge.ChangeRate  2
 PesinBridge.ChartPatch  10
 PesinBridge.CompactBlock  1
 PesinBridge.CompactHausdorff  10
+PesinBridge.CompactImageBound  2
 PesinBridge.ComplementProjection  5
 PesinBridge.Composition  4
 PesinBridge.Conditioning  8
 PesinBridge.CrossPositive  2
 PesinBridge.DenseProjection  5
 PesinBridge.Discs  6
+PesinBridge.DisjointPatches  5
 PesinBridge.DiskProjectionPatch  9
 PesinBridge.Entire  8
 PesinBridge.EntropyGap  3
@@ -92,6 +108,7 @@ PesinBridge.FastArea  9
 PesinBridge.FastAtoms  12
 PesinBridge.FastBox  40
 PesinBridge.FastBoxConstruction  9
+PesinBridge.FastBoxShrink  5
 PesinBridge.FastBoxSweep  8
 PesinBridge.FastDensity  18
 PesinBridge.FastFubini  4
@@ -102,7 +119,13 @@ PesinBridge.FiniteNames  2
 PesinBridge.FiniteRate  8
 PesinBridge.FiniteShannon  6
 PesinBridge.FlatCoordinates  1
+PesinBridge.FrameDimension  1
+PesinBridge.FrequentMass  5
 PesinBridge.FubiniAtoms  2
+PesinBridge.GapCone  5
+PesinBridge.GapHolonomy  9
+PesinBridge.GapPartner  6
+PesinBridge.GapSequence  31
 PesinBridge.GeneratingLaws  3
 PesinBridge.Germ  14
 PesinBridge.Gibbs  1
@@ -111,6 +134,7 @@ PesinBridge.GraphEntropy  8
 PesinBridge.GraphLoss  22
 PesinBridge.GraphSubordinate  11
 PesinBridge.HolonomyApproximation  6
+PesinBridge.HolonomyLimit  6
 PesinBridge.Immersion  1
 PesinBridge.Intrinsic  3
 PesinBridge.Inverse  3
@@ -132,23 +156,40 @@ PesinBridge.LossDichotomy  30
 PesinBridge.LowerBalls  12
 PesinBridge.Manifold  1
 PesinBridge.MassRatio  3
+PesinBridge.MatchedSections  5
 PesinBridge.MeanTransfer  8
 PesinBridge.MeasurableAnchor  2
 PesinBridge.Nonlinear  37
 PesinBridge.Orbit  2
 PesinBridge.Paired  12
 PesinBridge.Paper  5
+PesinBridge.ParallelSections  46
 PesinBridge.PartialEntropy  22
+PesinBridge.PatchCover  7
 PesinBridge.Plateau  1
 PesinBridge.PositiveStep  5
 PesinBridge.Projection  19
 PesinBridge.ProjectionBlock  4
 PesinBridge.Rates  3
+PesinBridge.RecurrentComparison  8
+PesinBridge.RecurrentSlices  3
 PesinBridge.ReturnDistortion  4
 PesinBridge.ReturnShrink  5
 PesinBridge.Saturation  12
 PesinBridge.SaturationLaws  12
+PesinBridge.SequenceAtlas  24
+PesinBridge.SequenceBlock  11
+PesinBridge.SequenceBounds  4
+PesinBridge.SequenceCharts  48
+PesinBridge.SequenceConjugacy  7
+PesinBridge.SequenceCutoff  1
+PesinBridge.SequencePast  9
+PesinBridge.SequenceSmall  2
+PesinBridge.SequenceTracks  11
+PesinBridge.SequenceWindow  7
+PesinBridge.SequenceZoom  37
 PesinBridge.ShannonLimit  7
+PesinBridge.SheetParameter  36
 PesinBridge.Shift  51
 PesinBridge.SliceTransfer  2
 PesinBridge.SmoothFactor  3
@@ -161,7 +202,11 @@ PesinBridge.SupportGerm  11
 PesinBridge.TheoremABox  8
 PesinBridge.TheoremADensity  8
 PesinBridge.TheoremAEntropy  8
+PesinBridge.TheoremAPacking  8
 PesinBridge.TheoremAPartitions  8
+PesinBridge.TrackedBox  5
+PesinBridge.TrackedSubbox  19
+PesinBridge.TrackedWindows  6
 PesinBridge.Transfer  9
 PesinBridge.Tube  3
 PesinBridge.TubeBlock  9
@@ -180,10 +225,12 @@ PesinBridge.TubePartner  1
 PesinBridge.TubeReference  8
 PesinBridge.TubeSlicing  3
 PesinBridge.Uniform  6
+PesinBridge.UniformJacobian  1
 PesinBridge.UniformPair  8
+PesinBridge.UniformSlope  4
 PesinBridge.VolumeJacobian  13
 PesinBridge.Whole  6
 InvariantGraphs.Leaves  78
 InvariantGraphs.Spectrum  72
 InvariantGraphs.Projection  29
-PASS. Audited 1227 declarations in the bridge and the paper modules.
+PASS. Audited 1629 declarations in the bridge and the paper modules.

@@ -85,6 +85,18 @@ def compact(folder):
     updated = b'import Mathlib.MeasureTheory.Measure.Hausdorff\n' + original
     unstable.write_bytes(updated)
     print('Pesin/Defs/Unstable', hashlib.sha256(original).hexdigest(), hashlib.sha256(updated).hexdigest())
+    # The model holonomy proofs use these imports through the full umbrella.
+    for stem, extra in {
+        'Pesin/Maldonado/Proofs/ChartA1': 'import Mathlib.Probability.Kernel.Defs',
+        'Pesin/Maldonado/Proofs/ChartA7': 'import Mathlib.Topology.MetricSpace.Contracting',
+        'Pesin/Maldonado/Proofs/UnstableHolonomyScales': 'import Mathlib.Algebra.Order.Field.GeomSum',
+        'Pesin/Maldonado/Proofs/FakeCSAffineGraphs': 'import Mathlib.Tactic.Linarith.NNRealPreprocessor',
+    }.items():
+        path = folder / 'RenormalisationCLT' / (stem + '.lean')
+        orig = path.read_bytes().replace(b'\r\n', b'\n')
+        changed = extra.encode() + b'\n' + orig
+        path.write_bytes(changed)
+        print(stem, hashlib.sha256(orig).hexdigest(), hashlib.sha256(changed).hexdigest())
     for stem, imports in ROOTS.items():
         path = folder / 'RenormalisationCLT' / (stem + '.lean')
         orig = path.read_bytes().replace(b'\r\n', b'\n')
