@@ -116,6 +116,24 @@
 'InvariantGraphs.holder_equiv_of_tubeLower' depends on axioms: [propext, Classical.choice, Quot.sound]
 'InvariantGraphs.ae_regular_fast_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
 'InvariantGraphs.theoremA_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.weakFlag_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.weakFlag_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.FastRefinement.projected_loss_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.lowerHD_graph_of_conditional_exponents' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.FastAtoms.diameter_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.ae_lowerExponent_of_ac_hausdorff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.window_mass_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.LocalLossTest.dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.WindowTracking.loss_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.WindowTracking.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.windowGeometry_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.windowBlocking' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.ae_vertical_tangent_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.vertical_secant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.verticalWindowBound_of_rates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.window_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.window_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.theoremA' depends on axioms: [propext, Classical.choice, Quot.sound]
 PesinBridge.AEPast  3
 PesinBridge.AbsoluteHolonomy  16
 PesinBridge.Affine  15
@@ -192,6 +210,11 @@ PesinBridge.GeneratingLaws  3
 PesinBridge.Germ  14
 PesinBridge.Gibbs  1
 PesinBridge.Global  19
+PesinBridge.GraphBall  7
+PesinBridge.GraphBallBase  6
+PesinBridge.GraphBallComparison  3
+PesinBridge.GraphBallDistribution  2
+PesinBridge.GraphBallWindow  2
 PesinBridge.GraphEntropy  8
 PesinBridge.GraphLoss  22
 PesinBridge.GraphSubordinate  11
@@ -211,6 +234,10 @@ PesinBridge.JacobianEntropy  7
 PesinBridge.JacobianIterate  3
 PesinBridge.JoinMass  8
 PesinBridge.KernelCode  1
+PesinBridge.LabelRate  6
+PesinBridge.LabelRateCompact  2
+PesinBridge.LabelRateDiameter  6
+PesinBridge.LabelRateTest  3
 PesinBridge.LawCode  1
 PesinBridge.LeafDiffeomorphism  10
 PesinBridge.LeafLift  10
@@ -251,6 +278,7 @@ PesinBridge.PointwiseHolder  8
 PesinBridge.PositiveStep  5
 PesinBridge.Projection  19
 PesinBridge.ProjectionBlock  4
+PesinBridge.RateWindow  14
 PesinBridge.Rates  3
 PesinBridge.RealPacket  2
 PesinBridge.RecurrentComparison  8
@@ -294,6 +322,7 @@ PesinBridge.TangentGrowth  3
 PesinBridge.TerminalComparison  3
 PesinBridge.TerminalOrbit  12
 PesinBridge.TerminalPacking  2
+PesinBridge.TheoremA  8
 PesinBridge.TheoremABox  8
 PesinBridge.TheoremADensity  8
 PesinBridge.TheoremAEntropy  8
@@ -334,8 +363,32 @@ PesinBridge.UniformJacobian  1
 PesinBridge.UniformPair  8
 PesinBridge.UniformSlope  4
 PesinBridge.VolumeJacobian  13
+PesinBridge.WeakFlag  20
 PesinBridge.Whole  6
+PesinBridge.WindowBirkhoff  2
+PesinBridge.WindowBlocking  1
+PesinBridge.WindowCharts  12
+PesinBridge.WindowCut  10
+PesinBridge.WindowDimension  4
+PesinBridge.WindowExcursion  2
+PesinBridge.WindowGain  9
+PesinBridge.WindowGeometry  10
+PesinBridge.WindowLimit  9
+PesinBridge.WindowLinear  3
+PesinBridge.WindowMajorant  2
+PesinBridge.WindowOuter  1
+PesinBridge.WindowPacking  2
+PesinBridge.WindowReverse  3
+PesinBridge.WindowSecant  8
+PesinBridge.WindowSelection  2
+PesinBridge.WindowSeparation  4
+PesinBridge.WindowSmooth  9
+PesinBridge.WindowTangent  11
+PesinBridge.WindowTower  5
+PesinBridge.WindowTracking  5
+PesinBridge.WindowTrackingStep  4
+PesinBridge.WindowVertical  1
 InvariantGraphs.Leaves  78
 InvariantGraphs.Spectrum  72
 InvariantGraphs.Projection  29
-PASS. Audited 2007 declarations in the bridge and the paper modules.
+PASS. Audited 2205 declarations in the bridge and the paper modules.

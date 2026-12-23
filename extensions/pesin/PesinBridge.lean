@@ -12,3 +12,5 @@ import PesinBridge.TubeTopology
 import PesinBridge.TheoremAFormula
 import PesinBridge.FastEntropyFormula
 import PesinBridge.TheoremAZero
+import PesinBridge.WeakFlag
+import PesinBridge.TheoremA

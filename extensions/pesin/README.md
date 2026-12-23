@@ -1,10 +1,67 @@
-# Pesin fast leaves, projection and partial entropy
+# Pesin fast leaves and Theorem A for invariant graphs
 
 [中文说明](README.zh.md) · [Axiom audit](test/Axioms.lean) · [Proof replay](tools/replay.py)
 
 This optional Lean 4.36.0 project studies fast unstable manifolds at an
 intermediate Lyapunov gap. The total space may have **positive** exponents
 below the cut. The default `SmoothDynamics` build is unchanged.
+
+## Theorem A
+
+[InvariantGraphs.theoremA](PesinBridge/TheoremA.lean) treats a smooth
+submersion $\pi:N\to M$ with positive-dimensional fibers, compact connected
+smooth Riemannian manifolds without boundary and $C^{1+\alpha}$ and
+$C^{1+\beta}$ diffeomorphisms $f,F$ with $\pi F=f\pi$.
+Let $\Phi$ be a continuous equivariant section, $\mu$ an ergodic invariant
+base probability absolutely continuous with respect to $\mathcal H^k$,
+$k=\dim M$, and $\nu=\Phi_*\mu$. Suppose a positive base Lyapunov exponent
+$a$ exceeds every vertical exponent along the graph.
+
+The theorem identifies the maximum vertical exponent $b$ and two intrinsic
+fast entropies at a common cut immediately below $a$. Their difference
+$\Delta=h_{\rm base}-h_{\rm graph}$ is nonnegative. Zero loss is equivalent
+to saturation of almost every entire fast leaf, with inverse leaf maps of
+class $C^{1+\min(\alpha,\beta)}_{\rm loc}$. Positive loss implies almost
+sure nonsaturation, $0<b<a$ and
+
+$$
+\dim_H\Phi(M)\ge\underline{\dim}_H\nu\ge
+k+(1/b-1/a)\Delta>k,\qquad
+\underline{\dim}_B\Phi(M)\ge k+1-b/a.
+$$
+
+### Proof of the dimension bounds
+
+The proof only uses the selected fast foliation. See the
+[proof notes in Chinese](TheoremA.zh.md) for the intermediate estimates.
+
+1. [WindowCut](PesinBridge/WindowCut.lean) raises the auxiliary cut
+   inside the same gap without changing the two entropies.
+   [WindowSmooth](PesinBridge/WindowSmooth.lean) bounds finite-time
+   vertical growth from the actual Lyapunov rates. A long iterate handles
+   the distinction between the top exponent and the single-step norm.
+2. [WindowTracking](PesinBridge/WindowTracking.lean) approximates the loss
+   by a finite conditional log-likelihood ratio. If the current base
+   atom and an earlier graph observation are known, this ratio admits a
+   normalized upper bound on each atom.
+   [WindowTower](PesinBridge/WindowTower.lean) integrates the product of
+   these bounds by backward induction.
+3. At radius $e^{-cn}$ a base cylinder of length $\lceil cn/s\rceil$
+   already fits inside a comparable base ball, where $\max(0,b)<c<s<a$.
+   [WindowDimension](PesinBridge/WindowDimension.lean) uses the remaining
+   iterates to gain every exponent below $(1/c-1/s)\Delta$.
+   [WindowLimit](PesinBridge/WindowLimit.lean) rules out $b\le 0$ using
+   finite ambient dimension and removes the slack.
+4. [WindowSeparation](PesinBridge/WindowSeparation.lean) uses positive
+   loss to find separated lifts. [WindowExcursion](PesinBridge/WindowExcursion.lean)
+   uses returns and short paths to produce oscillation at all small radii.
+   [WindowPacking](PesinBridge/WindowPacking.lean) converts this to the
+   lower box bound. [WindowGain](PesinBridge/WindowGain.lean) combines both estimates.
+
+The independent lemmas in [WeakFlag](PesinBridge/WeakFlag.lean) and
+[GraphBall](PesinBridge/GraphBall.lean) give a finite-flag inequality and
+a dimension comparison by conditional ball masses. Neither is needed as
+an assumption in the main theorem.
 
 ## Main statements
 
@@ -250,13 +307,11 @@ absolute continuity upstairs.
   [SaturationLaws.lean](PesinBridge/SaturationLaws.lean) pass from
   conditional invariance to a graph neighborhood and then to entire leaves.
 
-This is a partial formalization of
-[A nonuniform non-fractal invariance principle](https://jiesongzhang.github.io/jzm/2612.0001/).
-The extension assumes compact connected smooth Riemannian manifolds and
-a positive-dimensional fast band. For positive loss, the implication
-$b>0$ for the largest vertical exponent and the quantitative Hausdorff
-and lower box dimension bounds remain open. The general smooth
-Ledrappier–Young formulas also remain open here.
+The endpoint above addresses Theorem A of
+[A nonuniform non-fractal invariance principle](https://jiesongzhang.github.io/jzm/2612.0001/)
+for connected manifolds. It uses the explicit submersion and absolute
+continuity hypotheses stated above. Other results of the paper and the
+general smooth Ledrappier–Young formulas are outside this theorem.
 
 ## Build and verification
 
@@ -270,8 +325,8 @@ lake --packages=.lake/compact.json env lean -DwarningAsError=true test/Axioms.le
 lake --packages=.lake/compact.json env python tools/replay.py
 ```
 
-All 2,007 declarations in 222 source modules passed the axiom audit and all
-222 modules passed separate kernel replay. See [verification](verification/).
+All 2,205 declarations in 257 source modules passed the axiom audit and all
+257 modules passed separate kernel replay. See [verification](verification/).
 
 Use `import PesinBridge` in this project. The axiom audit includes all
 declarations in the extension and the three original `InvariantGraphs`

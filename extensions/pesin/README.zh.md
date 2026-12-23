@@ -1,6 +1,20 @@
-# 非一致非分形不变原理的 Pesin 快叶与部分熵
+# 非一致非分形不变原理的 Theorem A 与 Pesin 快叶
 
 这是针对 [A nonuniform non-fractal invariance principle](https://jiesongzhang.github.io/jzm/2612.0001/) 的独立 Lean 4 工程。论文原工程中定义快集的三个模块保持原样。入口为 `import PesinBridge`。
+
+## Theorem A
+
+主入口为 [TheoremA.lean](PesinBridge/TheoremA.lean) 中的 `InvariantGraphs.theoremA`。设基底和总空间为紧连通无边界光滑黎曼流形，光滑投影是纤维维数为正的下沉映射，两个微分同胚分别为 $C^{1+\alpha}$ 和 $C^{1+\beta}$，$\Phi$ 为连续等变截面。记 $k=\dim M$，设基底的遍历不变概率 $\mu\ll\mathcal H^k$，$\nu=\Phi_*\mu$。正基底指数 $a$ 几乎处处大于图上的每个垂直指数。
+
+定理确定最大垂直指数 $b$，并在 $a$ 下方的共同谱隙中选取两边的部分熵。损失 $\Delta=h_{\rm base}-h_{\rm graph}$ 非负。零损失等价于几乎处处整条快叶饱和，截面与投影在叶上互为 $C^{1+\min(\alpha,\beta)}_{\rm loc}$ 微分同胚。正损失时几乎处处不饱和，且 $0<b<a$，并有
+
+$$
+\dim_H\Phi(M)\ge\underline{\dim}_H\nu\ge
+k+(1/b-1/a)\Delta>k,\qquad
+\underline{\dim}_B\Phi(M)\ge k+1-b/a.
+$$
+
+[中文证明说明](TheoremA.zh.md) 介绍从长迭代的垂直导数到图上小球质量和振幅的推导。[WindowGain](PesinBridge/WindowGain.lean) 合并两种维数估计。独立的 [WeakFlag](PesinBridge/WeakFlag.lean) 与 [GraphBall](PesinBridge/GraphBall.lean) 分别处理有限旗标求和与条件球质量比较，主证明可以绕开这两步。
 
 ## 可以直接调用的结论
 
@@ -151,11 +165,11 @@ $$
 
 - 快叶构造处理阈值上方有指数的情形。零维快空间分支和一般的可测参数化族仍待处理。构造分割和叶体积核时，无需选择可测参数化族。
 - 这里的投影主定理针对不变图测度及 $a$ 大于所有垂直指数的情形。未对任意因子测度、任意阈值证明相同结论。
-- 正损失推出最大垂直指数 $b>0$、Hausdorff 维数和下盒维数的定量下界，以及一般光滑情形的 Ledrappier–Young 公式仍待完成。
+- 正损失分支使用单个快叶分割的直接证明。一般光滑情形的 Ledrappier–Young 公式、图测度精确维以及原文的其他主定理不在本结论内。
 
 ## 验证结果
 
-Lean 4.36.0。219 个扩展模块与 3 个论文模块，共 2007 项声明通过公理检查。允许的公理只有 `propext`、`Classical.choice`、`Quot.sound`。逐模块 `leanchecker` 重放全部通过。日志见 [构建](verification/build.txt)、[公理](verification/axioms.txt) 和 [重放](verification/replay.txt)。[依赖差异](verification/imports.txt) 每行记录调整的相对模块路径、原始 SHA-256 和调整后的 SHA-256。
+Lean 4.36.0。254 个扩展模块与 3 个论文模块，共 2205 项声明通过公理检查。允许的公理只有 `propext`、`Classical.choice`、`Quot.sound`。逐模块 `leanchecker` 重放全部通过。日志见 [构建](verification/build.txt)、[公理](verification/axioms.txt) 和 [重放](verification/replay.txt)。[依赖差异](verification/imports.txt) 每行记录调整的相对模块路径、原始 SHA-256 和调整后的 SHA-256。
 
 ## 复现
 

@@ -135,11 +135,13 @@ bash replay-ergodic.sh
 
 设光滑因子映射的微分处处满射，纤维维数为正，且有连续不变截面。假设某个正基底指数大于图测度下的所有垂直指数。在上述基底假设下，[theoremA_formula](extensions/pesin/PesinBridge/TheoremAFormula.lean) 构造两个从属分割并证明部分熵损失非负。[theoremA_zero](extensions/pesin/PesinBridge/TheoremAZero.lean) 证明零损失等价于几乎处处整条快叶饱和。此时在整条叶的参数下，截面与投影互为微分同胚，两个方向的导数均局部 Hölder 连续。正损失等价于几乎处处不饱和。
 
+[theoremA](extensions/pesin/PesinBridge/TheoremA.lean) 将上述结论与正损失分支合并。记基底维数为 $k$，图测度为 $\nu$。若 $\Delta>0$，则最大垂直指数满足 $0<b<a$，并有 $\underline{\dim}_H\nu\ge k+(1/b-1/a)\Delta>k$ 和 $\underline{\dim}_B\Phi(M)\ge k+1-b/a$。[中文证明说明](extensions/pesin/TheoremA.zh.md) 介绍如何只用所选快叶和垂直方向推出这两条下界。
+
 [非自治坐标模型](extensions/pesin/PesinBridge/AbsoluteHolonomy.lean) 还给出了平行横截面之间快叶 holonomy 的双向绝对连续性。扩展使用独立的 Lake 工程，主库的默认依赖保持不变。
 
 ## 证明边界
 
-证明由 OpenAI Codex 辅助编写。公理检查只允许 `propext`、`Classical.choice` 和 `Quot.sound`。快叶扩展处理快空间维数为正的情形。一般光滑情形的 Ledrappier–Young 公式、正损失推出最大垂直指数为正，以及 Theorem A 的 Hausdorff 维数和下盒维数增益仍待完成。欢迎提交可复用的引理和对定理表述的审查。
+证明由 OpenAI Codex 辅助编写。公理检查只允许 `propext`、`Classical.choice` 和 `Quot.sound`。快叶扩展处理快空间维数为正的情形。一般光滑情形的 Ledrappier–Young 公式仍待完成，Theorem A 的证明不依赖该公式。欢迎提交可复用的引理和对定理表述的审查。
 
 ## 开源许可
 

@@ -223,16 +223,23 @@ In that case the section and projection are inverse diffeomorphisms in
 global leaf parameters, with locally Hölder derivatives in both directions.
 Positive loss is equivalent to nonsaturation at almost every center.
 
+[theoremA](extensions/pesin/PesinBridge/TheoremA.lean) combines these results
+with both dimension bounds. For positive entropy loss $\Delta$, it gives
+$0<b<a$ for the maximum vertical exponent and
+$\underline{\dim}_H\nu\ge k+(1/b-1/a)\Delta>k$,
+$\underline{\dim}_B\Phi(M)\ge k+1-b/a$, where $k=\dim M$.
+The proof estimates the probability of a graph ball using one fast foliation
+and the vertical growth along the graph.
+
 The [sequence model](extensions/pesin/PesinBridge/AbsoluteHolonomy.lean)
 also gives two-sided absolute continuity between parallel transversals.
 The separate Lake project keeps the default dependency list unchanged.
 
 ## Scope and contributions
 
-The extension treats positive-dimensional fast bands. General smooth
-Ledrappier–Young formulas, positivity of the largest vertical exponent under
-positive loss, and the Hausdorff and lower box dimension gains in Theorem A
-remain open in this development.
+The extension treats positive-dimensional fast bands on compact connected
+manifolds. The general smooth Ledrappier–Young formulas remain open here.
+Theorem A uses a direct argument at the chosen spectral cut.
 
 Small self-contained contributions are welcome. Check for an existing result in mathlib,
 state the remaining hypotheses explicitly, and include an example when adding an interface.
