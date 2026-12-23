@@ -1,0 +1,56 @@
+'RenormalisationCLT.Pesin.pesin_unstable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmoothDynamics.Pesin.paired_gap_linearData' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmoothDynamics.Pesin.LocalSteps.fast_manifold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.fastLeaf_first_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.fastLeaf_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.fastLeaf_off_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.paired_fast_leaves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.fastLeaf_gap_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.fast_projection_of_submersion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.bijective_fast_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.graph_germ_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+PesinBridge.Affine  15
+PesinBridge.Atlas  7
+PesinBridge.Backwards  3
+PesinBridge.Band  10
+PesinBridge.BiLipschitz  1
+PesinBridge.Blocks  2
+PesinBridge.Center  6
+PesinBridge.Composition  4
+PesinBridge.Discs  6
+PesinBridge.Entire  8
+PesinBridge.Germ  14
+PesinBridge.Global  19
+PesinBridge.Immersion  1
+PesinBridge.Intrinsic  3
+PesinBridge.Inverse  3
+PesinBridge.Leaves  36
+PesinBridge.Lift  13
+PesinBridge.LinearFast  6
+PesinBridge.LocalInverse  4
+PesinBridge.Manifold  1
+PesinBridge.Nonlinear  37
+PesinBridge.Orbit  2
+PesinBridge.Paired  12
+PesinBridge.Paper  5
+PesinBridge.Plateau  1
+PesinBridge.Projection  19
+PesinBridge.Rates  3
+PesinBridge.Saturation  12
+PesinBridge.Shift  51
+PesinBridge.SmoothFactor  3
+PesinBridge.Spectrum  15
+PesinBridge.Submersion  9
+PesinBridge.Support  8
+PesinBridge.Transfer  9
+PesinBridge.Tube  3
+PesinBridge.TubeGlobal  4
+PesinBridge.TubeLocal  8
+PesinBridge.TubeMeasurable  3
+PesinBridge.Uniform  6
+PesinBridge.UniformPair  8
+PesinBridge.Whole  6
+InvariantGraphs.Leaves  78
+InvariantGraphs.Spectrum  72
+InvariantGraphs.Projection  29
+PASS. Audited 565 declarations in the bridge and the paper modules.

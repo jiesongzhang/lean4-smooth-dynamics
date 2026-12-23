@@ -129,11 +129,14 @@ bash replay-ergodic.sh
 | [ReturnWindow](SmoothDynamicsErgodic/ReturnWindow.lean)（可选） | 对任意 $0<u<v$，几乎每条轨道在所有充分大的 $(ut,vt)$ 中均访问给定正测集，再将回访时刻的估计推广至所有充分小的半径。 |
 | [LowerDimension](SmoothDynamicsErgodic/LowerDimension.lean)（可选） | 对每个严格小于下 Hausdorff 维数的固定指数，在几乎每个中心得到小球质量上界。 |
 
+## 可选的 Pesin 理论
+
+[快叶扩展](extensions/pesin/README.zh.md) 在正谱隙中构造单射浸入快叶，识别中心切空间，并证明谱隙内的阈值独立性。对于不变图和高于所有垂直指数的正基底指数，投影在中心是叶坐标下的局部微分同胚，在整条叶上是双射。对连续截面还证明了从局部图像包含到整叶饱和的判据。扩展使用独立的 Lake 工程，主库的默认依赖保持不变。
+
 ## 证明边界
 
 证明由 OpenAI Codex 辅助编写。公理检查的允许列表为 `propext`、`Classical.choice` 和
-`Quot.sound`。请另行阅读定理前提。库中没有断言已完成 Pesin 流形定理、
-一般光滑情形的 Ledrappier–Young 公式或等熵时的刚性定理。欢迎提交独立可复用的引理和对定理表述的审查。
+`Quot.sound`。快叶扩展要求快空间有正维数。一般光滑情形的 Ledrappier–Young 公式和由部分熵相等推出饱和性的证明仍未完成。欢迎提交独立可复用的引理和对定理表述的审查。
 
 ## 开源许可
 

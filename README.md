@@ -203,12 +203,21 @@ The following modules can be imported separately. The final two use the optional
 | [ReturnWindow](SmoothDynamicsErgodic/ReturnWindow.lean) | `ae_hit` gives visits in every sufficiently large interval $(ut,vt)$ for $0<u<v$. `Visits.lower` and `Visits.upper` interpolate between visits. |
 | [LowerDimension](SmoothDynamicsErgodic/LowerDimension.lean) | `ae_ball_bound_of_lowerHD` gives eventual upper bounds on ball masses at every fixed exponent below the lower Hausdorff dimension. |
 
+## Optional Pesin theory
+
+The [fast leaf extension](extensions/pesin/README.md) constructs injectively immersed
+fast leaves at positive spectral gaps. For an invariant graph and a base exponent
+above all vertical exponents, the projection is a local diffeomorphism at the
+marked center and a bijection of entire leaves. For continuous sections the extension
+also proves a local criterion for saturation. Its separate Lake project keeps the
+default dependency list unchanged.
+
 ## Scope and contributions
 
-The fast sets are defined metrically. Identifying them with Pesin manifolds requires a
-geometric theorem. The manifold results above provide the tangent splitting and the
-volume estimate from their stated smooth hypotheses. The development does not establish
-the Pesin manifold theorem, the general smooth Ledrappier–Young formula or an entropy rigidity criterion.
+The core library defines fast sets metrically. The optional Pesin extension identifies
+them with immersed manifolds when the fast band has positive dimension. General
+smooth Ledrappier–Young formulas and the deduction of saturation from partial entropy
+equality remain open in this development.
 
 Small self-contained contributions are welcome. Check for an existing result in mathlib,
 state the remaining hypotheses explicitly, and include an example when adding an interface.

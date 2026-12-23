@@ -1,0 +1,24 @@
+name = "pesinFastLeaves"
+version = "0.1.0"
+defaultTargets = ["PesinBridge"]
+
+[[require]]
+name = "smoothDynamics"
+path = "../.."
+
+[[require]]
+name = "RenormalisationCLT"
+git = "https://github.com/Manzatto/exponencial_mixing_implies_wip_for_SRB_measures.git"
+rev = "c1d64fefda04df5a24ee4cdb93ed32deb82dcb69"
+
+[[lean_lib]]
+name = "SmoothDynamicsErgodic"
+srcDir = "../.."
+
+[[lean_lib]]
+name = "PesinBridge"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "InvariantGraphs"
+globs = ["InvariantGraphs.+"]
