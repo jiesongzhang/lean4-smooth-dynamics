@@ -131,14 +131,15 @@ bash replay-ergodic.sh
 
 ## 可选的 Pesin 理论
 
-[快叶扩展](extensions/pesin/README.zh.md) 在正谱隙中构造单射浸入快叶，识别中心切空间，并证明谱隙内的阈值独立性。对于不变图和高于所有垂直指数的正基底指数，投影在中心是叶坐标下的局部微分同胚，在整条叶上是双射。对连续截面，扩展构造底空间和图上的递增从属生成分割，以及底分割的叶体积核，并在正测度紧集上构造有连续 holonomy 的一族快叶片。在正坐标密度、局部横向估计和切向 Jacobian 条件下，[theoremA_box](extensions/pesin/PesinBridge/TheoremABox.lean) 证明底空间条件密度与部分熵公式，并证明零熵损失等价于几乎处处整叶饱和。扩展使用独立的 Lake 工程，主库的默认依赖保持不变。
+[快叶扩展](extensions/pesin/README.zh.md) 在正谱隙中构造单射浸入快叶，允许慢方向仍有正指数。对紧连通光滑黎曼流形上绝对连续的遍历不变概率，[fast_entropy_of_spectrum](extensions/pesin/PesinBridge/FastEntropyFormula.lean) 在指定阈值给出条件密度和快叶部分熵积分公式。这一定理可独立于图系统使用。
 
-[AbsoluteHolonomy.lean](extensions/pesin/PesinBridge/AbsoluteHolonomy.lean) 在非自治全局坐标模型中证明平行横截面间快叶 holonomy 的双向绝对连续性，允许慢方向膨胀。对流形上的系统，[theoremA_packing](extensions/pesin/PesinBridge/TheoremAPacking.lean) 构造具有有限时间跟踪性质的正测度紧叶片族，将横向估计归结为回访点的覆盖条件。
+设光滑因子映射的微分处处满射，纤维维数为正，且有连续不变截面。假设某个正基底指数大于图测度下的所有垂直指数。在上述基底假设下，[theoremA_formula](extensions/pesin/PesinBridge/TheoremAFormula.lean) 构造两个从属分割并证明部分熵损失非负。[theoremA_zero](extensions/pesin/PesinBridge/TheoremAZero.lean) 证明零损失等价于几乎处处整条快叶饱和。此时在整条叶的参数下，截面与投影互为微分同胚，两个方向的导数均局部 Hölder 连续。正损失等价于几乎处处不饱和。
+
+[非自治坐标模型](extensions/pesin/PesinBridge/AbsoluteHolonomy.lean) 还给出了平行横截面之间快叶 holonomy 的双向绝对连续性。扩展使用独立的 Lake 工程，主库的默认依赖保持不变。
 
 ## 证明边界
 
-证明由 OpenAI Codex 辅助编写。公理检查的允许列表为 `propext`、`Classical.choice` 和
-`Quot.sound`。快叶扩展要求快空间有正维数。从光滑体积推出 Fubini 性质和 Jacobian 估计，以及证明一般光滑情形的 Ledrappier–Young 公式，仍待完成。欢迎提交独立可复用的引理和对定理表述的审查。
+证明由 OpenAI Codex 辅助编写。公理检查只允许 `propext`、`Classical.choice` 和 `Quot.sound`。快叶扩展处理快空间维数为正的情形。一般光滑情形的 Ledrappier–Young 公式、正损失推出最大垂直指数为正，以及 Theorem A 的 Hausdorff 维数和下盒维数增益仍待完成。欢迎提交可复用的引理和对定理表述的审查。
 
 ## 开源许可
 

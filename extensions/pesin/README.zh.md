@@ -21,7 +21,7 @@ $$
 \pi\colon W_F^{\ge a}(\phi x)\longrightarrow W_f^{\ge a}(x)
 $$
 
-为双射。两条叶的维数相同且几乎处处为常数。投影在指定中心的叶坐标下是局部 $C^{1+\beta}$ 微分同胚，两个方向的导数在局部都有 Hölder 估计。全叶双射是集合层面的结论。定理给出一个共同谱隙和实现快集的参数化，无需提供谱重数表或可测坐标族。
+为双射。两条叶的维数相同且几乎处处为常数。投影在指定中心的叶坐标下是局部 $C^{1+\beta}$ 微分同胚，两个方向的导数在局部都有 Hölder 估计。这一版的整叶结论是集合层面的双射。定理给出一个共同谱隙和实现快集的参数化，无需提供谱重数表或可测坐标族。
 
 **连续截面的饱和性判据**　[Saturation.lean](PesinBridge/Saturation.lean) 中的 `graph_germ_criterion` 增加 $\phi$ 连续的假设。对几乎每个 $x$，记提升叶参数化为 $P$，基底叶参数化为 $L$。则
 
@@ -33,11 +33,19 @@ $$
 
 等式成立时，截面在中心附近的叶坐标中与投影的局部逆一致。判据本身没有熵假设。整叶投影双射只给出每个基底点在提升叶中有唯一原像，截面是否恰好取这个原像是另一个问题。
 
+### 从中心到整条快叶的微分同胚
+
+[RecurrentProjection.lean](PesinBridge/RecurrentProjection.lean) 在共同谱隙、中心局部可逆和整叶双射等条件下，把投影的正则性推广到典型快叶上的每个点。这一步只用截面的可测性和等变性，无需体积假设。
+
+1. [CenterLower.lean](PesinBridge/CenterLower.lean) 在中心的小反向管内证明投影的双点距离下界。[TubeLower.lean](PesinBridge/TubeLower.lean) 证明这一条件可测，用中心的反向回归把下界传到叶上任意点。常数可以依赖点和半径。
+2. [LeafLift.lean](PesinBridge/LeafLift.lean) 用反向管给出的叶拓扑，证明投影在整叶参数下连续。对浸入映射复合适当的线性投影后取局部逆，得到导数的 Hölder 估计。
+3. [LeafDiffeomorphism.lean](PesinBridge/LeafDiffeomorphism.lean) 将距离下界传给导数。两条快叶的维数相同，故导数处处可逆。局部求逆保留 Hölder 指数。
+
 ## Theorem A 的熵与饱和性
 
-[TheoremAPartitions.lean](PesinBridge/TheoremAPartitions.lean) 中的 `InvariantGraphs.theoremA_partitions` 从上述光滑性、遍历性、谱隙和连续不变截面假设出发，选取共同阈值 $0<\tau<a$，构造底空间和图测度的两个递增从属生成分割 $\xi,\zeta$。两者的从属性与生成性都不要求条件绝对连续性或熵上界。图上从属性在同一个满测 Borel 集内表述。
+[TheoremAFormula.lean](PesinBridge/TheoremAFormula.lean) 中的 `InvariantGraphs.theoremA_formula` 沿用整叶投影定理的全部假设，并要求截面 $\phi$ 连续，遍历不变概率 $\mu\ll\mathcal H^k$，其中 $k=\dim M$。证明从这些假设导出横向体积估计和切向 Jacobian。绝对连续性只要求在基底上成立。
 
-[TheoremADensity.lean](PesinBridge/TheoremADensity.lean) 中的 `InvariantGraphs.theoremA_density` 还给出标签空间上的可测核 $K$，在几乎每个原子上等于 $d_u$ 维 Hausdorff 体积的限制，质量有限且有局部满支撑。这里 $d_u$ 是快叶维数。提供下面两项几何输入后，定理给出条件密度和部分熵公式。记 $\nu=\phi_*\mu$，$\Delta=h_\mu(f,W_f)-h_\nu(F,W_F)$，则两边的部分熵均有限，$\Delta\ge 0$，并且
+定理选取共同阈值 $0<\tau<a$，使其几乎处处大于所有垂直指数。记 $\nu=\phi_*\mu$，$\xi,\zeta$ 为构造出的基底和图测度的递增从属生成分割。两边的部分熵都有限，损失 $\Delta=h_\mu(f,W_f)-h_\nu(F,W_F)$ 非负，并且
 
 $$
 \begin{aligned}
@@ -49,7 +57,11 @@ $$
 \end{aligned}
 $$
 
-这里的条件测度等式对应构造出的这一对分割。饱和情形的局部正则性由 `FastPairAt` 的最后一项给出，作用在典型中心附近。
+这里的条件测度等式对应构造出的这一对分割。[TheoremAZero.lean](PesinBridge/TheoremAZero.lean) 进一步证明，若 $\Delta=0$，则在几乎每对完整快叶的全局参数下，截面与投影互为逆映射。若基底与总空间的微分同胚的导数分别具有 Hölder 指数 $\alpha,\beta$，两个叶映射在**每一个参数点**都具有 $C^{1+\min(\alpha,\beta)}_{\mathrm{loc}}$ 正则性。
+
+[FastEntropyFormula.lean](PesinBridge/FastEntropyFormula.lean) 中的 `InvariantGraphs.fast_entropy_of_spectrum` 只涉及基底，可以**预先指定阈值** $0<t<a$。若 $a$ 几乎处处是 $[t,\infty)$ 内最小的 Lyapunov 指数，且遍历不变概率 $\mu\ll\mathcal H^k$，则存在正的快叶维数 $d_u$，部分熵满足 $h_\mu(f,W_f)=\int\psi\,d\mu$。这里 $\psi$ 是下文构造的内蕴对数 Jacobian。几乎每个原子上的条件测度与 $\mathcal H^{d_u}$ 在该原子上的限制相互绝对连续，且有显式密度。
+
+[TheoremAPartitions.lean](PesinBridge/TheoremAPartitions.lean) 在无需体积和熵假设的情形下构造两种分割。[TheoremADensity.lean](PesinBridge/TheoremADensity.lean) 构造叶体积核，证明几乎每个基底原子上的参考测度有限且有局部满支撑，并给出密度公式的充分条件。[TheoremAFubini.lean](PesinBridge/TheoremAFubini.lean) 由 $\mu\ll\mathcal H^k$ 推出基底条件测度对叶体积绝对连续。`theoremA_formula` 在同一对分割和同一参考核上给出全部熵与饱和性结论。
 
 ### 全局坐标模型中的快叶 holonomy
 
@@ -64,56 +76,36 @@ $$
 
 [SequenceZoom.lean](PesinBridge/SequenceZoom.lean) 取 $\max(0,b)<\sigma<t$，把时刻 $-n$ 的坐标乘以 $e^{\sigma n}$。两块的指数同时减去 $\sigma$，因而在 $b>0$ 时也能使用 Castro 的图变换和投影 Jacobian 估计。[GapPartner.lean](PesinBridge/GapPartner.lean) 在有限轨道段的最早时刻匹配慢坐标，再用锥估计与紧性得到全程配对。[GapHolonomy.lean](PesinBridge/GapHolonomy.lean) 和 [HolonomyLimit.lean](PesinBridge/HolonomyLimit.lean) 用有限时间比较证明唯一性和双向体积估计。
 
-### 流形上的回访点与覆盖
+### 流形上的横向体积估计
 
-[theoremA_packing](PesinBridge/TheoremAPacking.lean) 从下面的紧叶片族中选出正测度紧子族。[TrackedSubbox.lean](PesinBridge/TrackedSubbox.lean) 证明每张叶片的过去轨道都能在移动坐标中精确表示。每个固定深度都有有限开覆盖，覆盖中每一组邻近叶片可共用一个初始坐标和同一组轨道映射。
+[GapFubini.lean](PesinBridge/GapFubini.lean) 在同一谱隙中选取低于熵阈值的跟踪速率。[FrameFubini.lean](PesinBridge/FrameFubini.lean) 用有限轨道段证明 [FastFubini](PesinBridge/FastFubini.lean) 性质。若一个 Borel 集与每条快叶的交集都是 $d_u$ 维 Hausdorff 零集，则它是 $\mu$ 零集。
 
-当 $\mu\ll\mathcal H^k$ 时，只要在一个参考层证明 [ReturnPacking](PesinBridge/RecurrentComparison.lean)，即可推出条件绝对连续性。对任意正测度紧中心集，在几乎每个水平参数上，所有充分大的深度都需要满足以下条件。
+1. [ReturnScale.lean](PesinBridge/ReturnScale.lean) 和 [AlignedBox.lean](PesinBridge/AlignedBox.lean) 在同一坐标图中选取一族中心集有正测度的快叶片。[ReturnAnchors.lean](PesinBridge/ReturnAnchors.lean) 用标架相容的中心逼近回访点。[ReturnRealization.lean](PesinBridge/ReturnRealization.lean) 在每次回访的轨道段上构造坐标映射。只需在两端控制标架和半径，中间允许缓变。
+2. [ReturnPacking.lean](PesinBridge/ReturnPacking.lean) 比较同一横截面上的点对。当两个源邻域相交时，[慢锥估计](PesinBridge/SlowCone.lean) 用同一欧氏坐标图中回访点的间距控制加权轨道距离。[TerminalComparison.lean](PesinBridge/TerminalComparison.lean) 与 [TerminalPacking.lean](PesinBridge/TerminalPacking.lean) 据此选出有限覆盖，其重数上界与回访时间无关。
+3. [RecurrentSlices.lean](PesinBridge/RecurrentSlices.lean) 证明有正测度的一组水平参数，使回访点集的横向体积无穷多次超过同一正下界。[RecurrentComparison.lean](PesinBridge/RecurrentComparison.lean) 证明，若参考层上的标签集体积为零，就会与这一下界矛盾。遍历性把结论从局部推广到全空间。[FubiniAtoms.lean](PesinBridge/FubiniAtoms.lean) 再利用[叶上标签的可数性](PesinBridge/TubeCountable.lean) 推出条件测度的绝对连续性。
 
-- 有限多个紧目标集的体积之和至少达到回访中心横向体积的一个固定正比例。
-- 每组目标点与参考层上的标签能按 [PatchCover.lean](PesinBridge/PatchCover.lean) 配对。经同一个满足 $\|A-I\|\leq1/4$ 的仿射变换后，两端位于平行截面，配对点跟踪至指定深度。
-- 在源截面上，包含所有符合有限时间跟踪条件的邻点的区域，其覆盖重数几乎处处有界。重数上界和体积比例允许依赖紧集与水平参数，须对深度一致。
+[TheoremAPacking.lean](PesinBridge/TheoremAPacking.lean) 和 [TheoremABox.lean](PesinBridge/TheoremABox.lean) 保留为中间判据。在[坐标密度为正](PesinBridge/SmoothVolumeClass.lean)的情形下，[LocalComparison.lean](PesinBridge/LocalComparison.lean) 还可以直接使用横截面零测集估计或[平均管估计](PesinBridge/AveragedTube.lean)。
 
-[RecurrentSlices.lean](PesinBridge/RecurrentSlices.lean) 已证明有正测度的一组水平参数，使回访横向体积无穷多次超过同一正下界。比较映射及其行列式界也已经证明。从有限开覆盖得到所需的坐标对齐与重数控制仍待完成。补上下述切向数据后，`theoremA_packing` 还能给出条件密度、部分熵公式及饱和性判据。
+### 内蕴 Jacobian 和畸变估计
 
-### 从局部估计推出重数界
-
-[TerminalComparison.lean](PesinBridge/TerminalComparison.lean) 中的 `FastBox.returnPacking_of_terminal` 已证明如下判据。在一个紧的回访切片上，取连续、对称、对角线上为零的函数 $d$。设每个中心 $x$ 的半径 $r$ 闭邻域都能在一组坐标中完成上述配对，源区域记作 $W_x$。当 $W_x$ 与 $W_y$ 相交时，只需在末端坐标 $z_x,z_y\in\mathbb R^k$ 中证明
+记 $T_n(x)=\operatorname{Tube}(f,t,1/(n+1),x)$。[TubeRatio.lean](PesinBridge/TubeRatio.lean) 使用环境度量下的 Hausdorff 体积定义可测函数 `tubeLogJacobian`。在典型快叶上，
 
 $$
-d(x,y)\le L\|z_x-z_y\|,\qquad \|z_x-z_y\|\le Lr .
+\psi(x)=\log\lim_{n\to\infty}
+\frac{\mathcal H^{d_u}(f(T_n(x)))}{\mathcal H^{d_u}(T_n(x))}.
 $$
 
-其中 $L$ 对深度一致，$r$ 可以依赖深度。[SeparatedCenters.lean](PesinBridge/SeparatedCenters.lean) 选出有限多个间距大于 $r$ 的中心，它们的闭邻域覆盖整个切片。[TerminalPacking.lean](PesinBridge/TerminalPacking.lean) 在半径 $Lr$ 的欧氏球中对间距大于 $r/L$ 的点计数，得到统一重数界。这条路线可以在体积求和中保留全部回访质量。
+[TubeRatioLimit.lean](PesinBridge/TubeRatioLimit.lean) 借助叶的内蕴拓扑证明极限存在。[IntrinsicArea.lean](PesinBridge/IntrinsicArea.lean) 中的 `ae_tube_jacobian` 证明，对几乎每个中心都能选取一个快叶参数化，使 $e^\psi$ 在**每个参数点**都等于切向 Jacobian。`fastFubini_of_spectrum` 同时给出整条叶上体积的一步换元公式和快叶的 Fubini 性质。
 
-[TerminalOrbit.lean](PesinBridge/TerminalOrbit.lean) 对连续轨道映射族取 $d(x,y)=\max_{0\le i\le n}e^{-c(n-i)}\operatorname{dist}(P_i x,P_i y)$。[SlowCone.lean](PesinBridge/SlowCone.lean) 证明同一仿射截面上两点在深度 $i$ 的坐标差至多是深度 $n$ 处的 $e^{\ell(n-i)}$ 倍。因此 $\ell+\varepsilon\le c$ 时允许坐标 Lipschitz 界按 $B e^{\varepsilon(n-i)}$ 增长。在真实快叶片上，还须构造各闭邻域的局部配对和源区域的共同末端坐标，并为相交区域找到满足这些估计的相容轨道图。
-
-### 用一族局部快叶片检验几何条件
-
-[TheoremABox.lean](PesinBridge/TheoremABox.lean) 中的 `InvariantGraphs.theoremA_box` 在选定谱隙后，同时构造分割、叶体积核和一族快叶片。以下三个环节说明还需要在哪些地方使用动力学估计。
-
-**公共坐标与 holonomy**　[FastBoxConstruction.lean](PesinBridge/FastBoxConstruction.lean) 从几乎处处存在的浸入快叶和闭管判据选出正测度紧集 $A$。在同一双 Lipschitz 坐标 $(p,\rho)$ 和紧窗口 $B$ 内，$q(x,u)$ 是经过 $x$ 的局部快叶片上水平坐标为 $u$ 的点。$q$ 在 $A\times B$ 上连续。在任一水平相交的两片在整个窗口内相同。这一步无需预先选取可测的整叶参数族。[BoxHolonomy.lean](PesinBridge/BoxHolonomy.lean) 构造紧标签集之间的同胚
-$H_{s,u}(\rho(q(x,s)))=\rho(q(x,u))$，并证明固定 $s$ 后它随 $u$ 和源标签联合连续。
-
-**横截面的零测集**　[正坐标密度](PesinBridge/SmoothVolumeClass.lean) 给出 $\mu$ 与 $\mathcal H^k$ 相互绝对连续。[LocalComparison.lean](PesinBridge/LocalComparison.lean) 证明以下任一估计足以推出基底条件测度对叶体积绝对连续。
-
-- 从某一固定横截面出发，对几乎所有目标水平，holonomy 保持相应紧集的零测性。[BoxApproximation.lean](PesinBridge/BoxApproximation.lean) 给出两种验证方法，分别用具有有界 Jacobian 且漏掉的目标体积趋零的单射逼近，以及体积比和重数有界的有限覆盖。
-- 记 $\nu=q_*(\mu|_A\times\mathcal H^{d_u}|_B)$，$T_r(z)$ 为 $A$ 中半径参数为 $R$ 的闭反向管与 $B(z,r)$ 相交的中心集。[AveragedTube.lean](PesinBridge/AveragedTube.lean) 证明，只要存在固定 $\beta,C>0$，使得在任意小的某些尺度 $r$ 上有
-  $$\nu^*\{z:\mu^*(T_r(z))\le C r^{k-d_u}\}\ge\beta,$$
-  就能由非奇异性和遍历性推出结论。好球心可以随尺度变化。沿一列趋零半径的平均估计也足够。[LowerBalls.lean](PesinBridge/LowerBalls.lean) 已证明所需的环境体积小球下界。
-
-**切向 Jacobian**　仍需给出可测的 $\psi$，在几乎每条参数化快叶上逐点满足 $e^\psi$ 等于切向 Jacobian，以及一个正测度块上的正向估计。在该块上对每个 $z$、$w\in\mathrm{Tube}(z,r)$ 和 $j\ge0$ 要求
+[PointwiseHolder.lean](PesinBridge/PointwiseHolder.lean) 比较相邻两次迭代后的面积。[JacobianBlock.lean](PesinBridge/JacobianBlock.lean) 利用管体积有限性和各正向观测函数图像的局部正质量，选出一个正测度块。存在统一的 $r,\gamma,D>0$ 和 $C\ge0$，使块中每个 $z$、每个 $w\in\operatorname{Tube}(f,t,r,z)$ 和每个 $j\ge0$ 都满足
 
 $$
 |\psi(f^jz)-\psi(f^jw)|\le C e^{Dj}d(f^jz,f^jw)^\gamma.
 $$
 
-这里 $D$ 只需是固定正数。[BlockJacobian.lean](PesinBridge/BlockJacobian.lean) 用向过去的次线性等待时间，在更早的回访点起算正向估计，得到增长率小于 $\gamma\tau$ 的反向畸变界。[AtomBound.lean](PesinBridge/AtomBound.lean) 从面积公式、双 Lipschitz 界和条件绝对连续性证明 $\psi$ 可积。因此这个入口无需另设可积性或整条过去轨道上的畸变界。一般非一致情形的横向估计和切向数据仍待从原始假设导出。
+[ReturnDistortion.lean](PesinBridge/ReturnDistortion.lean) 和 [BlockJacobian.lean](PesinBridge/BlockJacobian.lean) 利用次线性等待时间，将反向估计中 Hölder 常数的增长率控制在 $\gamma t$ 以下，从而得到有界管内[畸变级数](PesinBridge/JacobianDistortion.lean)的可和性。[AtomBound.lean](PesinBridge/AtomBound.lean) 证明 $\psi$ 可积，得到 [VolumeJacobian](PesinBridge/VolumeJacobian.lean) 所需的全部结论。
 
-### 条件密度公式的两个中间结论
-
-1. [FastFubini.lean](PesinBridge/FastFubini.lean) 中的 `FastFubini` 要求每条快叶上 $d_u$ 维 Hausdorff 测度都为零的 Borel 集是 $\mu$ 零集。`fastFubini_of_plaque_chart` 给出一个充分条件。只需一个可测的乘积参数化，其乘积测度像与 $\mu$ 不互相奇异。几乎每个纵切片须落在一条快叶上，切片参数测度对同维 Hausdorff 测度绝对连续，切片映射的逆为 Lipschitz。切片间无需统一常数，也无需和分割标签相容。遍历性把这个局部结果推广到全空间。[TubeCountable.lean](PesinBridge/TubeCountable.lean) 在去掉一个零集后证明每条快叶只遇到可数多个标签，[FubiniAtoms.lean](PesinBridge/FubiniAtoms.lean) 据此推出 $\mu_x^\xi\ll K_{\xi(x)}$。
-2. [VolumeJacobian.lean](PesinBridge/VolumeJacobian.lean) 中的 `VolumeJacobian` 要求可测可积的对数 Jacobian $\psi$、叶体积的一步换元公式，以及每个有界反向管内沿过去轨道的畸变控制。允许 Hölder 常数以 $e^{\varepsilon n}$ 增长，只需 $\varepsilon<\beta\tau$，对管内叶体积几乎处处成立即可。[FastArea.lean](PesinBridge/FastArea.lean) 利用 Castro 的面积公式，将换元问题化为核对 $e^\psi$ 与参数化快叶上的切向 Jacobian 相符。全局 Hölder 情形另有 `volumeJacobian_of_holder`。
+### 条件密度与熵
 
 [FastDensity.lean](PesinBridge/FastDensity.lean) 调用 Castro 的收缩原子密度定理。以 $K_x$ 简记 $K_{\xi(x)}$，则对几乎每个 $x$，
 
@@ -158,12 +150,12 @@ $$
 ## 证明范围
 
 - 快叶构造处理阈值上方有指数的情形。零维快空间分支和一般的可测参数化族仍待处理。构造分割和叶体积核时，无需选择可测参数化族。
-- 这里的投影主定理针对不变图测度及 $a$ 大于所有垂直指数的情形。未对任意因子测度、任意阈值证明相同结论。中心处的局部微分同胚性质尚未传递到叶上每个点。
-- 尚需从论文假设证明一项局部横向估计，并构造满足切向恒等式和正向块估计的可测对数 Jacobian。一般光滑情形的 Ledrappier–Young 公式以及正损失时的维数估计仍未完成。
+- 这里的投影主定理针对不变图测度及 $a$ 大于所有垂直指数的情形。未对任意因子测度、任意阈值证明相同结论。
+- 正损失推出最大垂直指数 $b>0$、Hausdorff 维数和下盒维数的定量下界，以及一般光滑情形的 Ledrappier–Young 公式仍待完成。
 
 ## 验证结果
 
-Lean 4.36.0。168 个扩展模块与 3 个论文模块，共 1651 项声明通过公理检查。允许的公理只有 `propext`、`Classical.choice`、`Quot.sound`。逐模块 `leanchecker` 重放全部通过。日志见 [构建](verification/build.txt)、[公理](verification/axioms.txt) 和 [重放](verification/replay.txt)。[依赖差异](verification/imports.txt) 每行记录调整的相对模块路径、原始 SHA-256 和调整后的 SHA-256。
+Lean 4.36.0。219 个扩展模块与 3 个论文模块，共 2007 项声明通过公理检查。允许的公理只有 `propext`、`Classical.choice`、`Quot.sound`。逐模块 `leanchecker` 重放全部通过。日志见 [构建](verification/build.txt)、[公理](verification/axioms.txt) 和 [重放](verification/replay.txt)。[依赖差异](verification/imports.txt) 每行记录调整的相对模块路径、原始 SHA-256 和调整后的 SHA-256。
 
 ## 复现
 

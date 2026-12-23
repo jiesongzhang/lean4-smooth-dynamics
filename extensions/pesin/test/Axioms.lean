@@ -77,6 +77,47 @@ import Lean
 #print axioms SmoothDynamics.Pesin.GapSequence.terminalDist_le
 #print axioms SmoothDynamics.Pesin.terminalComparison_of_charts
 #print axioms InvariantGraphs.FastBox.returnPacking_of_terminal
+#print axioms InvariantGraphs.exists_aligned_projection_family
+#print axioms InvariantGraphs.FastDisk.exists_aligned_patch
+#print axioms InvariantGraphs.exists_outer_projection_block
+#print axioms InvariantGraphs.exists_aligned_box
+#print axioms InvariantGraphs.exists_return_anchors
+#print axioms InvariantGraphs.FastBox.packet_of_chart
+#print axioms InvariantGraphs.FastBox.returnPacking_of_charts
+#print axioms InvariantGraphs.FastBox.fastFubini_of_charts
+#print axioms InvariantGraphs.fastFubini_of_frames
+#print axioms InvariantGraphs.fastFubini_of_gap
+#print axioms InvariantGraphs.theoremA_fubini
+#print axioms SmoothDynamics.Pesin.GapLinearData.exists_chart_pairs
+#print axioms SmoothDynamics.Pesin.GapLinearData.exists_return_scale
+#print axioms SmoothDynamics.Pesin.GapLinearData.Realizes.lift_window
+#print axioms SmoothDynamics.Pesin.GapLinearData.Realizes.return_chart
+#print axioms InvariantGraphs.fastLeaf_gap_control_topology
+#print axioms InvariantGraphs.measurable_tubeLogJacobian
+#print axioms InvariantGraphs.exists_plaque_ratio
+#print axioms InvariantGraphs.TubeTopology.transportJacobian
+#print axioms InvariantGraphs.ae_tube_jacobian
+#print axioms InvariantGraphs.fastFubini_of_spectrum
+#print axioms InvariantGraphs.tubeLogJacobian_iterate
+#print axioms InvariantGraphs.PairAtlas.exists_J_bound
+#print axioms InvariantGraphs.PairAtlas.initial_window
+#print axioms InvariantGraphs.PairAtlas.orbit_tangent
+#print axioms InvariantGraphs.PairAtlas.exists_metric_bound
+#print axioms InvariantGraphs.PairAtlas.exists_log_area_bound
+#print axioms InvariantGraphs.fast_pointwise_holder
+#print axioms InvariantGraphs.forwardHolderBlock_of_pointwise
+#print axioms InvariantGraphs.forwardHolderBlock_of_gap
+#print axioms InvariantGraphs.theoremA_formula
+#print axioms InvariantGraphs.fast_entropy_of_spectrum
+#print axioms InvariantGraphs.holder_of_lift
+#print axioms InvariantGraphs.holder_parameter_lift
+#print axioms InvariantGraphs.DiskProjection.center_lower
+#print axioms InvariantGraphs.ae_tubeLower_all_radii
+#print axioms InvariantGraphs.injective_deriv_of_lower
+#print axioms InvariantGraphs.holder_symm_of_bijective
+#print axioms InvariantGraphs.holder_equiv_of_tubeLower
+#print axioms InvariantGraphs.ae_regular_fast_pair
+#print axioms InvariantGraphs.theoremA_zero
 
 /- Check every declaration in the bridge and the three paper modules,
 including private theorems, by the source module in the environment. -/
@@ -86,59 +127,76 @@ run_cmd do
   let env ← getEnv
   let expected := [
     `PesinBridge.AEPast, `PesinBridge.AbsoluteHolonomy, `PesinBridge.Affine,
-    `PesinBridge.AffinePatch, `PesinBridge.AreaBound, `PesinBridge.Atlas,
-    `PesinBridge.AtomBound, `PesinBridge.AveragedTube, `PesinBridge.Backwards,
-    `PesinBridge.BallDomination, `PesinBridge.Band, `PesinBridge.BiLipschitz,
-    `PesinBridge.BlockJacobian, `PesinBridge.Blocks, `PesinBridge.BorelLift,
-    `PesinBridge.BoxApproximation, `PesinBridge.BoxComparison, `PesinBridge.BoxCoordinates,
-    `PesinBridge.BoxHolonomy, `PesinBridge.BoxTransfer, `PesinBridge.Center,
-    `PesinBridge.ChangeRate, `PesinBridge.ChartPatch, `PesinBridge.CompactBlock,
-    `PesinBridge.CompactHausdorff, `PesinBridge.CompactImageBound, `PesinBridge.ComplementProjection,
-    `PesinBridge.Composition, `PesinBridge.Conditioning, `PesinBridge.CrossPositive,
-    `PesinBridge.DenseProjection, `PesinBridge.Discs, `PesinBridge.DisjointPatches,
-    `PesinBridge.DiskProjectionPatch, `PesinBridge.Entire, `PesinBridge.EntropyGap,
-    `PesinBridge.EntropyRigidity, `PesinBridge.FastArea, `PesinBridge.FastAtoms,
-    `PesinBridge.FastBox, `PesinBridge.FastBoxConstruction, `PesinBridge.FastBoxShrink,
-    `PesinBridge.FastBoxSweep, `PesinBridge.FastDensity, `PesinBridge.FastFubini,
-    `PesinBridge.FastGeneration, `PesinBridge.FastPartition, `PesinBridge.FiberDomination,
+    `PesinBridge.AffinePatch, `PesinBridge.AlignedBox, `PesinBridge.AlignedProjection,
+    `PesinBridge.AreaBound, `PesinBridge.Atlas, `PesinBridge.AtomBound,
+    `PesinBridge.AveragedTube, `PesinBridge.Backwards, `PesinBridge.BallDomination,
+    `PesinBridge.Band, `PesinBridge.BiLipschitz, `PesinBridge.BlockJacobian,
+    `PesinBridge.Blocks, `PesinBridge.BorelLift, `PesinBridge.BoxApproximation,
+    `PesinBridge.BoxComparison, `PesinBridge.BoxCoordinates, `PesinBridge.BoxHolonomy,
+    `PesinBridge.BoxTransfer, `PesinBridge.Center, `PesinBridge.CenterLower,
+    `PesinBridge.ChangeRate, `PesinBridge.ChartPairs, `PesinBridge.ChartPatch,
+    `PesinBridge.ChartTopology, `PesinBridge.CollarDerivative, `PesinBridge.CollarPatch,
+    `PesinBridge.CompactBlock, `PesinBridge.CompactHausdorff, `PesinBridge.CompactImageBound,
+    `PesinBridge.ComplementProjection, `PesinBridge.Composition, `PesinBridge.Conditioning,
+    `PesinBridge.CrossPositive, `PesinBridge.DenseProjection, `PesinBridge.Discs,
+    `PesinBridge.DisjointPatches, `PesinBridge.DiskProjectionPatch, `PesinBridge.Entire,
+    `PesinBridge.EntropyGap, `PesinBridge.EntropyRigidity, `PesinBridge.FastArea,
+    `PesinBridge.FastAtoms, `PesinBridge.FastBox, `PesinBridge.FastBoxConstruction,
+    `PesinBridge.FastBoxShrink, `PesinBridge.FastBoxSweep, `PesinBridge.FastDensity,
+    `PesinBridge.FastEntropyFormula, `PesinBridge.FastFubini, `PesinBridge.FastGeneration,
+    `PesinBridge.FastPartition, `PesinBridge.FiberDomination, `PesinBridge.FiniteLift,
     `PesinBridge.FiniteNames, `PesinBridge.FiniteRate, `PesinBridge.FiniteShannon,
-    `PesinBridge.FlatCoordinates, `PesinBridge.FrameDimension, `PesinBridge.FrequentMass,
-    `PesinBridge.FubiniAtoms, `PesinBridge.GapCone, `PesinBridge.GapHolonomy,
-    `PesinBridge.GapPartner, `PesinBridge.GapSequence, `PesinBridge.GeneratingLaws,
-    `PesinBridge.Germ, `PesinBridge.Gibbs, `PesinBridge.Global,
-    `PesinBridge.GraphEntropy, `PesinBridge.GraphLoss, `PesinBridge.GraphSubordinate,
-    `PesinBridge.HolonomyApproximation, `PesinBridge.HolonomyLimit, `PesinBridge.Immersion,
-    `PesinBridge.Intrinsic, `PesinBridge.Inverse, `PesinBridge.JacobianDistortion,
-    `PesinBridge.JacobianEntropy, `PesinBridge.JacobianIterate, `PesinBridge.JoinMass,
-    `PesinBridge.KernelCode, `PesinBridge.LawCode, `PesinBridge.LeafVolumeSupport,
+    `PesinBridge.FlatCoordinates, `PesinBridge.FrameDimension, `PesinBridge.FrameFubini,
+    `PesinBridge.FrequentMass, `PesinBridge.FubiniAtoms, `PesinBridge.FubiniCharts,
+    `PesinBridge.GapCone, `PesinBridge.GapFubini, `PesinBridge.GapHolonomy,
+    `PesinBridge.GapPartner, `PesinBridge.GapSequence, `PesinBridge.GapTopology,
+    `PesinBridge.GeneratingLaws, `PesinBridge.Germ, `PesinBridge.Gibbs,
+    `PesinBridge.Global, `PesinBridge.GraphEntropy, `PesinBridge.GraphLoss,
+    `PesinBridge.GraphSubordinate, `PesinBridge.HolderLift, `PesinBridge.HolonomyApproximation,
+    `PesinBridge.HolonomyLimit, `PesinBridge.Immersion, `PesinBridge.InitialTangent,
+    `PesinBridge.InitialWindow, `PesinBridge.Intrinsic, `PesinBridge.IntrinsicArea,
+    `PesinBridge.Inverse, `PesinBridge.IteratedPlaque, `PesinBridge.JacobianBlock,
+    `PesinBridge.JacobianDistortion, `PesinBridge.JacobianEntropy, `PesinBridge.JacobianIterate,
+    `PesinBridge.JoinMass, `PesinBridge.KernelCode, `PesinBridge.LawCode,
+    `PesinBridge.LeafDiffeomorphism, `PesinBridge.LeafLift, `PesinBridge.LeafVolumeSupport,
     `PesinBridge.Leaves, `PesinBridge.Lift, `PesinBridge.LiftEntropy,
     `PesinBridge.LiftLabel, `PesinBridge.LinearFast, `PesinBridge.LocalComparison,
     `PesinBridge.LocalInverse, `PesinBridge.LossDichotomy, `PesinBridge.LowerBalls,
-    `PesinBridge.Manifold, `PesinBridge.MassRatio, `PesinBridge.MatchedSections,
-    `PesinBridge.MeanTransfer, `PesinBridge.MeasurableAnchor, `PesinBridge.Nonlinear,
-    `PesinBridge.Orbit, `PesinBridge.Paired, `PesinBridge.Paper,
-    `PesinBridge.ParallelSections, `PesinBridge.PartialEntropy, `PesinBridge.PatchCover,
-    `PesinBridge.Plateau, `PesinBridge.PositiveStep, `PesinBridge.Projection,
-    `PesinBridge.ProjectionBlock, `PesinBridge.Rates, `PesinBridge.RecurrentComparison,
-    `PesinBridge.RecurrentSlices, `PesinBridge.ReturnDistortion, `PesinBridge.ReturnShrink,
-    `PesinBridge.Saturation, `PesinBridge.SaturationLaws, `PesinBridge.SeparatedCenters,
-    `PesinBridge.SequenceAtlas, `PesinBridge.SequenceBlock, `PesinBridge.SequenceBounds,
-    `PesinBridge.SequenceCharts, `PesinBridge.SequenceConjugacy, `PesinBridge.SequenceCutoff,
-    `PesinBridge.SequencePast, `PesinBridge.SequenceSmall, `PesinBridge.SequenceTracks,
-    `PesinBridge.SequenceWindow, `PesinBridge.SequenceZoom, `PesinBridge.ShannonLimit,
-    `PesinBridge.SheetParameter, `PesinBridge.Shift, `PesinBridge.SliceTransfer,
-    `PesinBridge.SlowCone, `PesinBridge.SmoothFactor, `PesinBridge.SmoothVolumeClass,
-    `PesinBridge.Spectrum, `PesinBridge.SublinearVisits, `PesinBridge.Submersion,
-    `PesinBridge.Support, `PesinBridge.SupportGerm, `PesinBridge.TerminalComparison,
-    `PesinBridge.TerminalOrbit, `PesinBridge.TerminalPacking, `PesinBridge.TheoremABox,
-    `PesinBridge.TheoremADensity, `PesinBridge.TheoremAEntropy, `PesinBridge.TheoremAPacking,
-    `PesinBridge.TheoremAPartitions, `PesinBridge.TrackedBox, `PesinBridge.TrackedSubbox,
-    `PesinBridge.TrackedWindows, `PesinBridge.Transfer, `PesinBridge.Tube,
-    `PesinBridge.TubeBlock, `PesinBridge.TubeClearance, `PesinBridge.TubeCode,
-    `PesinBridge.TubeCountable, `PesinBridge.TubeDistance, `PesinBridge.TubeFinite,
-    `PesinBridge.TubeGlobal, `PesinBridge.TubeKernel, `PesinBridge.TubeLabel,
-    `PesinBridge.TubeLeaf, `PesinBridge.TubeLocal, `PesinBridge.TubeMeasurable,
-    `PesinBridge.TubePartner, `PesinBridge.TubeReference, `PesinBridge.TubeSlicing,
+    `PesinBridge.LowerDerivative, `PesinBridge.Manifold, `PesinBridge.MassRatio,
+    `PesinBridge.MatchedSections, `PesinBridge.MeanTransfer, `PesinBridge.MeasurableAnchor,
+    `PesinBridge.Nonlinear, `PesinBridge.Orbit, `PesinBridge.OrbitTangent,
+    `PesinBridge.OrbitTopology, `PesinBridge.OrbitWindow, `PesinBridge.OuterBlock,
+    `PesinBridge.PairCoordinates, `PesinBridge.PairMetric, `PesinBridge.Paired,
+    `PesinBridge.PairedAtlas, `PesinBridge.Paper, `PesinBridge.ParallelSections,
+    `PesinBridge.PartialEntropy, `PesinBridge.PatchCover, `PesinBridge.PlaqueRatio,
+    `PesinBridge.Plateau, `PesinBridge.PointwiseBlock, `PesinBridge.PointwiseHolder,
+    `PesinBridge.PositiveStep, `PesinBridge.Projection, `PesinBridge.ProjectionBlock,
+    `PesinBridge.Rates, `PesinBridge.RealPacket, `PesinBridge.RecurrentComparison,
+    `PesinBridge.RecurrentProjection, `PesinBridge.RecurrentSlices, `PesinBridge.RelativeArea,
+    `PesinBridge.ReturnAnchors, `PesinBridge.ReturnChart, `PesinBridge.ReturnDistortion,
+    `PesinBridge.ReturnPacking, `PesinBridge.ReturnRealization, `PesinBridge.ReturnScale,
+    `PesinBridge.ReturnShrink, `PesinBridge.Saturation, `PesinBridge.SaturationLaws,
+    `PesinBridge.SeparatedCenters, `PesinBridge.SequenceAtlas, `PesinBridge.SequenceBlock,
+    `PesinBridge.SequenceBounds, `PesinBridge.SequenceCharts, `PesinBridge.SequenceConjugacy,
+    `PesinBridge.SequenceCutoff, `PesinBridge.SequencePast, `PesinBridge.SequenceSmall,
+    `PesinBridge.SequenceTracks, `PesinBridge.SequenceWindow, `PesinBridge.SequenceZoom,
+    `PesinBridge.ShannonLimit, `PesinBridge.SheetParameter, `PesinBridge.Shift,
+    `PesinBridge.SliceTransfer, `PesinBridge.SlowCone, `PesinBridge.SmoothFactor,
+    `PesinBridge.SmoothVolumeClass, `PesinBridge.Spectrum, `PesinBridge.SublinearVisits,
+    `PesinBridge.Submersion, `PesinBridge.Support, `PesinBridge.SupportGerm,
+    `PesinBridge.TangentGrowth, `PesinBridge.TerminalComparison, `PesinBridge.TerminalOrbit,
+    `PesinBridge.TerminalPacking, `PesinBridge.TheoremABox, `PesinBridge.TheoremADensity,
+    `PesinBridge.TheoremAEntropy, `PesinBridge.TheoremAFormula, `PesinBridge.TheoremAFubini,
+    `PesinBridge.TheoremAPacking, `PesinBridge.TheoremAPartitions, `PesinBridge.TheoremAZero,
+    `PesinBridge.TrackedBox, `PesinBridge.TrackedSubbox, `PesinBridge.TrackedWindows,
+    `PesinBridge.Transfer, `PesinBridge.Tube, `PesinBridge.TubeBlock,
+    `PesinBridge.TubeClearance, `PesinBridge.TubeCode, `PesinBridge.TubeCountable,
+    `PesinBridge.TubeDistance, `PesinBridge.TubeFinite, `PesinBridge.TubeGlobal,
+    `PesinBridge.TubeIterate, `PesinBridge.TubeKernel, `PesinBridge.TubeLabel,
+    `PesinBridge.TubeLeaf, `PesinBridge.TubeLocal, `PesinBridge.TubeLower,
+    `PesinBridge.TubeMeasurable, `PesinBridge.TubePartner, `PesinBridge.TubePositive,
+    `PesinBridge.TubeRatio, `PesinBridge.TubeRatioLimit, `PesinBridge.TubeReference,
+    `PesinBridge.TubeSlicing, `PesinBridge.TubeTest, `PesinBridge.TubeTopology,
     `PesinBridge.Uniform, `PesinBridge.UniformJacobian, `PesinBridge.UniformPair,
     `PesinBridge.UniformSlope, `PesinBridge.VolumeJacobian, `PesinBridge.Whole,
     `InvariantGraphs.Leaves, `InvariantGraphs.Spectrum, `InvariantGraphs.Projection]

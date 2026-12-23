@@ -75,10 +75,53 @@
 'SmoothDynamics.Pesin.GapSequence.terminalDist_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SmoothDynamics.Pesin.terminalComparison_of_charts' depends on axioms: [propext, Classical.choice, Quot.sound]
 'InvariantGraphs.FastBox.returnPacking_of_terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.exists_aligned_projection_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.FastDisk.exists_aligned_patch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.exists_outer_projection_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.exists_aligned_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.exists_return_anchors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.FastBox.packet_of_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.FastBox.returnPacking_of_charts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.FastBox.fastFubini_of_charts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.fastFubini_of_frames' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.fastFubini_of_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.theoremA_fubini' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmoothDynamics.Pesin.GapLinearData.exists_chart_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmoothDynamics.Pesin.GapLinearData.exists_return_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmoothDynamics.Pesin.GapLinearData.Realizes.lift_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmoothDynamics.Pesin.GapLinearData.Realizes.return_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.fastLeaf_gap_control_topology' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.measurable_tubeLogJacobian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.exists_plaque_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.TubeTopology.transportJacobian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.ae_tube_jacobian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.fastFubini_of_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.tubeLogJacobian_iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.PairAtlas.exists_J_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.PairAtlas.initial_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.PairAtlas.orbit_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.PairAtlas.exists_metric_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.PairAtlas.exists_log_area_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.fast_pointwise_holder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.forwardHolderBlock_of_pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.forwardHolderBlock_of_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.theoremA_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.fast_entropy_of_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.holder_of_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.holder_parameter_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.DiskProjection.center_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.ae_tubeLower_all_radii' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.injective_deriv_of_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.holder_symm_of_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.holder_equiv_of_tubeLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.ae_regular_fast_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.theoremA_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
 PesinBridge.AEPast  3
 PesinBridge.AbsoluteHolonomy  16
 PesinBridge.Affine  15
 PesinBridge.AffinePatch  2
+PesinBridge.AlignedBox  8
+PesinBridge.AlignedProjection  9
 PesinBridge.AreaBound  1
 PesinBridge.Atlas  7
 PesinBridge.AtomBound  3
@@ -96,8 +139,13 @@ PesinBridge.BoxCoordinates  14
 PesinBridge.BoxHolonomy  21
 PesinBridge.BoxTransfer  8
 PesinBridge.Center  6
+PesinBridge.CenterLower  14
 PesinBridge.ChangeRate  2
+PesinBridge.ChartPairs  3
 PesinBridge.ChartPatch  10
+PesinBridge.ChartTopology  4
+PesinBridge.CollarDerivative  4
+PesinBridge.CollarPatch  1
 PesinBridge.CompactBlock  1
 PesinBridge.CompactHausdorff  10
 PesinBridge.CompactImageBound  2
@@ -119,21 +167,27 @@ PesinBridge.FastBoxConstruction  9
 PesinBridge.FastBoxShrink  5
 PesinBridge.FastBoxSweep  8
 PesinBridge.FastDensity  18
+PesinBridge.FastEntropyFormula  8
 PesinBridge.FastFubini  4
 PesinBridge.FastGeneration  8
 PesinBridge.FastPartition  9
 PesinBridge.FiberDomination  3
+PesinBridge.FiniteLift  5
 PesinBridge.FiniteNames  2
 PesinBridge.FiniteRate  8
 PesinBridge.FiniteShannon  6
 PesinBridge.FlatCoordinates  1
 PesinBridge.FrameDimension  1
+PesinBridge.FrameFubini  3
 PesinBridge.FrequentMass  5
 PesinBridge.FubiniAtoms  2
+PesinBridge.FubiniCharts  2
 PesinBridge.GapCone  5
+PesinBridge.GapFubini  6
 PesinBridge.GapHolonomy  9
 PesinBridge.GapPartner  6
 PesinBridge.GapSequence  31
+PesinBridge.GapTopology  5
 PesinBridge.GeneratingLaws  3
 PesinBridge.Germ  14
 PesinBridge.Gibbs  1
@@ -141,17 +195,25 @@ PesinBridge.Global  19
 PesinBridge.GraphEntropy  8
 PesinBridge.GraphLoss  22
 PesinBridge.GraphSubordinate  11
+PesinBridge.HolderLift  3
 PesinBridge.HolonomyApproximation  6
 PesinBridge.HolonomyLimit  6
 PesinBridge.Immersion  1
+PesinBridge.InitialTangent  9
+PesinBridge.InitialWindow  3
 PesinBridge.Intrinsic  3
+PesinBridge.IntrinsicArea  10
 PesinBridge.Inverse  3
+PesinBridge.IteratedPlaque  13
+PesinBridge.JacobianBlock  8
 PesinBridge.JacobianDistortion  7
 PesinBridge.JacobianEntropy  7
 PesinBridge.JacobianIterate  3
 PesinBridge.JoinMass  8
 PesinBridge.KernelCode  1
 PesinBridge.LawCode  1
+PesinBridge.LeafDiffeomorphism  10
+PesinBridge.LeafLift  10
 PesinBridge.LeafVolumeSupport  18
 PesinBridge.Leaves  36
 PesinBridge.Lift  13
@@ -162,6 +224,7 @@ PesinBridge.LocalComparison  9
 PesinBridge.LocalInverse  4
 PesinBridge.LossDichotomy  30
 PesinBridge.LowerBalls  12
+PesinBridge.LowerDerivative  3
 PesinBridge.Manifold  1
 PesinBridge.MassRatio  3
 PesinBridge.MatchedSections  5
@@ -169,19 +232,37 @@ PesinBridge.MeanTransfer  8
 PesinBridge.MeasurableAnchor  2
 PesinBridge.Nonlinear  37
 PesinBridge.Orbit  2
+PesinBridge.OrbitTangent  6
+PesinBridge.OrbitTopology  2
+PesinBridge.OrbitWindow  10
+PesinBridge.OuterBlock  2
+PesinBridge.PairCoordinates  31
+PesinBridge.PairMetric  13
 PesinBridge.Paired  12
+PesinBridge.PairedAtlas  4
 PesinBridge.Paper  5
 PesinBridge.ParallelSections  46
 PesinBridge.PartialEntropy  22
 PesinBridge.PatchCover  7
+PesinBridge.PlaqueRatio  10
 PesinBridge.Plateau  1
+PesinBridge.PointwiseBlock  2
+PesinBridge.PointwiseHolder  8
 PesinBridge.PositiveStep  5
 PesinBridge.Projection  19
 PesinBridge.ProjectionBlock  4
 PesinBridge.Rates  3
+PesinBridge.RealPacket  2
 PesinBridge.RecurrentComparison  8
+PesinBridge.RecurrentProjection  9
 PesinBridge.RecurrentSlices  3
+PesinBridge.RelativeArea  6
+PesinBridge.ReturnAnchors  1
+PesinBridge.ReturnChart  26
 PesinBridge.ReturnDistortion  4
+PesinBridge.ReturnPacking  3
+PesinBridge.ReturnRealization  10
+PesinBridge.ReturnScale  1
 PesinBridge.ReturnShrink  5
 PesinBridge.Saturation  12
 PesinBridge.SaturationLaws  12
@@ -209,14 +290,18 @@ PesinBridge.SublinearVisits  1
 PesinBridge.Submersion  9
 PesinBridge.Support  8
 PesinBridge.SupportGerm  11
+PesinBridge.TangentGrowth  3
 PesinBridge.TerminalComparison  3
 PesinBridge.TerminalOrbit  12
 PesinBridge.TerminalPacking  2
 PesinBridge.TheoremABox  8
 PesinBridge.TheoremADensity  8
 PesinBridge.TheoremAEntropy  8
+PesinBridge.TheoremAFormula  8
+PesinBridge.TheoremAFubini  8
 PesinBridge.TheoremAPacking  8
 PesinBridge.TheoremAPartitions  8
+PesinBridge.TheoremAZero  8
 PesinBridge.TrackedBox  5
 PesinBridge.TrackedSubbox  19
 PesinBridge.TrackedWindows  6
@@ -229,14 +314,21 @@ PesinBridge.TubeCountable  2
 PesinBridge.TubeDistance  15
 PesinBridge.TubeFinite  12
 PesinBridge.TubeGlobal  4
+PesinBridge.TubeIterate  3
 PesinBridge.TubeKernel  5
 PesinBridge.TubeLabel  2
 PesinBridge.TubeLeaf  2
 PesinBridge.TubeLocal  8
+PesinBridge.TubeLower  7
 PesinBridge.TubeMeasurable  3
 PesinBridge.TubePartner  1
+PesinBridge.TubePositive  12
+PesinBridge.TubeRatio  6
+PesinBridge.TubeRatioLimit  10
 PesinBridge.TubeReference  8
 PesinBridge.TubeSlicing  3
+PesinBridge.TubeTest  3
+PesinBridge.TubeTopology  1
 PesinBridge.Uniform  6
 PesinBridge.UniformJacobian  1
 PesinBridge.UniformPair  8
@@ -246,4 +338,4 @@ PesinBridge.Whole  6
 InvariantGraphs.Leaves  78
 InvariantGraphs.Spectrum  72
 InvariantGraphs.Projection  29
-PASS. Audited 1651 declarations in the bridge and the paper modules.
+PASS. Audited 2007 declarations in the bridge and the paper modules.

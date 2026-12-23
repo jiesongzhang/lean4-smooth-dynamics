@@ -205,31 +205,34 @@ The following modules can be imported separately. The final two use the optional
 
 ## Optional Pesin theory
 
-The [fast leaf extension](extensions/pesin/README.md) constructs injectively immersed
-fast leaves at positive spectral gaps. For an invariant graph and a base exponent
-above all vertical exponents, the projection is a local diffeomorphism at the
-marked center and a bijection of entire leaves. For continuous sections the extension
-constructs increasing subordinate generators for both measures and the base
-leaf-volume kernel. It also constructs a compact family of fast plaques with
-continuous holonomy. Under local transverse and tangential estimates with
-positive chart densities, [theoremA_box](extensions/pesin/PesinBridge/TheoremABox.lean)
-identifies the base conditional density and entropy. Zero partial entropy
-loss is then equivalent to saturation of almost every entire leaf.
-The separate Lake project keeps the default dependency list unchanged.
+The [fast leaf extension](extensions/pesin/README.md) constructs immersed fast
+leaves at intermediate positive spectral gaps. Slower directions may expand.
+For an absolutely continuous ergodic probability on a compact connected smooth
+Riemannian manifold, [fast_entropy_of_spectrum](extensions/pesin/PesinBridge/FastEntropyFormula.lean)
+proves the conditional density and the integral formula for fast entropy
+at a prescribed spectral cut. It applies independently of a factor map.
 
-[AbsoluteHolonomy.lean](extensions/pesin/PesinBridge/AbsoluteHolonomy.lean)
-proves two-sided absolute continuity between parallel sections for a
-sequence of global chart maps with a spectral gap. The slow direction
-may expand. On the manifold, [theoremA_packing](extensions/pesin/PesinBridge/TheoremAPacking.lean)
-constructs a positive compact family with finite-time tracking and reduces
-the transverse estimate to a covering condition on returning centers.
+For a smooth submersion with positive-dimensional fibers and a continuous
+invariant section, assume a positive base exponent exceeds every vertical
+exponent along the graph measure. With the hypotheses on the base above,
+[theoremA_formula](extensions/pesin/PesinBridge/TheoremAFormula.lean)
+constructs both subordinate partitions and proves nonnegative partial entropy
+loss. [theoremA_zero](extensions/pesin/PesinBridge/TheoremAZero.lean) proves
+that zero loss is equivalent to saturation of almost every entire fast leaf.
+In that case the section and projection are inverse diffeomorphisms in
+global leaf parameters, with locally Hölder derivatives in both directions.
+Positive loss is equivalent to nonsaturation at almost every center.
+
+The [sequence model](extensions/pesin/PesinBridge/AbsoluteHolonomy.lean)
+also gives two-sided absolute continuity between parallel transversals.
+The separate Lake project keeps the default dependency list unchanged.
 
 ## Scope and contributions
 
-The core library defines fast sets metrically. The optional Pesin extension identifies
-them with immersed manifolds when the fast band has positive dimension. Deriving the
-Fubini and Jacobian hypotheses from smooth volume and proving the general smooth
-Ledrappier–Young formulas remain open in this development.
+The extension treats positive-dimensional fast bands. General smooth
+Ledrappier–Young formulas, positivity of the largest vertical exponent under
+positive loss, and the Hausdorff and lower box dimension gains in Theorem A
+remain open in this development.
 
 Small self-contained contributions are welcome. Check for an existing result in mathlib,
 state the remaining hypotheses explicitly, and include an example when adding an interface.

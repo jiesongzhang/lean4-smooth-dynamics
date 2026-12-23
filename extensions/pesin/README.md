@@ -39,26 +39,68 @@ Closed backward tubes isolate the chosen local branch. Compactness makes
 the good-center conditions Borel, and recurrence for rational radii upgrades
 the local inverse to a bijection on entire leaves.
 
+### Projection away from the center
+
+[RecurrentProjection.lean](PesinBridge/RecurrentProjection.lean) upgrades
+the projection to a diffeomorphism on the entire leaf. The argument
+works at a common spectral cut with the center projection, the bijection
+of ranges and a measurable equivariant section. It uses no volume hypothesis.
+
+1. [CenterLower.lean](PesinBridge/CenterLower.lean) gives a two-point
+   lower Lipschitz bound for projection on a small backward tube.
+   [TubeLower.lean](PesinBridge/TubeLower.lean) makes this condition
+   measurable. Recurrence of the center transports it to each point
+   of the leaf. The constant may depend on the point and the radius.
+2. [LeafLift.lean](PesinBridge/LeafLift.lean) uses the tube topology to
+   obtain a continuous map in global leaf parameters. Local inversion
+   after a linear projection gives a Hölder differential.
+3. [LeafDiffeomorphism.lean](PesinBridge/LeafDiffeomorphism.lean) transfers
+   the metric bound to the derivative. Equal dimensions give invertibility.
+   The inverse has the same local Hölder exponent.
+
 ## Entropy and saturation in Theorem A
 
+[TheoremAFormula.lean](PesinBridge/TheoremAFormula.lean) proves
+`InvariantGraphs.theoremA_formula`. Under the submersion and spectral
+hypotheses above, take a **continuous** equivariant section $\phi$ and an
+ergodic base probability $\mu\ll\mathcal H^k$, where $k=\dim M$.
+The proof constructs the transverse volume estimates and the tangential
+Jacobian. Absolute continuity is required only on the base.
+
+The theorem chooses a common cut $0<\tau<a$ above all vertical exponents
+almost everywhere. Write $\nu=\phi_*\mu$. For the increasing subordinate
+generators $\xi,\zeta$ on the base and total space, the two fast entropies
+are finite and their difference
+$\Delta=h_\mu(f,W_f)-h_\nu(F,W_F)$ is nonnegative.
+
+- $\Delta=0$ iff $\pi_*\nu^\zeta_{\phi x}=\mu^\xi_x$ almost everywhere
+  for this pair of partitions. Equivalently, $\phi(W_f(x))=W_F(\phi x)$
+  for almost every $x$.
+- $\Delta>0$ iff these entire leaves fail to agree for almost every $x$.
+
+[TheoremAZero.lean](PesinBridge/TheoremAZero.lean) combines this
+criterion with whole-leaf regularity. When $\Delta=0$, the section and
+projection are mutually inverse in global parameters on almost every
+pair of fast leaves. If the base and total diffeomorphisms have Hölder
+exponents $\alpha,\beta$ for their differentials, both leaf maps are
+$C^{1+\min(\alpha,\beta)}_{\mathrm{loc}}$ at **every** parameter.
+
+[FastEntropyFormula.lean](PesinBridge/FastEntropyFormula.lean) proves
+`InvariantGraphs.fast_entropy_of_spectrum` for the base alone, with **a
+prescribed cut** $0<t<a$. Assume $a$ is the least exponent in $[t,\infty)$
+almost everywhere. For an absolutely continuous ergodic probability the
+theorem constructs a positive fast dimension $d_u$ and proves
+$h_\mu(f,W_f)=\int\psi\,d\mu$ for the intrinsic log Jacobian $\psi$ below.
+On almost every atom the conditional law is equivalent to the restriction
+of $\mathcal H^{d_u}$ and has the explicit normalized density given below.
+
 [TheoremAPartitions.lean](PesinBridge/TheoremAPartitions.lean) constructs
-both increasing subordinate generators under the smoothness, spectral
-and continuous-section hypotheses above. This step requires neither a
-bound on entropy nor absolute continuity. Subordination upstairs holds
-on a conull Borel set.
-
-[TheoremADensity.lean](PesinBridge/TheoremADensity.lean) constructs an
-s-finite kernel on the labels whose typical values are finite restrictions
-of Hausdorff measure to the base atoms, with full local support. Two
-geometric inputs, described below, then give finite partial entropies
-and nonnegative entropy loss from the base to the graph.
-
-- Zero loss is equivalent to equality of the projected graph conditional
-  and the base conditional almost everywhere for this pair of labels.
-  It is also equivalent to the section mapping almost every entire base
-  fast leaf onto its lifted fast leaf.
-- Positive loss is equivalent to failure of that equality of leaves at
-  almost every center.
+both generators without volume or entropy assumptions.
+[TheoremADensity.lean](PesinBridge/TheoremADensity.lean) gives a finite
+reference measure on almost every base atom and a criterion for the density
+formula. [TheoremAFubini.lean](PesinBridge/TheoremAFubini.lean) derives the
+first direction of conditional absolute continuity from ambient absolute
+continuity. The same partitions and reference kernel enter `theoremA_formula`.
 
 ### Fast holonomy for a sequence of global chart maps
 
@@ -94,143 +136,81 @@ cone estimates and compactness. [GapHolonomy.lean](PesinBridge/GapHolonomy.lean)
 and [HolonomyLimit.lean](PesinBridge/HolonomyLimit.lean) give uniform
 finite-time comparisons, uniqueness and the passage to arbitrary sets.
 
-### Returning centers on the manifold
+### Transverse volume estimates on the manifold
 
-[theoremA_packing](PesinBridge/TheoremAPacking.lean) constructs a positive
-compact subfamily of the plaques below. [TrackedSubbox.lean](PesinBridge/TrackedSubbox.lean)
-identifies the past orbit in the moving charts on each plaque. At any fixed
-depth a finite open cover allows nearby plaques to use the same sequence
-and initial chart. The cover may depend on the depth.
+[GapFubini.lean](PesinBridge/GapFubini.lean) chooses a tracking rate
+inside the gap, below the entropy cut. [FrameFubini.lean](PesinBridge/FrameFubini.lean)
+then proves the [FastFubini](PesinBridge/FastFubini.lean) property. A Borel
+set whose intersection with every fast leaf has zero $d_u$-dimensional
+Hausdorff measure is $\mu$-null. The proof uses finite orbit segments.
 
-For $\mu\ll\mathcal H^k$, [ReturnPacking](PesinBridge/RecurrentComparison.lean)
-at one reference level suffices for conditional absolute continuity. For
-each positive compact subset of centers and almost every horizontal level,
-the following data must exist at all sufficiently large depths.
+1. [ReturnScale.lean](PesinBridge/ReturnScale.lean) and
+   [AlignedBox.lean](PesinBridge/AlignedBox.lean) select a positive measure
+   family of plaques in one chart. [ReturnAnchors.lean](PesinBridge/ReturnAnchors.lean)
+   allows approximation by centers with compatible frames.
+   [ReturnRealization.lean](PesinBridge/ReturnRealization.lean) realizes
+   the chart maps along each return segment. Control at its two endpoints
+   and tempered bounds in between suffice.
+2. [ReturnPacking.lean](PesinBridge/ReturnPacking.lean) compares pairs on
+   a common transversal. When their source neighborhoods intersect,
+   [the slow cone estimate](PesinBridge/SlowCone.lean) controls the weighted
+   orbit distance by the separation of the return points in one Euclidean
+   chart. [TerminalComparison.lean](PesinBridge/TerminalComparison.lean)
+   and [TerminalPacking.lean](PesinBridge/TerminalPacking.lean) select a
+   finite cover with multiplicity bounded independently of the return time.
+3. [RecurrentSlices.lean](PesinBridge/RecurrentSlices.lean) gives a positive
+   lower bound on the transverse volume of returns infinitely often on a
+   positive measure set of levels. [RecurrentComparison.lean](PesinBridge/RecurrentComparison.lean)
+   shows that null reference labels would contradict this bound. Ergodicity
+   extends the conclusion from the box to the whole space.
+   [FubiniAtoms.lean](PesinBridge/FubiniAtoms.lean) passes to conditional
+   laws using [countability of labels along leaves](PesinBridge/TubeCountable.lean).
 
-- The sum of the volumes of finitely many compact targets must reach a
-  fixed positive fraction of the transverse volume of the returning centers.
-- In each [packet](PesinBridge/PatchCover.lean), the target points must
-  pair with reference labels on two parallel sections after a common
-  affine change with $\|A-I\|\leq1/4$. The pairs track through that depth.
-- The regions containing the eligible finite-time neighbors on the source
-  section must have almost everywhere bounded multiplicity. The bound and
-  fraction may depend on the compact subset and level, but are uniform in depth.
+[TheoremAPacking.lean](PesinBridge/TheoremAPacking.lean) and
+[TheoremABox.lean](PesinBridge/TheoremABox.lean) remain available as
+intermediate criteria. With [positive chart densities](PesinBridge/SmoothVolumeClass.lean),
+[LocalComparison.lean](PesinBridge/LocalComparison.lean) also accepts a
+transverse null-set estimate or an
+[averaged tube estimate](PesinBridge/AveragedTube.lean).
 
-[RecurrentSlices.lean](PesinBridge/RecurrentSlices.lean) supplies a positive
-measure of levels with positive returning volume bounded away from zero
-infinitely often. The comparison maps and their determinant bounds are proved.
-Deriving the required coordinate alignment and packing from finite covers
-is still open. With the tangential data described below, the theorem also
-gives the conditional density, entropy and saturation conclusions.
+### Intrinsic Jacobian and distortion
 
-### Obtaining the multiplicity bound from local estimates
-
-[TerminalComparison.lean](PesinBridge/TerminalComparison.lean) proves
-`FastBox.returnPacking_of_terminal`. On a compact returning slice, give each
-center $x$ a packet for the closed $d$-ball of radius $r$ with source
-region $W_x$. Here $d$ is continuous, symmetric and zero on the diagonal.
-For intersecting $W_x,W_y$ it suffices to have terminal coordinates
-$z_x,z_y\in\mathbb R^k$ satisfying
-
-$$
-d(x,y)\le L\|z_x-z_y\|,\qquad \|z_x-z_y\|\le Lr .
-$$
-
-Only $L$ needs to be uniform in depth. [SeparatedCenters.lean](PesinBridge/SeparatedCenters.lean)
-selects finitely many centers more than $r$ apart whose closed neighborhoods
-cover the entire slice. [TerminalPacking.lean](PesinBridge/TerminalPacking.lean)
-bounds the multiplicity by counting points more than $r/L$ apart in a
-ball of radius $Lr$. This gives the full returning mass in the sum.
-
-[TerminalOrbit.lean](PesinBridge/TerminalOrbit.lean) uses the distance
-$\max_{0\le i\le n}e^{-c(n-i)}\operatorname{dist}(P_i x,P_i y)$ for a
-family of continuous orbit maps. For two points on one affine section,
-[SlowCone.lean](PesinBridge/SlowCone.lean) bounds the coordinate difference
-at depth $i$ by $e^{\ell(n-i)}$ times the difference at depth $n$.
-This absorbs a chart factor $B e^{\varepsilon(n-i)}$ if $\ell+\varepsilon\le c$.
-Applying this criterion to the actual plaques still requires the local
-packet on each closed neighborhood, a common terminal coordinate for
-the source regions, and compatible charts with these bounds for intersecting
-pairs.
-
-### A local criterion on one family of plaques
-
-[TheoremABox.lean](PesinBridge/TheoremABox.lean) gives `InvariantGraphs.theoremA_box`.
-At the selected gap the theorem constructs a compact family of plaques,
-both partitions and the reference kernel before any transverse or
-Jacobian estimate is supplied.
-
-**Plaque coordinates.** [FastBoxConstruction.lean](PesinBridge/FastBoxConstruction.lean)
-selects a compact set $A$ of positive measure and a compact window $B$
-in one bi-Lipschitz chart $(p,\rho)$. For $x\in A$ the point $q(x,u)$
-is on the fast plaque of $x$ and has horizontal coordinate $u$.
-This parametrization is continuous on $A\times B$. Plaques agreeing
-at one level agree throughout $B$. The construction needs no measurable
-choice of full immersed leaves. [BoxHolonomy.lean](PesinBridge/BoxHolonomy.lean)
-constructs the homeomorphisms of compact label sets
-$H_{s,u}(\rho(q(x,s)))=\rho(q(x,u))$. For fixed $s$ the holonomy is
-jointly continuous in $u$ and the source label.
-
-**Absolute continuity.** [Positive chart densities](PesinBridge/SmoothVolumeClass.lean)
-give equivalence of the base measure and ambient Hausdorff volume.
-[LocalComparison.lean](PesinBridge/LocalComparison.lean) proves that either
-of the following tests suffices for conditional absolute continuity.
-
-- Transfer compact null sets from one fixed transversal to almost every
-  target level on the corresponding slices of $A$.
-  [BoxApproximation.lean](PesinBridge/BoxApproximation.lean) reduces this to
-  injective approximations with bounded Jacobian and vanishing missed
-  target volume, or to finite covers with bounded multiplicity and volume ratio.
-- Let $\nu=q_*(\mu|_A\times\mathcal H^{d_u}|_B)$ and let $T_r(z)$ consist of
-  centers in $A$ whose closed backward tube of parameter $R$ meets $B(z,r)$.
-  [AveragedTube.lean](PesinBridge/AveragedTube.lean) needs only fixed
-  $\beta,C>0$ and arbitrarily small scales $r$ with
-  $$\nu^*\{z:\mu^*(T_r(z))\le C r^{k-d_u}\}\ge\beta.$$
-  The good centers may vary with the scale. This gives nonsingular overlap,
-  which suffices by ergodicity. An averaged incidence bound along one
-  sequence of shrinking scales also works.
-  [LowerBalls.lean](PesinBridge/LowerBalls.lean) proves the necessary
-  uniform lower ball bound for ambient Hausdorff volume.
-
-**Tangential Jacobian.** Supply a measurable log Jacobian $\psi$ matching the
-tangential determinant everywhere on almost every parametrized fast leaf.
-On one positive block assume, for every center $z$, every $w$ in a fixed
-backward tube at $z$ and every $j\ge0$,
+For $T_n(x)=\operatorname{Tube}(f,t,1/(n+1),x)$,
+[TubeRatio.lean](PesinBridge/TubeRatio.lean) defines a measurable
+`tubeLogJacobian` using ambient Hausdorff volumes. On typical fast leaves,
 
 $$
-|\psi(f^jz)-\psi(f^jw)|\le C e^{Dj}d(f^jz,f^jw)^\gamma.
+\psi(x)=\log\lim_{n\to\infty}
+\frac{\mathcal H^{d_u}(f(T_n(x)))}{\mathcal H^{d_u}(T_n(x))}.
 $$
 
-Any fixed positive $D$ works.
-[BlockJacobian.lean](PesinBridge/BlockJacobian.lean) starts at deeper
-visits with sublinear waiting times to obtain a backward growth rate
-below $\gamma\tau$. [AtomBound.lean](PesinBridge/AtomBound.lean) proves
-integrability from the area formula, bi-Lipschitz bounds and conditional
-absolute continuity. Deriving the transverse estimates and tangential
-data from the general nonuniform hypotheses remains open here.
+[TubeRatioLimit.lean](PesinBridge/TubeRatioLimit.lean) uses the intrinsic
+leaf topology to prove convergence. In [IntrinsicArea.lean](PesinBridge/IntrinsicArea.lean),
+`ae_tube_jacobian` identifies $e^\psi$ with the tangential Jacobian at
+**every parameter** of a suitable immersion for almost every center.
+`fastFubini_of_spectrum` gives the one-step change of variables on entire
+leaves together with the Fubini property.
 
-### Two intermediate geometric statements
+[PointwiseHolder.lean](PesinBridge/PointwiseHolder.lean) compares consecutive
+transported areas. [JacobianBlock.lean](PesinBridge/JacobianBlock.lean)
+uses finite tube volume and positive local mass on the graph of each
+forward observable to obtain a positive measure block. For uniform
+$r,\gamma,D>0$ and $C\ge0$, each center $z$ in the block, each
+$w\in\operatorname{Tube}(f,t,r,z)$ and every $j\ge0$ satisfy
 
-1. [FastFubini.lean](PesinBridge/FastFubini.lean) asks that a Borel set
-   null on every fast leaf for Hausdorff measure in the leaf dimension
-   be null for the base probability. One measurable product chart suffices
-   if its product image measure is not mutually singular to the base
-   probability. Almost every parameter slice must lie on a fast leaf,
-   have a Lipschitz inverse, and carry a parameter measure absolutely
-   continuous with respect to Hausdorff measure of the same dimension.
-   No compatibility with the partition is needed. After removal of a
-   null set, each fast leaf meets only countably many labels.
-   [FubiniAtoms.lean](PesinBridge/FubiniAtoms.lean) deduces one-sided
-   absolute continuity of the base conditionals.
-2. [VolumeJacobian.lean](PesinBridge/VolumeJacobian.lean) asks for a
-   measurable integrable log Jacobian $\psi$, a one-step change of
-   variables on entire leaves, and backward distortion bounds on each
-   bounded tube. The Hölder constants may grow at rate $\varepsilon$
-   below $\beta\tau$ and the estimates need hold only almost everywhere
-   for leaf volume. [FastArea.lean](PesinBridge/FastArea.lean) gives
-   the area identity when $e^\psi$ agrees with the tangential Jacobian
-   on parametrized leaves. A global Hölder function satisfies the
-   distortion condition.
+$$
+|\psi(f^jz)-\psi(f^jw)|\le C e^{Dj} d(f^jz,f^jw)^\gamma.
+$$
+
+[ReturnDistortion.lean](PesinBridge/ReturnDistortion.lean) and
+[BlockJacobian.lean](PesinBridge/BlockJacobian.lean) use sublinear waiting
+times to obtain a backward growth rate below $\gamma t$. This makes the
+[distortion series](PesinBridge/JacobianDistortion.lean) summable on
+bounded tubes. [AtomBound.lean](PesinBridge/AtomBound.lean) proves
+integrability of $\psi$ and assembles the
+[VolumeJacobian](PesinBridge/VolumeJacobian.lean) data.
+
+### Density and entropy
 
 [FastDensity.lean](PesinBridge/FastDensity.lean) applies Castro's
 shrinking-atom criterion. Writing $K_x$ for the reference on the atom,
@@ -272,9 +252,11 @@ absolute continuity upstairs.
 
 This is a partial formalization of
 [A nonuniform non-fractal invariance principle](https://jiesongzhang.github.io/jzm/2612.0001/).
-Deducing the local tests from the paper’s hypotheses, extending the
-center regularity to every point on a typical leaf, the general smooth
-Ledrappier–Young formulas and the dimension bounds remain open here.
+The extension assumes compact connected smooth Riemannian manifolds and
+a positive-dimensional fast band. For positive loss, the implication
+$b>0$ for the largest vertical exponent and the quantitative Hausdorff
+and lower box dimension bounds remain open. The general smooth
+Ledrappier–Young formulas also remain open here.
 
 ## Build and verification
 
@@ -288,8 +270,8 @@ lake --packages=.lake/compact.json env lean -DwarningAsError=true test/Axioms.le
 lake --packages=.lake/compact.json env python tools/replay.py
 ```
 
-All 1651 declarations in 171 source modules passed the axiom audit and all
-171 modules passed separate kernel replay. See [verification](verification/).
+All 2,007 declarations in 222 source modules passed the axiom audit and all
+222 modules passed separate kernel replay. See [verification](verification/).
 
 Use `import PesinBridge` in this project. The axiom audit includes all
 declarations in the extension and the three original `InvariantGraphs`
