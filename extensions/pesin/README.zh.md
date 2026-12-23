@@ -51,7 +51,29 @@ $$
 
 这里的条件测度等式对应构造出的这一对分割。饱和情形的局部正则性由 `FastPairAt` 的最后一项给出，作用在典型中心附近。
 
-### 还需从光滑体积证明的两项几何输入
+### 用一族局部快叶片检验几何条件
+
+[TheoremABox.lean](PesinBridge/TheoremABox.lean) 中的 `InvariantGraphs.theoremA_box` 在选定谱隙后，同时构造分割、叶体积核和一族快叶片。以下三个环节说明还需要在哪些地方使用动力学估计。
+
+**公共坐标与 holonomy**　[FastBoxConstruction.lean](PesinBridge/FastBoxConstruction.lean) 从几乎处处存在的浸入快叶和闭管判据选出正测度紧集 $A$。在同一双 Lipschitz 坐标 $(p,\rho)$ 和紧窗口 $B$ 内，$q(x,u)$ 是经过 $x$ 的局部快叶片上水平坐标为 $u$ 的点。$q$ 在 $A\times B$ 上连续。在任一水平相交的两片在整个窗口内相同。这一步无需预先选取可测的整叶参数族。[BoxHolonomy.lean](PesinBridge/BoxHolonomy.lean) 构造紧标签集之间的同胚
+$H_{s,u}(\rho(q(x,s)))=\rho(q(x,u))$，并证明固定 $s$ 后它随 $u$ 和源标签联合连续。
+
+**横截面的零测集**　[正坐标密度](PesinBridge/SmoothVolumeClass.lean) 给出 $\mu$ 与 $\mathcal H^k$ 相互绝对连续。[LocalComparison.lean](PesinBridge/LocalComparison.lean) 证明以下任一估计足以推出基底条件测度对叶体积绝对连续。
+
+- 从某一固定横截面出发，对几乎所有目标水平，holonomy 保持相应紧集的零测性。[BoxApproximation.lean](PesinBridge/BoxApproximation.lean) 给出两种验证方法，分别用具有有界 Jacobian 且漏掉的目标体积趋零的单射逼近，以及体积比和重数有界的有限覆盖。
+- 记 $\nu=q_*(\mu|_A\times\mathcal H^{d_u}|_B)$，$T_r(z)$ 为 $A$ 中半径参数为 $R$ 的闭反向管与 $B(z,r)$ 相交的中心集。[AveragedTube.lean](PesinBridge/AveragedTube.lean) 证明，只要存在固定 $\beta,C>0$，使得在任意小的某些尺度 $r$ 上有
+  $$\nu^*\{z:\mu^*(T_r(z))\le C r^{k-d_u}\}\ge\beta,$$
+  就能由非奇异性和遍历性推出结论。好球心可以随尺度变化。沿一列趋零半径的平均估计也足够。[LowerBalls.lean](PesinBridge/LowerBalls.lean) 已证明所需的环境体积小球下界。
+
+**切向 Jacobian**　仍需给出可测的 $\psi$，在几乎每条参数化快叶上逐点满足 $e^\psi$ 等于切向 Jacobian，以及一个正测度块上的正向估计。在该块上对每个 $z$、$w\in\mathrm{Tube}(z,r)$ 和 $j\ge0$ 要求
+
+$$
+|\psi(f^jz)-\psi(f^jw)|\le C e^{Dj}d(f^jz,f^jw)^\gamma.
+$$
+
+这里 $D$ 只需是固定正数。[BlockJacobian.lean](PesinBridge/BlockJacobian.lean) 用向过去的次线性等待时间，在更早的回访点起算正向估计，得到增长率小于 $\gamma\tau$ 的反向畸变界。[AtomBound.lean](PesinBridge/AtomBound.lean) 从面积公式、双 Lipschitz 界和条件绝对连续性证明 $\psi$ 可积。因此这个入口无需另设可积性或整条过去轨道上的畸变界。一般非一致情形的横向估计和切向数据仍待从原始假设导出。
+
+### 条件密度公式的两个中间结论
 
 1. [FastFubini.lean](PesinBridge/FastFubini.lean) 中的 `FastFubini` 要求每条快叶上 $d_u$ 维 Hausdorff 测度都为零的 Borel 集是 $\mu$ 零集。`fastFubini_of_plaque_chart` 给出一个充分条件。只需一个可测的乘积参数化，其乘积测度像与 $\mu$ 不互相奇异。几乎每个纵切片须落在一条快叶上，切片参数测度对同维 Hausdorff 测度绝对连续，切片映射的逆为 Lipschitz。切片间无需统一常数，也无需和分割标签相容。遍历性把这个局部结果推广到全空间。[TubeCountable.lean](PesinBridge/TubeCountable.lean) 在去掉一个零集后证明每条快叶只遇到可数多个标签，[FubiniAtoms.lean](PesinBridge/FubiniAtoms.lean) 据此推出 $\mu_x^\xi\ll K_{\xi(x)}$。
 2. [VolumeJacobian.lean](PesinBridge/VolumeJacobian.lean) 中的 `VolumeJacobian` 要求可测可积的对数 Jacobian $\psi$、叶体积的一步换元公式，以及每个有界反向管内沿过去轨道的畸变控制。允许 Hölder 常数以 $e^{\varepsilon n}$ 增长，只需 $\varepsilon<\beta\tau$，对管内叶体积几乎处处成立即可。[FastArea.lean](PesinBridge/FastArea.lean) 利用 Castro 的面积公式，将换元问题化为核对 $e^\psi$ 与参数化快叶上的切向 Jacobian 相符。全局 Hölder 情形另有 `volumeJacobian_of_holder`。
@@ -100,11 +122,11 @@ $$
 
 - 快叶构造处理阈值上方有指数的情形。零维快空间分支和一般的可测参数化族仍待处理。构造分割和叶体积核时，无需选择可测参数化族。
 - 这里的投影主定理针对不变图测度及 $a$ 大于所有垂直指数的情形。未对任意因子测度、任意阈值证明相同结论。中心处的局部微分同胚性质尚未传递到叶上每个点。
-- 尚需从论文的光滑体积假设推出上述快叶 Fubini 性质，并构造满足换元和畸变估计的可测对数 Jacobian。一般光滑情形的 Ledrappier–Young 公式以及正损失时的维数估计仍未完成。
+- 尚需从论文假设证明一项局部横向估计，并构造满足切向恒等式和正向块估计的可测对数 Jacobian。一般光滑情形的 Ledrappier–Young 公式以及正损失时的维数估计仍未完成。
 
 ## 验证结果
 
-Lean 4.36.0。99 个扩展模块与 3 个论文模块，共 994 项声明通过公理检查。允许的公理只有 `propext`、`Classical.choice`、`Quot.sound`。逐模块 `leanchecker` 重放全部通过。日志见 [构建](verification/build.txt)、[公理](verification/axioms.txt) 和 [重放](verification/replay.txt)。[依赖差异](verification/imports.txt) 每行记录调整的相对模块路径、原始 SHA-256 和调整后的 SHA-256。
+Lean 4.36.0。128 个扩展模块与 3 个论文模块，共 1227 项声明通过公理检查。允许的公理只有 `propext`、`Classical.choice`、`Quot.sound`。逐模块 `leanchecker` 重放全部通过。日志见 [构建](verification/build.txt)、[公理](verification/axioms.txt) 和 [重放](verification/replay.txt)。[依赖差异](verification/imports.txt) 每行记录调整的相对模块路径、原始 SHA-256 和调整后的 SHA-256。
 
 ## 复现
 
@@ -118,9 +140,9 @@ lake --packages=.lake/compact.json env lean -DwarningAsError=true test/Axioms.le
 lake --packages=.lake/compact.json env python tools/replay.py
 ```
 
-内存有限时可把环境变量 `LEAN_NUM_THREADS` 设为 2。Linux 本次编译使用 3。逐模块重放默认串行，可通过 `REPLAY_JOBS` 调整。新模块开启警告即错误。公理检查覆盖所有新增模块和三份论文模块中的声明，包括生成和私有声明。重放以各模块导入后的环境为起点，不单独重放整个 Mathlib。
+内存有限时可把环境变量 `LEAN_NUM_THREADS` 设为 2。Linux 本次编译使用 5。逐模块重放默认串行，可通过 `REPLAY_JOBS` 调整。新模块开启警告即错误。公理检查覆盖所有新增模块和三份论文模块中的声明，包括生成和私有声明。重放以各模块导入后的环境为起点，不单独重放整个 Mathlib。
 
-扩展按相对路径引用仓库根目录。验证时用 Lake 的本地路径覆盖指向固定版本的外部依赖，使用标准 Mathlib 缓存。[compact.py](tools/compact.py) 在 `.lake/compact-pesin` 中创建独立副本，将 Castro 库九处 `import Mathlib` 换为所需子模块，补入一处 Hausdorff 测度导入，并将 SRB 定义文件中的 Section2EM 导入缩减为所需的概率核模块。只调整导入，不改定义、定理、证明或选项。脚本生成的两个源码目录已与实测依赖逐文件比对。原始整包导入配置未完成全量测试。
+扩展按相对路径引用仓库根目录。验证时用 Lake 的本地路径覆盖指向固定版本的外部依赖，使用标准 Mathlib 缓存。[compact.py](tools/compact.py) 在 `.lake/compact-pesin` 中创建独立副本，将 Castro 库九处 `import Mathlib` 换为所需子模块，补入 Hausdorff 测度和 Portmanteau 定理的导入，并将 SRB 定义文件中的 Section2EM 导入缩减为所需的概率核模块。只调整导入，不改定义、定理、证明或选项。脚本生成的两个源码目录已与实测依赖逐文件比对。原始整包导入配置未完成全量测试。
 
 ## 依赖和来源
 

@@ -60,7 +60,63 @@ and nonnegative entropy loss from the base to the graph.
 - Positive loss is equivalent to failure of that equality of leaves at
   almost every center.
 
-### Two geometric inputs
+### A local criterion on one family of plaques
+
+[TheoremABox.lean](PesinBridge/TheoremABox.lean) gives `InvariantGraphs.theoremA_box`.
+At the selected gap the theorem constructs a compact family of plaques,
+both partitions and the reference kernel before any transverse or
+Jacobian estimate is supplied.
+
+**Plaque coordinates.** [FastBoxConstruction.lean](PesinBridge/FastBoxConstruction.lean)
+selects a compact set $A$ of positive measure and a compact window $B$
+in one bi-Lipschitz chart $(p,\rho)$. For $x\in A$ the point $q(x,u)$
+is on the fast plaque of $x$ and has horizontal coordinate $u$.
+This parametrization is continuous on $A\times B$. Plaques agreeing
+at one level agree throughout $B$. The construction needs no measurable
+choice of full immersed leaves. [BoxHolonomy.lean](PesinBridge/BoxHolonomy.lean)
+constructs the homeomorphisms of compact label sets
+$H_{s,u}(\rho(q(x,s)))=\rho(q(x,u))$. For fixed $s$ the holonomy is
+jointly continuous in $u$ and the source label.
+
+**Absolute continuity.** [Positive chart densities](PesinBridge/SmoothVolumeClass.lean)
+give equivalence of the base measure and ambient Hausdorff volume.
+[LocalComparison.lean](PesinBridge/LocalComparison.lean) proves that either
+of the following tests suffices for conditional absolute continuity.
+
+- Transfer compact null sets from one fixed transversal to almost every
+  target level on the corresponding slices of $A$.
+  [BoxApproximation.lean](PesinBridge/BoxApproximation.lean) reduces this to
+  injective approximations with bounded Jacobian and vanishing missed
+  target volume, or to finite covers with bounded multiplicity and volume ratio.
+- Let $\nu=q_*(\mu|_A\times\mathcal H^{d_u}|_B)$ and let $T_r(z)$ consist of
+  centers in $A$ whose closed backward tube of parameter $R$ meets $B(z,r)$.
+  [AveragedTube.lean](PesinBridge/AveragedTube.lean) needs only fixed
+  $\beta,C>0$ and arbitrarily small scales $r$ with
+  $$\nu^*\{z:\mu^*(T_r(z))\le C r^{k-d_u}\}\ge\beta.$$
+  The good centers may vary with the scale. This gives nonsingular overlap,
+  which suffices by ergodicity. An averaged incidence bound along one
+  sequence of shrinking scales also works.
+  [LowerBalls.lean](PesinBridge/LowerBalls.lean) proves the necessary
+  uniform lower ball bound for ambient Hausdorff volume.
+
+**Tangential Jacobian.** Supply a measurable log Jacobian $\psi$ matching the
+tangential determinant everywhere on almost every parametrized fast leaf.
+On one positive block assume, for every center $z$, every $w$ in a fixed
+backward tube at $z$ and every $j\ge0$,
+
+$$
+|\psi(f^jz)-\psi(f^jw)|\le C e^{Dj}d(f^jz,f^jw)^\gamma.
+$$
+
+Any fixed positive $D$ works.
+[BlockJacobian.lean](PesinBridge/BlockJacobian.lean) starts at deeper
+visits with sublinear waiting times to obtain a backward growth rate
+below $\gamma\tau$. [AtomBound.lean](PesinBridge/AtomBound.lean) proves
+integrability from the area formula, bi-Lipschitz bounds and conditional
+absolute continuity. Deriving the transverse estimates and tangential
+data from the general nonuniform hypotheses remains open here.
+
+### Two intermediate geometric statements
 
 1. [FastFubini.lean](PesinBridge/FastFubini.lean) asks that a Borel set
    null on every fast leaf for Hausdorff measure in the leaf dimension
@@ -123,7 +179,7 @@ absolute continuity upstairs.
 
 This is a partial formalization of
 [A nonuniform non-fractal invariance principle](https://jiesongzhang.github.io/jzm/2612.0001/).
-Deducing the two geometric inputs from smooth volume, extending the
+Deducing the local tests from the paper’s hypotheses, extending the
 center regularity to every point on a typical leaf, the general smooth
 Ledrappier–Young formulas and the dimension bounds remain open here.
 
@@ -139,8 +195,8 @@ lake --packages=.lake/compact.json env lean -DwarningAsError=true test/Axioms.le
 lake --packages=.lake/compact.json env python tools/replay.py
 ```
 
-All 994 declarations in 102 source modules passed the axiom audit and all
-102 modules passed separate kernel replay. See [verification](verification/).
+All 1227 declarations in 131 source modules passed the axiom audit and all
+131 modules passed separate kernel replay. See [verification](verification/).
 
 Use `import PesinBridge` in this project. The axiom audit includes all
 declarations in the extension and the three original `InvariantGraphs`
@@ -158,8 +214,8 @@ the set-theoretic definition of a fast leaf and earlier interfaces.
 
 The tested configuration uses a private build copy of the external dependency.
 [compact.py](tools/compact.py) narrows nine umbrella imports, replaces the SRB
-module’s Section2EM import with the kernel API and adds a Hausdorff
-measure import, leaving all mathematical declarations and proofs
+module’s Section2EM import with the kernel API and adds the Hausdorff
+measure and Portmanteau imports, leaving all mathematical declarations and proofs
 unchanged. See the [import hashes](verification/imports.txt). No upstream
 source is copied into this repository. A full build with the original
 umbrella imports was not tested. The extension was developed with OpenAI Codex.

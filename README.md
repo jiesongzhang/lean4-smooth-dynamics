@@ -210,8 +210,10 @@ fast leaves at positive spectral gaps. For an invariant graph and a base exponen
 above all vertical exponents, the projection is a local diffeomorphism at the
 marked center and a bijection of entire leaves. For continuous sections the extension
 constructs increasing subordinate generators for both measures and the base
-leaf-volume kernel. Under a leafwise Fubini property and log Jacobian hypotheses
-it identifies the base conditional density and entropy. Zero partial entropy
+leaf-volume kernel. It also constructs a compact family of fast plaques with
+continuous holonomy. Under local transverse and tangential estimates with
+positive chart densities, [theoremA_box](extensions/pesin/PesinBridge/TheoremABox.lean)
+identifies the base conditional density and entropy. Zero partial entropy
 loss is then equivalent to saturation of almost every entire leaf.
 Its separate Lake project keeps the default dependency list unchanged.
 

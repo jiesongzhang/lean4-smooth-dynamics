@@ -74,6 +74,12 @@ def compact(folder):
     new = orig.replace(old, b'import Mathlib.Probability.Kernel.CompProdEqIff\n')
     srb.write_bytes(new)
     print('Pesin/Defs/SRB', hashlib.sha256(orig).hexdigest(), hashlib.sha256(new).hexdigest())
+    # The compact import graph requires Portmanteau explicitly.
+    hol = folder / 'RenormalisationCLT/Pesin/HolonomyLimit.lean'
+    orig = hol.read_bytes().replace(b'\r\n', b'\n')
+    new = b'import Mathlib.MeasureTheory.Measure.Portmanteau\n' + orig
+    hol.write_bytes(new)
+    print('Pesin/HolonomyLimit', hashlib.sha256(orig).hexdigest(), hashlib.sha256(new).hexdigest())
     unstable = folder / 'RenormalisationCLT/Pesin/Defs/Unstable.lean'
     original = unstable.read_bytes().replace(b'\r\n', b'\n')
     updated = b'import Mathlib.MeasureTheory.Measure.Hausdorff\n' + original
