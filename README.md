@@ -203,12 +203,51 @@ The following modules can be imported separately. The final two use the optional
 | [ReturnWindow](SmoothDynamicsErgodic/ReturnWindow.lean) | `ae_hit` gives visits in every sufficiently large interval $(ut,vt)$ for $0<u<v$. `Visits.lower` and `Visits.upper` interpolate between visits. |
 | [LowerDimension](SmoothDynamicsErgodic/LowerDimension.lean) | `ae_ball_bound_of_lowerHD` gives eventual upper bounds on ball masses at every fixed exponent below the lower Hausdorff dimension. |
 
+## Optional Pesin theory
+
+The [fast leaf extension](extensions/pesin/README.md) constructs immersed fast
+leaves at intermediate positive spectral gaps. Slower directions may expand.
+For an absolutely continuous ergodic probability on a compact connected smooth
+Riemannian manifold, [fast_entropy_of_spectrum](extensions/pesin/PesinBridge/FastEntropyFormula.lean)
+proves the conditional density and the integral formula for fast entropy
+at a prescribed spectral cut. It applies independently of a factor map.
+
+For a smooth submersion with positive-dimensional fibers and a continuous
+invariant section, assume a positive base exponent exceeds every vertical
+exponent along the graph measure. With the hypotheses on the base above,
+[theoremA_formula](extensions/pesin/PesinBridge/TheoremAFormula.lean)
+constructs both subordinate partitions and proves nonnegative partial entropy
+loss. [theoremA_zero](extensions/pesin/PesinBridge/TheoremAZero.lean) proves
+that zero loss is equivalent to saturation of almost every entire fast leaf.
+In that case the section and projection are inverse diffeomorphisms in
+global leaf parameters, with locally Hölder derivatives in both directions.
+Positive loss is equivalent to nonsaturation at almost every center.
+
+[theoremA](extensions/pesin/PesinBridge/TheoremA.lean) combines these results
+with both dimension bounds. For positive entropy loss $\Delta$, it gives
+$0<b<a$ for the maximum vertical exponent and
+$\underline{\dim}_H\nu\ge k+(1/b-1/a)\Delta>k$,
+$\underline{\dim}_B\Phi(M)\ge k+1-b/a$, where $k=\dim M$.
+The proof estimates the probability of a graph ball using one fast foliation
+and the vertical growth along the graph.
+
+[theoremC](extensions/pesin/PesinBridge/TheoremC.lean) selects a rate $\gamma$ that is zero or a positive vertical exponent. At positive entropy loss the intrinsic oscillation has lower and upper logarithmic exponents in $[\gamma/A,\gamma/a]$, where $A$ is the largest base exponent. The lower box dimension is at least $k+1-\gamma/a$. See the [proof notes in Chinese](extensions/pesin/TheoremC.zh.md) for positivity and the pointwise rigidity criterion.
+
+[two_graphs](extensions/pesin/PesinBridge/ExampleGraphs.lean) constructs two projective skew products over the same cat map. Their vertical spectra in the affine chart agree, yet their oscillation exponents differ at every center. The proof uses uniform two-sided power bounds. It treats the first cosine mode and computes derivatives in the affine chart. A global smooth manifold instance for the projective bundle and a Haar entropy calculation are outside this example.
+
+The [sequence model](extensions/pesin/PesinBridge/AbsoluteHolonomy.lean)
+also gives two-sided absolute continuity between parallel transversals.
+The separate Lake project keeps the default dependency list unchanged.
+
+## Center graphs and factor comparisons
+
+The [C¹ dimension criterion](extensions/pesin/PesinBridge/DRegularity.lean) uses smooth fast leaves only on the base. Under the vertical growth bound, absence of a dimension gain forces pointwise Lipschitz estimates on typical fast leaves. The [center application](extensions/pesin/PesinBridge/DCenter.lean) uses a typical patch and slope comparisons. The [joint extension](extensions/ly-graphs/README.md) connects the geometric flags of the independent Ledrappier–Young library to Theorem B and the exact formula in Theorem D. Both applications retain explicit geometric hypotheses.
+
 ## Scope and contributions
 
-The fast sets are defined metrically. Identifying them with Pesin manifolds requires a
-geometric theorem. The manifold results above provide the tangent splitting and the
-volume estimate from their stated smooth hypotheses. The development does not establish
-the Pesin manifold theorem, the general smooth Ledrappier–Young formula or an entropy rigidity criterion.
+The extension treats positive-dimensional fast bands on compact connected
+manifolds. The general smooth Ledrappier–Young formulas remain open here.
+Theorem A uses a direct argument at the chosen spectral cut.
 
 Small self-contained contributions are welcome. Check for an existing result in mathlib,
 state the remaining hypotheses explicitly, and include an example when adding an interface.

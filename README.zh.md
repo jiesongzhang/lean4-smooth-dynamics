@@ -129,11 +129,27 @@ bash replay-ergodic.sh
 | [ReturnWindow](SmoothDynamicsErgodic/ReturnWindow.lean)（可选） | 对任意 $0<u<v$，几乎每条轨道在所有充分大的 $(ut,vt)$ 中均访问给定正测集，再将回访时刻的估计推广至所有充分小的半径。 |
 | [LowerDimension](SmoothDynamicsErgodic/LowerDimension.lean)（可选） | 对每个严格小于下 Hausdorff 维数的固定指数，在几乎每个中心得到小球质量上界。 |
 
+## 可选的 Pesin 理论
+
+[快叶扩展](extensions/pesin/README.zh.md) 在正谱隙中构造单射浸入快叶，允许慢方向仍有正指数。对紧连通光滑黎曼流形上绝对连续的遍历不变概率，[fast_entropy_of_spectrum](extensions/pesin/PesinBridge/FastEntropyFormula.lean) 在指定阈值给出条件密度和快叶部分熵积分公式。这一定理可独立于图系统使用。
+
+设光滑因子映射的微分处处满射，纤维维数为正，且有连续不变截面。假设某个正基底指数大于图测度下的所有垂直指数。在上述基底假设下，[theoremA_formula](extensions/pesin/PesinBridge/TheoremAFormula.lean) 构造两个从属分割并证明部分熵损失非负。[theoremA_zero](extensions/pesin/PesinBridge/TheoremAZero.lean) 证明零损失等价于几乎处处整条快叶饱和。此时在整条叶的参数下，截面与投影互为微分同胚，两个方向的导数均局部 Hölder 连续。正损失等价于几乎处处不饱和。
+
+[theoremA](extensions/pesin/PesinBridge/TheoremA.lean) 将上述结论与正损失分支合并。记基底维数为 $k$，图测度为 $\nu$。若 $\Delta>0$，则最大垂直指数满足 $0<b<a$，并有 $\underline{\dim}_H\nu\ge k+(1/b-1/a)\Delta>k$ 和 $\underline{\dim}_B\Phi(M)\ge k+1-b/a$。[中文证明说明](extensions/pesin/TheoremA.zh.md) 介绍如何只用所选快叶和垂直方向推出这两条下界。
+
+[theoremC](extensions/pesin/PesinBridge/TheoremC.lean) 在正损失下选出零或一个正垂直指数 $\gamma$，将内蕴振荡的对数比限制在 $[\gamma/A,\gamma/a]$ 之间，并将下盒维估计改进为 $k+1-\gamma/a$。[two_graphs](extensions/pesin/PesinBridge/ExampleGraphs.lean) 在同一个猫映射上构造垂直谱相同、每个中心的振荡指数都不同的两个射影斜积。[中文说明](extensions/pesin/TheoremC.zh.md) 给出证明和适用范围。
+
+[非自治坐标模型](extensions/pesin/PesinBridge/AbsoluteHolonomy.lean) 还给出了平行横截面之间快叶 holonomy 的双向绝对连续性。扩展使用独立的 Lake 工程，主库的默认依赖保持不变。
+
+## 中心图与因子比较
+
+[提升映射只需 $C^1$ 的维数判据](extensions/pesin/PesinBridge/DRegularity.lean) 从维数没有增加推出典型快叶上的点态 Lipschitz 估计。[中心图的证明说明](extensions/pesin/TheoremD.zh.md) 列出具体扰动还需验证的几何条件。
+
+[联合工程](extensions/ly-graphs/README.md) 接入独立的 Ledrappier–Young 库。[Theorem B](extensions/ly-graphs/TheoremB.lean) 从几何旗标和叶片投影推出因子比较，双向相加的等式还需局部乘积维数恒等式。[Theorem D 的联合入口](extensions/ly-graphs/CenterJoint.lean) 从中心图几何得到严格维数增益，利用因子比较得到第二层熵上界，并在正反向几何旗标等条件下证明图测度精确维及其公式。
+
 ## 证明边界
 
-证明由 OpenAI Codex 辅助编写。公理检查的允许列表为 `propext`、`Classical.choice` 和
-`Quot.sound`。请另行阅读定理前提。库中没有断言已完成 Pesin 流形定理、
-一般光滑情形的 Ledrappier–Young 公式或等熵时的刚性定理。欢迎提交独立可复用的引理和对定理表述的审查。
+证明由 OpenAI Codex 辅助编写。公理检查只允许 `propext`、`Classical.choice` 和 `Quot.sound`。快叶扩展处理快空间维数为正的情形。一般光滑情形的 Ledrappier–Young 公式仍待完成，Theorem A 的证明不依赖该公式。欢迎提交可复用的引理和对定理表述的审查。
 
 ## 开源许可
 
