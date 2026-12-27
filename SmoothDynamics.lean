@@ -23,6 +23,7 @@ public import SmoothDynamics.GrowthTransport
 public import SmoothDynamics.HolderRemainder
 public import SmoothDynamics.InfoLimit
 public import SmoothDynamics.IntervalVelocity
+public import SmoothDynamics.JacobianDistortion
 public import SmoothDynamics.LocalDimension
 public import SmoothDynamics.PartialGrowth
 public import SmoothDynamics.PesinBlocks

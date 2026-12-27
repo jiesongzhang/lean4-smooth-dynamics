@@ -185,3 +185,10 @@ example {f : M → M} (hf : ContMDiff I I 1 f) :
   Frame.mat_spec _ _ hf
 
 end Manifold
+
+/-- With no variation and unit distortion both speeds equal the center mean. -/
+example {k : ℕ} {q J l h : ℝ} (hq : 0 ≤ q) (hq' : q < 1) (hlh : l ≤ h)
+    (a : SmoothDynamics.JacobianSample k 0 q 1 J l h) : l = J ∧ h = J := by
+  have b := a.compare le_rfl hq hq' le_rfl
+  simp only [zero_div, Real.exp_zero, one_mul, div_one] at b
+  exact ⟨le_antisymm (hlh.trans b.2) b.1, le_antisymm b.2 (b.1.trans hlh)⟩
