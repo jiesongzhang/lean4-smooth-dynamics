@@ -3,6 +3,24 @@
 This library collects lemmas for smooth dynamics that can be used independently of any
 one paper. It uses Lean 4.36.0 and mathlib v4.36.0. The core library depends directly on mathlib alone. The optional ergodic theory library also uses [lean4-ergodic-theory](https://github.com/marcmorningstar/lean4-ergodic-theory). [中文说明](README.zh.md)
 
+## Choose an import
+
+Use `import SmoothDynamics` for the entire core, or start with a topic below.
+Each topic re-exports the original modules. Existing single-module imports still work.
+
+| Import | Contents |
+| --- | --- |
+| [`SmoothDynamics.Geometry`](SmoothDynamics/Geometry.lean) | Frames, volume growth, submersions, shears and Jacobian distortion |
+| [`SmoothDynamics.Hyperbolicity`](SmoothDynamics/Hyperbolicity.lean) | Derivative cocycles, growth rates, Pesin blocks, fast sets and stable graphs |
+| [`SmoothDynamics.Conditioning`](SmoothDynamics/Conditioning.lean) | Conditional measures, transport, cylinder masses and past partitions |
+| [`SmoothDynamics.Dimension`](SmoothDynamics/Dimension.lean) | Two observation speeds, entropy, local dimension and transverse estimates |
+| [`SmoothDynamics.GraphEstimates`](SmoothDynamics/GraphEstimates.lean) | Graph measures, oscillation, packing and weighted covering bounds |
+
+The [ergodic layer](SmoothDynamicsErgodic/README.md) builds separately from
+`test/`. For the invariant graph theorems, Ledrappier–Young formula and other
+applications, see the [project index and pinned builds](extensions/README.md).
+[Version history](https://jiesongzhang.github.io/jzl/2612.0001/)
+
 ## Build and verify
 
 With Git and elan installed, run the following commands in the repository root. Keep the

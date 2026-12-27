@@ -3,6 +3,25 @@
 [English](README.md) · [可运行的例子](test/Examples.lean) · [公理检查](test/Axioms.lean)
 
 主库直接依赖 mathlib，版本固定为 Lean 和 mathlib 4.36.0。每个模块可以单独导入。
+
+## 按主题导入
+
+`import SmoothDynamics` 导入整个核心库，也可以只导入下表中的一个主题。原来的单模块路径均可继续使用。
+
+| 导入路径 | 内容 |
+| --- | --- |
+| [`SmoothDynamics.Geometry`](SmoothDynamics/Geometry.lean) | 标架、体积增长、浸没、剪切与雅可比畸变 |
+| [`SmoothDynamics.Hyperbolicity`](SmoothDynamics/Hyperbolicity.lean) | 导数余循环、增长率、Pesin 块、快集与稳定图 |
+| [`SmoothDynamics.Conditioning`](SmoothDynamics/Conditioning.lean) | 条件测度、推前、柱集质量与过去分割 |
+| [`SmoothDynamics.Dimension`](SmoothDynamics/Dimension.lean) | 双速观测、熵、局部维数与横向估计 |
+| [`SmoothDynamics.GraphEstimates`](SmoothDynamics/GraphEstimates.lean) | 图测度、振荡、装填与加权覆盖估计 |
+
+[遍历论扩展](SmoothDynamicsErgodic/README.md) 在 `test/` 下单独构建。
+不变图定理、Ledrappier–Young 公式等项目的入口和复现版本见[项目索引](extensions/README.md)。
+[核心库版本记录](https://jiesongzhang.github.io/jzl/2612.0001/)
+
+## 构建与检查
+
 在已安装 Git 和 elan 的电脑上，进入项目根目录后运行以下命令。
 
 ```sh
