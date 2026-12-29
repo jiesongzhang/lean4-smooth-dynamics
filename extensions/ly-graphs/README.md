@@ -4,6 +4,27 @@
 
 [Theorem B](TheoremB.lean) and the [center graph application](CenterJoint.lean) use the independent [Ledrappier–Young project](https://github.com/jiesongzhang/lean4-ledrappier-young/tree/7e739815c8ce878f4c448c3c579556e58e63056e). Both results have explicit geometric hypotheses. The unrestricted smooth flag and local product theorems remain open in this development.
 
+## Geometry and counting
+
+* [BowenDimension](TheoremBBridge/BowenDimension.lean) proves exact
+  dimension $h/a+h/b$ from the forward and backward orbit bounds
+  in [BowenGeometry](TheoremBBridge/BowenGeometry.lean). For a measurable
+  factor with the same two rates the gain is $(h_1-h_2)(1/a+1/b)$.
+  [BowenUniform](TheoremBBridge/BowenUniform.lean) derives the orbit
+  bounds from local metric estimates and a bracket. [BowenPlaques](TheoremBBridge/BowenPlaques.lean)
+  identifies the resulting partitions with other subordinate labels.
+* [CountingDimension](TheoremBBridge/CountingDimension.lean) gives an
+  alternative sufficient condition for additivity. Two small balls that
+  see a common future word and a common past word must have nearby centers
+  on the regular patch. The witnesses may be different. The test permits
+  a countable cover and requires no choice of word coarsenings.
+  [CountingProduct](TheoremBBridge/CountingProduct.lean) proves that the
+  marginal costs add via [weighted incidences](TheoremBBridge/CountingIncidence.lean)
+  and a [Fubini estimate](TheoremBBridge/CountingTransfer.lean).
+* [CrossWord](TheoremBBridge/CrossWord.lean) proves that a finite future
+  word has its ordinary mass rate even when conditioned on the entire
+  past of a different finite observation. No generating property is needed.
+
 ## Factor comparison
 
 * [FactorComparison](TheoremBBridge/FactorComparison.lean) proves that partial entropy upstairs can exceed the corresponding base value by at most the relative Kolmogorov–Sinai entropy. A positive conditional probability of the projected base label suffices.
@@ -103,7 +124,7 @@ lake --packages=.lake/compact.json env python3 ../ly-graphs/check.py ../../.lake
 
 The [check script](check.py) verifies [the selected external source files](sources.txt) and builds the required modules. Castro's project already includes part of ErgodicTheory. The script combines existing objects with the additional entropy and dimension modules in a temporary search path, avoiding a second copy of the existing modules. Set the environment variable JOBS to limit compilation and replay concurrency. It defaults to three.
 
-The [flag audit](test/Flags.lean) covers all declarations in the 18 flag
+The [flag audit](test/Flags.lean) covers all declarations in the 27 flag
 application modules. The default check also runs the [joint audit](test/Axioms.lean)
 for the original ten modules together with the Pesin extension.
 [flags.txt](verification/flags.txt) records the independent check of the

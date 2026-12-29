@@ -27,6 +27,10 @@ FLAG_MODULES = [
     "TheoremBBridge.Rectangles", "TheoremBBridge.FastProjection",
     "TheoremBBridge.LocalTrace", "TheoremBBridge.DiagonalDimension",
     "TheoremBBridge.ShiftDimension", "TheoremBRectangles", "CenterRectangles",
+    "TheoremBBridge.BowenGeometry", "TheoremBBridge.BowenDimension", "TheoremBBridge.BowenUniform",
+    "TheoremBBridge.BowenPlaques",
+    "TheoremBBridge.CountingTransfer", "TheoremBBridge.CountingIncidence", "TheoremBBridge.CountingProduct", "TheoremBBridge.CountingDimension",
+    "TheoremBBridge.CrossWord",
 ]
 
 

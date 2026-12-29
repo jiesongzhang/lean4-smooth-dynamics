@@ -1,3 +1,7 @@
+import TheoremBBridge.CrossWord
+import TheoremBBridge.CountingDimension
+import TheoremBBridge.BowenPlaques
+import TheoremBBridge.BowenUniform
 import TheoremBBridge.ShiftDimension
 import CenterRectangles
 import Lean
@@ -17,6 +21,18 @@ import Lean
 #print axioms InvariantGraphs.ShiftModel.shift_exact
 #print axioms InvariantGraphs.ShiftModel.shift_factor_exact
 
+#print axioms InvariantGraphs.Bowen.Bounds.of_product
+#print axioms InvariantGraphs.Bowen.Bounds.coding
+#print axioms InvariantGraphs.Bowen.Bounds.exact
+#print axioms InvariantGraphs.Bowen.factor_exact
+
+#print axioms InvariantGraphs.FastProjection.observed_of_leaf_inclusion
+#print axioms InvariantGraphs.Bowen.Bounds.coding_of_plaques
+#print axioms InvariantGraphs.TwoSided.condition
+#print axioms LedrappierYoung.crossWord_rates
+#print axioms InvariantGraphs.TwoSided.TransverseCoding.exact
+#print axioms InvariantGraphs.theoremB_counting
+
 open Lean Elab Command
 set_option maxHeartbeats 0 in
 run_cmd do
@@ -28,7 +44,11 @@ run_cmd do
     `CenterFromFlag, `TheoremBBridge.BlockProduct, `TheoremBBridge.WordRate,
     `TheoremBBridge.Rectangles, `TheoremBBridge.FastProjection,
     `TheoremBBridge.LocalTrace, `TheoremBBridge.DiagonalDimension,
-    `TheoremBBridge.ShiftDimension, `TheoremBRectangles, `CenterRectangles]
+    `TheoremBBridge.ShiftDimension, `TheoremBRectangles, `CenterRectangles,
+    `TheoremBBridge.BowenGeometry, `TheoremBBridge.BowenDimension, `TheoremBBridge.BowenUniform,
+    `TheoremBBridge.BowenPlaques,
+    `TheoremBBridge.CountingTransfer, `TheoremBBridge.CountingIncidence, `TheoremBBridge.CountingProduct, `TheoremBBridge.CountingDimension,
+    `TheoremBBridge.CrossWord]
   let mut counts : NameMap Nat := {}
   let mut total : Nat := 0
   for (decl, _) in env.constants do

@@ -93,12 +93,20 @@ def AtCut (ν : Measure N) (m : Measure M) (F : N ≃ N) (f : M ≃ M)
       (∀ n : ℕ, dist (f.symm^[n] x) (f.symm^[n] y) ≤ r * Real.exp (-t * n)) →
       B.l x = B.l y
 
-/-- Under a Lipschitz factor, the lower label of the centre has positive
-conditional probability at almost every upper centre. -/
-theorem AtCut.observed (H : AtCut ν m F f A B t) (hp : MeasurePreserving π ν m)
-    (h : Function.Semiconj π F f) (hl : LipschitzWith K π) (hi : Continuous f.symm) :
+/-- The two tests may use different cutoffs, provided the corresponding
+leaves are nested almost everywhere on the base. In particular the
+lower test may ask for a faster tube than the upper contraction rate. -/
+theorem observed_of_leaf_inclusion {r : ℝ} {U : Set N} {V : Set M}
+    (hp : MeasurePreserving π ν m) (h : Function.Semiconj π F f)
+    (hl : LipschitzWith K π) (hi : Continuous f.symm)
+    (hU : ∀ᵐ z ∂ν, z ∈ U) (hV : ∀ᵐ x ∂m, x ∈ V)
+    (ha : ∀ᵐ z ∂ν, ∃ ε : ℝ, 0 < ε ∧ ∀ w ∈ U, dist z w < ε → A.l z = A.l w → w ∈ leaf F r z)
+    (hinc : ∀ᵐ x ∂m, leaf f r x ⊆ leaf f t x)
+    (hb : ∀ᵐ x ∂m, ∃ δ : ℝ, 0 < δ ∧ ∀ y ∈ V, y ∈ leaf f t x →
+      (∀ n : ℕ, dist (f.symm^[n] x) (f.symm^[n] y) ≤ δ * Real.exp (-t * n)) →
+      B.l x = B.l y) :
     ∀ᵐ z ∂ν, 0 < (A.law ν z).real {w | B.l (π w) = B.l (π z)} := by
-  obtain ⟨U, V, hU, hV, ha, hb⟩ := H
+  have ha := ha.and (hp.quasiMeasurePreserving.ae hinc)
   have D := A.disintegration ν
   have hm : MeasurableSet {z | ¬ 0 < (A.law ν z).real {w | B.l (π w) = B.l (π z)}} :=
     (measurableSet_lt (measurable_const (a := (0 : ℝ)))
@@ -113,13 +121,14 @@ theorem AtCut.observed (H : AtCut ν m F f A B t) (hp : MeasurePreserving π ν 
     0 < (A.law ν w).real {u | B.l (π u) = B.l (π w)} from ?_)
   apply ae_of_local
   filter_upwards [hz, hsame] with v hloc hlabel
-  obtain ⟨ε, hε, hinc⟩ := hloc
+  obtain ⟨⟨ε, hε, hlocal⟩, hgap⟩ := hloc
   let ρ := (A.law ν z).restrict (ball v ε)
   have hleaf : ∀ᵐ w ∂ρ, π w ∈ leaf f t (π v) := by
     filter_upwards [ae_restrict_of_ae hsame, ae_restrict_of_ae hu,
       ae_restrict_mem measurableSet_ball] with w hw hw' hdist
+    apply hgap
     exact mapsTo_of_semiconj h hl
-      (hinc w hw' (by rwa [dist_comm, ← mem_ball]) (hlabel.trans hw.symm))
+      (hlocal w hw' (by rwa [dist_comm, ← mem_ball]) (hlabel.trans hw.symm))
   refine ⟨ball v ε, ball_mem_nhds v hε, (ae_restrict_iff' measurableSet_ball).mp ?_⟩
   filter_upwards [hleaf, ae_restrict_of_ae hsub, ae_restrict_of_ae hown,
     ae_tube_mass hl.continuous hi ρ (π v) t] with w hw hw' heq htube
@@ -130,6 +139,14 @@ theorem AtCut.observed (H : AtCut ν m F f A B t) (hp : MeasurePreserving π ν 
   refine ((htube hw r hr).trans_le ((measure_mono_ae ?_).trans (Measure.restrict_le_self _))).ne'
   filter_upwards [ae_restrict_of_ae hv, hleaf] with u hu' hleaf'
   exact fun hdist => (hball (π u) hu' ((leaf_eq hw).symm ▸ hleaf') hdist).symm
+
+/-- Under a Lipschitz factor, the lower label of the centre has positive
+conditional probability at almost every upper centre. -/
+theorem AtCut.observed (H : AtCut ν m F f A B t) (hp : MeasurePreserving π ν m)
+    (h : Function.Semiconj π F f) (hl : LipschitzWith K π) (hi : Continuous f.symm) :
+    ∀ᵐ z ∂ν, 0 < (A.law ν z).real {w | B.l (π w) = B.l (π z)} := by
+  obtain ⟨U, V, hU, hV, ha, hb⟩ := H
+  exact observed_of_leaf_inclusion hp h hl hi hU hV ha (.of_forall fun _ => Subset.rfl) hb
 
 end FastProjection
 
