@@ -34,4 +34,4 @@ $$K_i r^{\theta_i}\le\omega_i(x,r)\le C_i r^{\theta_i},\qquad
 
 原点附近某条割线的斜率超过 $\pi/(\lambda-c_i)$。连续性使这一严格不等式在开集上成立。膨胀方向无理，沿该方向的平移从每一点出发都能进入这个开集，紧性给出统一的时间界。将割线反向拉回，用三角不等式在两个端点中选一个，就得到每个中心的振荡下界。[ExampleSeparation](PesinBridge/ExampleSeparation.lean) 进一步在每个小邻域找到一个固定伙伴，排除一切快于 $\log c_i$ 的反向指数跟踪。
 
-这个直接证明不需要把例子代入 Theorem C。范围限于上述矩阵和频率。全局射影拓扑、图的不变性和仿射图内的导数已经验证。尚未把整个射影丛装配为光滑黎曼流形，或把这两个系统的 Haar 测度和熵接到 Theorem A 的接口。
+这个直接证明不需要把例子代入 Theorem C。这里的入口处理上述矩阵和频率。[联合工程](../ly-graphs/Examples.zh.md) 给出一般整矩阵、非正交频率和整体光滑射影斜积的版本，并对[上述猫映射](../ly-graphs/CatEntropy.zh.md) 直接计算快熵与图测度的精确维数。

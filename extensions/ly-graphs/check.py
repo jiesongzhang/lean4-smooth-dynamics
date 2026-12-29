@@ -6,7 +6,8 @@ smoothDynamics dependency of the newer Ledrappier-Young checkout.
 With --smooth and no --flags-only, also check the smooth volume,
 center graph and measurable graph applications against PesinBridge.
 In this mode --core-only selects the first integration checkpoint.
-The default includes both strong-arc constructions and the joint audit.
+The default includes the torus and projective models, the graph examples,
+and the joint declaration audit.
 
 The two arguments name checkouts of lean4-ledrappier-young and
 lean4-ergodic-theory. Only the files listed in sources.txt are read from
@@ -15,6 +16,7 @@ All intermediate files are confined to a temporary directory.
 """
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from hashlib import sha256
+from itertools import chain
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import os
@@ -386,6 +388,211 @@ SUPPLEMENT_MODULES = [
 ]
 
 
+GEOMETRY_MODULES = [
+    "TheoremBBridge.ApproxDensity",
+    "TheoremBBridge.ApproxFlat",
+    "TheoremBBridge.ApproxHausdorff",
+    "TheoremBBridge.ApproxPieces",
+    "TheoremBBridge.ApproxVolume",
+    "TheoremBBridge.ArcUnitCompare",
+    "TheoremBBridge.ArcUnitField",
+    "TheoremBBridge.ArcUnitGeometry",
+    "TheoremBBridge.ArcUnitLimits",
+    "TheoremBBridge.ArcUnitSigns",
+    "TheoremBBridge.CJAlong",
+    "TheoremBBridge.CJColumns",
+    "TheoremBBridge.CJContinuous",
+    "TheoremBBridge.CJCover",
+    "TheoremBBridge.CJDescent",
+    "TheoremBBridge.CJField",
+    "TheoremBBridge.CJFrame",
+    "TheoremBBridge.CJLimit",
+    "TheoremBBridge.CJManifold",
+    "TheoremBBridge.CJMetric",
+    "TheoremBBridge.CJMetricCone",
+    "TheoremBBridge.CJMetricLocal",
+    "TheoremBBridge.CJSmooth",
+    "TheoremBBridge.CJTransform",
+    "TheoremBBridge.CLAxis",
+    "TheoremBBridge.CLCenter",
+    "TheoremBBridge.CLCircle",
+    "TheoremBBridge.CLCompact",
+    "TheoremBBridge.CLDescent",
+    "TheoremBBridge.CLFixed",
+    "TheoremBBridge.CLFlat",
+    "TheoremBBridge.CLFlow",
+    "TheoremBBridge.CLFoliation",
+    "TheoremBBridge.CLGraph",
+    "TheoremBBridge.CLIntegral",
+    "TheoremBBridge.CLJoint",
+    "TheoremBBridge.CLLimit",
+    "TheoremBBridge.CLMatching",
+    "TheoremBBridge.CLOrbit",
+    "TheoremBBridge.CLPeriod",
+    "TheoremBBridge.CLQuotient",
+    "TheoremBBridge.CLSecant",
+    "TheoremBBridge.CLShadowWindow",
+    "TheoremBBridge.CLTangent",
+    "TheoremBBridge.CLTolerance",
+    "TheoremBBridge.CUAutomorphism",
+    "TheoremBBridge.CUBlockSpectrum",
+    "TheoremBBridge.CUCanonical",
+    "TheoremBBridge.CUCrossing",
+    "TheoremBBridge.CUEigen",
+    "TheoremBBridge.CUField",
+    "TheoremBBridge.CUFinal",
+    "TheoremBBridge.CUFinalAngle",
+    "TheoremBBridge.CUFinalHolder",
+    "TheoremBBridge.CUFinalPower",
+    "TheoremBBridge.CUFixed",
+    "TheoremBBridge.CUFlags",
+    "TheoremBBridge.CUFoliation",
+    "TheoremBBridge.CUGraph",
+    "TheoremBBridge.CUHyperbolic",
+    "TheoremBBridge.CUIntersection",
+    "TheoremBBridge.CULattice",
+    "TheoremBBridge.CULimit",
+    "TheoremBBridge.CUOrbit",
+    "TheoremBBridge.CUPlane",
+    "TheoremBBridge.CUProduct",
+    "TheoremBBridge.CUTorusAtlas",
+    "TheoremBBridge.CUTorusDescent",
+    "TheoremBBridge.CUTorusFrame",
+    "TheoremBBridge.CUTorusHaar",
+    "TheoremBBridge.CUTorusHausdorff",
+    "TheoremBBridge.CUTorusLipschitz",
+    "TheoremBBridge.CUTorusMetric",
+    "TheoremBBridge.CUTorusModel",
+    "TheoremBBridge.CUTorusSmooth",
+    "TheoremBBridge.CUTorusSplit",
+    "TheoremBBridge.CUTorusVolume",
+    "TheoremBBridge.GraphBound",
+    "TheoremBBridge.GraphBoundLocal",
+    "TheoremBBridge.LocalBox",
+    "TheoremBBridge.LocalBoxPacking",
+    "TheoremBBridge.LocalDensity",
+    "TheoremBBridge.RealProjectiveChart",
+    "TheoremBBridge.RealProjectiveMap",
+    "TheoremBBridge.RealProjectiveMetric",
+    "TheoremBBridge.RealProjectiveModel",
+    "TheoremBBridge.RealProjectivePack",
+    "TheoremBBridge.RealProjectivePlane",
+    "TheoremBBridge.RealProjectiveSmooth",
+    "TheoremBBridge.RealProjectiveTotal",
+    "TheoremBBridge.RegularityTorus",
+    "TheoremBBridge.SurfaceConstruction",
+    "TheoremBBridge.SurfaceFrame",
+    "TheoremBBridge.SurfaceJets",
+    "TheoremBBridge.SurfaceOrbit",
+    "TheoremBBridge.SurfacePair",
+    "TheoremBBridge.SurfaceStrong",
+    "TheoremBBridge.SurfaceWindow",
+    "TheoremBBridge.TorusWindow",
+    "TheoremDArcLength",
+    "TheoremDCenterGraphs",
+    "TheoremDFlatModel",
+    "TheoremDLocal",
+    "TheoremDProduct",
+]
+
+EXAMPLE_MODULES = [
+    "TheoremBBridge.ExampleAction",
+    "TheoremBBridge.ExampleAmbient",
+    "TheoremBBridge.ExampleArea",
+    "TheoremBBridge.ExampleBaseLeaf",
+    "TheoremBBridge.ExampleBoundary",
+    "TheoremBBridge.ExampleChartTail",
+    "TheoremBBridge.ExampleCircle",
+    "TheoremBBridge.ExampleConditionalRate",
+    "TheoremBBridge.ExampleCylinders",
+    "TheoremBBridge.ExampleDrop",
+    "TheoremBBridge.ExampleDropPower",
+    "TheoremBBridge.ExampleEntropyCut",
+    "TheoremBBridge.ExampleExact",
+    "TheoremBBridge.ExampleExactLimit",
+    "TheoremBBridge.ExampleFast",
+    "TheoremBBridge.ExampleFiber",
+    "TheoremBBridge.ExampleFrostman",
+    "TheoremBBridge.ExampleGain",
+    "TheoremBBridge.ExampleGap",
+    "TheoremBBridge.ExampleGlobal",
+    "TheoremBBridge.ExampleHaar",
+    "TheoremBBridge.ExampleHaarAverage",
+    "TheoremBBridge.ExampleHaarCode",
+    "TheoremBBridge.ExampleHaarDefect",
+    "TheoremBBridge.ExampleHaarDifference",
+    "TheoremBBridge.ExampleHaarEntropy",
+    "TheoremBBridge.ExampleHaarGraphs",
+    "TheoremBBridge.ExampleHaarLaw",
+    "TheoremBBridge.ExampleHaarLeaf",
+    "TheoremBBridge.ExampleHaarLift",
+    "TheoremBBridge.ExampleHaarLoss",
+    "TheoremBBridge.ExampleHaarPair",
+    "TheoremBBridge.ExampleHaarPartition",
+    "TheoremBBridge.ExampleHaarSlice",
+    "TheoremBBridge.ExampleHaarSupport",
+    "TheoremBBridge.ExampleHaarTracking",
+    "TheoremBBridge.ExampleHaarTube",
+    "TheoremBBridge.ExampleHolder",
+    "TheoremBBridge.ExampleHolderBox",
+    "TheoremBBridge.ExampleHolderDimension",
+    "TheoremBBridge.ExampleHolderSharp",
+    "TheoremBBridge.ExampleHolderStrip",
+    "TheoremBBridge.ExampleHoles",
+    "TheoremBBridge.ExampleJointRadius",
+    "TheoremBBridge.ExampleJointSeries",
+    "TheoremBBridge.ExampleLaw",
+    "TheoremBBridge.ExampleLift",
+    "TheoremBBridge.ExampleLineBlocks",
+    "TheoremBBridge.ExampleLoss",
+    "TheoremBBridge.ExampleMass",
+    "TheoremBBridge.ExampleMetric",
+    "TheoremBBridge.ExampleOffset",
+    "TheoremBBridge.ExamplePatch",
+    "TheoremBBridge.ExamplePlane",
+    "TheoremBBridge.ExampleRate",
+    "TheoremBBridge.ExampleRatioLaw",
+    "TheoremBBridge.ExampleRatioLawMass",
+    "TheoremBBridge.ExampleSeries",
+    "TheoremBBridge.ExampleSharpEntropy",
+    "TheoremBBridge.ExampleStableArea",
+    "TheoremBBridge.ExampleStableLine",
+    "TheoremBBridge.ExampleStableProduct",
+    "TheoremBBridge.ExampleStableTransfer",
+    "TheoremBBridge.ExampleUpperHausdorff",
+    "TheoremBBridge.ExampleVerticalBound",
+    "TheoremBBridge.ExampleWindowCut",
+]
+
+FAMILY_MODULES = [
+    "FourierExamples",
+    "TheoremBBridge.FamilyBaseLeaf",
+    "TheoremBBridge.FamilyBaseLift",
+    "TheoremBBridge.FamilyBijection",
+    "TheoremBBridge.FamilyBox",
+    "TheoremBBridge.FamilyBoxLower",
+    "TheoremBBridge.FamilyData",
+    "TheoremBBridge.FamilyDense",
+    "TheoremBBridge.FamilyFast",
+    "TheoremBBridge.FamilyFiberMetric",
+    "TheoremBBridge.FamilyFiberRates",
+    "TheoremBBridge.FamilyFlags",
+    "TheoremBBridge.FamilyHaar",
+    "TheoremBBridge.FamilyHolder",
+    "TheoremBBridge.FamilyHolderGrowth",
+    "TheoremBBridge.FamilyHolderLinear",
+    "TheoremBBridge.FamilyHolderSharp",
+    "TheoremBBridge.FamilyMeasure",
+    "TheoremBBridge.FamilyOffsets",
+    "TheoremBBridge.FamilyPower",
+    "TheoremBBridge.FamilySeries",
+    "TheoremBBridge.FamilySeriesLift",
+    "TheoremBBridge.FamilySystem",
+    "TheoremBBridge.FamilyTorus",
+    "TheoremBBridge.FamilyUnique",
+]
+
+
 def module_path(name, ext):
     return Path(*name.split(".")).with_suffix(ext)
 
@@ -400,6 +607,9 @@ def verify(ly, et, work, flags_only, smooth=None, core_only=False):
             modules.extend(INTEGRATION_MODULES)
             if not core_only:
                 modules.extend(SUPPLEMENT_MODULES)
+                modules.extend(GEOMETRY_MODULES)
+                modules.extend(EXAMPLE_MODULES)
+                modules.extend(FAMILY_MODULES)
     src = work / "src"
     obj = work / "obj"
     src.mkdir()
@@ -423,7 +633,9 @@ def verify(ly, et, work, flags_only, smooth=None, core_only=False):
     for package in ["InvariantGraphs", "ErgodicTheory", "SmoothDynamics",
                     "SmoothDynamicsErgodic"]:
         for root in ROOTS:
-            for p in (root / package).rglob("*"):
+            # Lean resolves the package root and its children in the same
+            # directory. Include the umbrella module (e.g. SmoothDynamics.olean).
+            for p in chain(root.glob(package + ".*"), (root / package).rglob("*")):
                 if p.is_file() and p.suffix in (".olean", ".private", ".server", ".ir"):
                     dest = obj / p.relative_to(root)
                     dest.parent.mkdir(parents=True, exist_ok=True)
@@ -491,7 +703,7 @@ def verify(ly, et, work, flags_only, smooth=None, core_only=False):
         if not flags_only:
             tests.append("test/Integration.lean")
             if not core_only:
-                tests.extend(["test/Supplement.lean", "test/All.lean"])
+                tests.extend(["test/Supplement.lean", "test/Models.lean", "test/All.lean"])
     for test in tests:
         subprocess.run(["lean", "-DwarningAsError=true", test],
                        env=env, cwd=HERE, check=True)
@@ -514,7 +726,7 @@ if __name__ == "__main__":
     parser.add_argument("--flags-only", action="store_true")
     parser.add_argument("--smooth", type=Path, metavar="SMOOTH_DEP")
     parser.add_argument("--core-only", action="store_true",
-                        help="omit the 28 strong-arc, surface and angle modules and joint import test")
+                        help="omit the supplement, concrete models, examples and joint audit")
     args = parser.parse_args()
     with TemporaryDirectory(prefix="ly-graphs-") as tmp:
         verify(args.ly.resolve(), args.et.resolve(), Path(tmp), args.flags_only,

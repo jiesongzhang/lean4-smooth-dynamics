@@ -19,4 +19,8 @@ Allowed axioms: propext Classical.choice Quot.sound
 'LedrappierYoung.Vertical.ProjectiveModel.NegativeConclusion.angle' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-PASS. Audited 4654 distinct application declarations from 361 modules.
+'LedrappierYoung.Vertical.theoremD_arc_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.CatModel.sharp_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.Vertical.theoremD_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.Fourier.fourier_examples' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS. Audited 6990 distinct application declarations from 556 modules.

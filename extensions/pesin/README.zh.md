@@ -8,7 +8,7 @@
 
 ## 提升映射为 $C^1$ 时的维数判据
 
-[no_gain_leaf_Lipschitz_C1](PesinBridge/DRegularity.lean) 只需基底的光滑快叶理论。当垂直增长率低于快叶阈值时，图测度下 Hausdorff 维数没有增加会迫使截面沿典型快叶点态 Lipschitz。[中心图应用](PesinBridge/DCenter.lean) 在典型小盘、射影坐标和强叶斜率比较等假设下，得到 Theorem D 的三个端点结论。小扰动下这些假设的验证仍待完成。[证明与几何条件](TheoremD.zh.md)
+[no_gain_leaf_Lipschitz_C1](PesinBridge/DRegularity.lean) 只需基底的光滑快叶理论。当垂直增长率低于快叶阈值时，图测度下 Hausdorff 维数没有增加会迫使截面沿典型快叶点态 Lipschitz。[中心图应用](PesinBridge/DCenter.lean) 在典型小盘、射影坐标和强叶斜率比较等假设下，得到 Theorem D 的三个端点结论。[联合工程](../ly-graphs/CenterGraphs.zh.md) 在具体环面乘积的小扰动上验证几何条件，同时给出两种时间方向的结论。[证明与几何条件](TheoremD.zh.md)
 
 ## Theorem A
 

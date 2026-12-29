@@ -233,7 +233,7 @@ and the vertical growth along the graph.
 
 [theoremC](extensions/pesin/PesinBridge/TheoremC.lean) selects a rate $\gamma$ that is zero or a positive vertical exponent. At positive entropy loss the intrinsic oscillation has lower and upper logarithmic exponents in $[\gamma/A,\gamma/a]$, where $A$ is the largest base exponent. The lower box dimension is at least $k+1-\gamma/a$. See the [proof notes in Chinese](extensions/pesin/TheoremC.zh.md) for positivity and the pointwise rigidity criterion.
 
-[two_graphs](extensions/pesin/PesinBridge/ExampleGraphs.lean) constructs two projective skew products over the same cat map. Their vertical spectra in the affine chart agree, yet their oscillation exponents differ at every center. The proof uses uniform two-sided power bounds. It treats the first cosine mode and computes derivatives in the affine chart. A global smooth manifold instance for the projective bundle and a Haar entropy calculation are outside this example.
+[two_graphs](extensions/pesin/PesinBridge/ExampleGraphs.lean) constructs two projective skew products over the same cat map. Their vertical spectra in the affine chart agree, yet their oscillation exponents differ at every center. The proof uses uniform two-sided power bounds. It treats the first cosine mode and computes derivatives in the affine chart. The [joint extension](extensions/ly-graphs/Examples.zh.md) treats general expanding integral data and Fourier modes, including the global smooth structure. It also computes the [Haar graph entropy and exact dimension](extensions/ly-graphs/CatEntropy.zh.md) for this cat map.
 
 The [sequence model](extensions/pesin/PesinBridge/AbsoluteHolonomy.lean)
 also gives two-sided absolute continuity between parallel transversals.
@@ -241,13 +241,16 @@ The separate Lake project keeps the default dependency list unchanged.
 
 ## Center graphs and factor comparisons
 
-The [C¹ dimension criterion](extensions/pesin/PesinBridge/DRegularity.lean) uses smooth fast leaves only on the base. Under the vertical growth bound, absence of a dimension gain forces pointwise Lipschitz estimates on typical fast leaves. The [center application](extensions/pesin/PesinBridge/DCenter.lean) uses a typical patch and slope comparisons. The [joint extension](extensions/ly-graphs/README.md) connects the geometric flags of the independent Ledrappier–Young library to Theorem B and the exact formula in Theorem D. Both applications retain explicit geometric hypotheses.
+The [C¹ dimension criterion](extensions/pesin/PesinBridge/DRegularity.lean) uses smooth fast leaves only on the base. Under the vertical growth bound, absence of a dimension gain forces pointwise Lipschitz estimates on typical fast leaves. The [center application](extensions/pesin/PesinBridge/DCenter.lean) uses a typical patch and slope comparisons. The [joint extension](extensions/ly-graphs/README.md) constructs the flags for [Theorem B](extensions/ly-graphs/TheoremBGeneral.lean) from smooth factor data. Its [pointwise comparison](extensions/ly-graphs/TheoremBPointwise.lean) also handles neutral rates.
+
+[Theorem D](extensions/ly-graphs/TheoremDArcLength.lean) starts with a hyperbolic integral automorphism of the two-torus. It gives a uniform $C^1$ neighborhood of its product with the circle identity. For $C^2$ perturbations with an absolutely continuous ergodic probability and nonzero center exponent, it gives the strict Hausdorff gain, lower box estimate and almost sure angular exponent along strong arcs. The exact dimension formula for the graph measure requires a Hölder second derivative. [Local estimates](extensions/ly-graphs/TheoremDLocal.lean) also give angular failure densities on ambient balls.
 
 ## Scope and contributions
 
-The extension treats positive-dimensional fast bands on compact connected
-manifolds. The general smooth Ledrappier–Young formulas remain open here.
-Theorem A uses a direct argument at the chosen spectral cut.
+Theorems A and C use positive-dimensional fast bands on compact connected
+manifolds. Theorem A uses a direct argument at the chosen spectral cut.
+The [joint comparison](extensions/ly-graphs/README.md) lists the separate
+Ledrappier–Young dependencies and the hypotheses for exact dimensionality.
 
 Small self-contained contributions are welcome. Check for an existing result in mathlib,
 state the remaining hypotheses explicitly, and include an example when adding an interface.

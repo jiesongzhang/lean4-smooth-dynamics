@@ -1,0 +1,40 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+mathlib v4.36.0 (fc4f59e577feb1a4956671bc04ac18aaaf8cd842)
+lean4-ledrappier-young 71467ae9fb1c76111f6a037cc51f642bab5eacc7
+lean4-ergodic-theory ae16fa3851e3ff46b64d05e3a2639662ece39863
+lean4-smooth-dynamics (additional LY modules) 99e1b8347d9fc008fee1f16cffbc23622464620f
+RenormalisationCLT c1d64fefda04df5a24ee4cdb93ed32deb82dcb69, compact imports.
+
+NNIP joint application check, grouped runs
+Base revision 4dc9a0b4356b79fbe14ba48ec139b6337c25d989
+
+Strict compilation of 556 applications with -DwarningAsError=true.
+Kernel replay with leanchecker -v, one application module per invocation.
+361 original applications passed.
+195 additional applications passed.
+556 distinct applications passed.
+The file application.sha256 covers these exact local sources.
+From extensions/ly-graphs run sha256sum -c verification/application.sha256.
+
+Supplemental check on the local import closure outside mathlib
+911 modules passed leanchecker -v.
+5 modules passed individual replayFromImports using Lean 4.36's
+LeanChecker routine, targeting the module instead of its subdirectory.
+  ErgodicTheory.Lyapunov.Filtration
+  ErgodicTheory.Lyapunov.Forward
+  InvariantGraphs
+  PesinBridge
+  SmoothDynamics
+Total dependency modules replayed in this separate check: 916.
+This count excludes mathlib, Lean and their supporting packages.
+The regular check.py command replays the applications only.
+
+Strict import and axiom tests
+test/Flags.lean    PASS. Audited 533 application declarations.
+test/Axioms.lean    PASS. Audited 164 application declarations.
+test/Smooth.lean    PASS. Audited 1046 application declarations.
+test/Integration.lean    PASS. Audited 2703 application declarations.
+test/Supplement.lean    PASS. Audited 364 application declarations.
+test/Models.lean    PASS. Audited 2336 distinct application declarations from 195 modules.
+test/All.lean    PASS. Audited 6990 distinct application declarations from 556 modules.
+These test sets overlap. The distinct joint count is the last line above.

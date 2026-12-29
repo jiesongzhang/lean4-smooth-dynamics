@@ -1,6 +1,6 @@
 # Invariant graphs with geometric Ledrappier–Young flags
 
-[正反向计数](Neutral.zh.md) · [相对维数](Relative.zh.md) · [同半径的逐点极限](Pointwise.zh.md) · [定理 D 的几何输入](Perturbation.zh.md) · [Joint audit](verification/all.txt)
+[正反向计数](Neutral.zh.md) · [相对维数](Relative.zh.md) · [同半径的逐点极限](Pointwise.zh.md) · [定理 D](CenterGraphs.zh.md) · [第 6 节](Examples.zh.md) · [猫映射的快熵](CatEntropy.zh.md) · [Joint audit](verification/all.txt)
 
 ## Where to start
 
@@ -9,7 +9,10 @@
 | Theorem B | [theoremB_pointwise](TheoremBPointwise.lean) | Relative ball estimates at equal radii, with vertical neutral multiplicity |
 | Theorem B, original formulation | [theoremB_general](TheoremBGeneral.lean) | Lower bound with the maximum of the gains and equality for hyperbolic lifts |
 | Conditional invariance | [conditional_invariance_of_dimension](ConditionalTransport.lean) | Arbitrary ergodic lift, a spectral gap and equality of lower dimensions |
-| Center graph | [theoremD_perturbation](TheoremDPerturbation.lean) | Both signs, with strong arcs constructed and local surface data still required |
+| Center graphs on the torus | [theoremD_arc_length](TheoremDArcLength.lean) | Both signs, from the matrix and a uniform neighborhood of the product |
+| Local estimates | [theoremD_local](TheoremDLocal.lean) | Open regions, positive-mass sets and angular density in base balls |
+| Fourier family | [fourier_examples](FourierExamples.lean) | Smooth projective maps, all fast cuts below the expanding rate, sharp exponents and box dimension |
+| Cat map | [sharp_entropy](TheoremBBridge/ExampleSharpEntropy.lean) | Entropy loss and exact dimension of the Haar graph measure |
 | Angular oscillation | [PositiveConclusion.angle and NegativeConclusion.angle](TheoremDAngle.lean) | The exponent for the unoriented angle on the intrinsic fast-leaf balls |
 
 ## Relative dimension at the same radius
@@ -188,29 +191,37 @@ hyperbolic measures is open here. The proof in [TheoremBExact](TheoremBExact.lea
   these shifts the dimension difference is twice the relative entropy
   divided by $\log 2$. This application uses no flag or coding hypotheses.
 
-## Theorem D on a flat quotient
+## Theorem D on the three-torus
 
-In the namespace `LedrappierYoung.Vertical.ProjectiveModel`, [theoremD_perturbation](TheoremDPerturbation.lean) starts with fixed data for a compact flat quotient in an isometric frame and a projective bundle model. A linear automorphism preserves the covering kernel in both directions. Its normalized eigenbasis has one contracting direction, a fixed center and one expanding direction. The two uniform bounds are the displacement from the model and the operator norm of the forward derivative difference.
+[TheoremDArcLength](TheoremDArcLength.lean) starts from an integral invertible two by two matrix whose complex spectrum avoids the unit circle. It constructs a uniform $C^1$ neighborhood of the product with the identity on the circle. The [first-jet distance](TheoremBBridge/TorusWindow.lean) controls displacement and the derivative in the global flat frame.
 
-The proof constructs the descended linear map, both lifts, three continuous invariant lines, the two rate gaps and continuous families of embedded unit-speed strong stable and unstable arcs. All of these choices precede the measure. For an ergodic probability absolutely continuous with respect to three-dimensional Hausdorff measure, only the sign of the center exponent selects which surface hypothesis is needed.
+For a $C^2$ diffeomorphism in this neighborhood, [theoremD_final](TheoremBBridge/CUFinal.lean) constructs a unique splitting in the stated rate windows, the center circles, a leaf conjugacy and both families of strong arcs before a measure is chosen. The construction of [local surfaces](CUGeometry.zh.md) now supplies the input to [the earlier geometric argument](Perturbation.zh.md). The projective model uses a smooth compact five-dimensional total space.
 
-**Remaining geometric hypothesis.** [HasBaseSurfaces](TheoremBBridge/VerticalBaseSurface.lean) asks for a local $C^1$ immersion at a set of centers of positive outer measure. It must be locally saturated by the relevant strong arcs and contain a family of regular center curves that are $C^2$ in the curve parameter. Position, frame velocity and its parameter derivative must be jointly continuous at the origin. These data live on the base. The proof recovers the lift, tangent plane, graph coordinates and contraction. Constructing these surfaces for every perturbation and instantiating the fixed models on the concrete torus and projective bundle remain separate tasks.
-
-With that input, set $c=|\chi_c|$ and $a=\chi_u$ or $|\chi_s|$ according to the sign. For $\phi(x)=(x,E^c_x)$, $\nu=\phi_*\mu$, Lean gives
+Let $\mu$ be an ergodic probability absolutely continuous with respect to flat Lebesgue measure. If the center exponent is nonzero, put $c=|\chi_c|$ and take $a=\chi_u$ for positive center exponent and $a=|\chi_s|$ for negative center exponent. The proof gives $0<2c<a$. Write $\phi(x)=(x,E^c_x)$, $\nu=\phi_*\mu$ and $\Gamma=\phi(M)$. Then
 
 $$
 \underline{\dim}_H\nu>3,\qquad
-\underline{\dim}_{\rm B}\phi(M)\ge3+c/a,\qquad
-\lim_{r\downarrow0}\frac{\log\operatorname{osc}_{x,t}(r)}{\log r}=1-c/a
+\underline{\dim}_{\rm B}\Gamma\ge3+c/a,\qquad
+\lim_{r\downarrow0}\frac{\log\omega_c(x,r)}{\log r}=1-c/a
 $$
 
-for each $c<t<a$ and almost every $x$. [TheoremDAngle](TheoremDAngle.lean) transfers the chord estimate to the angle, identified with $\arccos|\langle v,w\rangle|$ for unit representatives in a real inner product frame. For $C^{2+\alpha}$ regularity the graph measure is exact dimensional. [IntrinsicCenterLaw](TheoremDIntrinsic.lean) identifies the entropy $h_*$ at all cutoffs in $(a-c,a)$, and the entropy $a$ at cutoffs in $(c,a-c)$. It gives $c\le h_*<a$ and
+at almost every center. The oscillation is the supremum of the unoriented angle on the open interval $(-r,r)$ in signed arclength along a unit-speed strong unstable or strong stable arc, respectively. [TheoremDLocal](TheoremDLocal.lean) gives the same lower box bound on each open region of positive mass and infinite three-dimensional Hausdorff measure over every set of positive mass. It also proves an angular density estimate in full base balls.
+
+With a Hölder second derivative the graph measure is exact dimensional. [IntrinsicCenterLaw](TheoremDIntrinsic.lean) identifies its fast entropy as $h_*$ at all cutoffs in $(a-c,a)$ and as $a$ at cutoffs in $(c,a-c)$ for the appropriate time direction. It gives $c\le h_*<a$ and
 
 $$
-\dim_H\nu=3+\left(\frac{1}{a-c}-\frac{1}{a}\right)(a-h_*)\le 3+\frac ca .
+\dim_H\nu=3+\left(\frac{1}{a-c}-\frac{1}{a}\right)(a-h_*)\le3+\frac ca .
 $$
 
-See [the line construction](SlopeWindow.zh.md), [the strong arcs](SlopeUnstable.zh.md), [the local geometry](Vertical.zh.md) and [the complete entry point](Perturbation.zh.md).
+The Hausdorff dimension of the whole graph need not follow from the dimension of its measure. See [the center graph notes](CenterGraphs.zh.md) for the quantifiers, the [center foliation](CLCenter.zh.md) and the [construction of strong arcs](SlopeUnstable.zh.md).
+
+## Section 6 and the two Fourier examples
+
+[FourierExamples](FourierExamples.lean) treats any integral toral automorphism with a real expanding eigenvalue $\lambda>1$ and any integer mode pairing nontrivially with its eigenvector. For $1<c_1<c_2<\lambda$, both projective skew products are smooth on the whole compact bundle and have the vertical rates $\log c_1,\log c_2$ in the affine chart along the graph. Their sharp oscillation exponents at every center are $\theta_i=\log c_i/\log\lambda$. The covering exponent of graph $i$ is exactly $3-\theta_i$.
+
+[FamilyFlags](TheoremBBridge/FamilyFlags.lean) describes the entire fast leaf at each cut $0\le t<\log\lambda$, including both vertical endpoints. The graph maps the base leaf into the fast leaf exactly when $t<\log c_i$. Projection on the full fast leaf is bijective exactly when $t\ge\log c_2$. The graph over any set of positive Haar measure has Hausdorff dimension strictly above two. See the [proof for the Fourier family](Examples.zh.md) and the [general mass estimate](TheoremBBridge/ExampleGap.lean).
+
+For $P(x,y)=(2x+y,x+y)$ and forcing $\cos(2\pi x)$, [sharp_entropy](TheoremBBridge/ExampleSharpEntropy.lean) further computes the exact dimension of the Haar graph measure in terms of its fast entropy above $\log c_i$. The [entropy notes](CatEntropy.zh.md) explain the exceptional threshold, the conditional probability calculation and the remaining gap between measure and set dimension.
 
 ## Earlier center graph entry points
 
@@ -297,7 +308,7 @@ and replayed all 157 application modules.
 For the joint build, first build the [Pesin extension](../pesin/README.md#build-and-verification)
 with its compact import configuration. Keep the three checkouts at the
 smooth revisions above. On Linux the following commands build additional
-prerequisites and run all application tests, including the strong arcs and angles.
+prerequisites and run all application tests, including the torus and Fourier examples.
 
 ```sh
 cd extensions/pesin
@@ -326,26 +337,11 @@ compilation and replay concurrency. The default is three.
 
 ### Verification records
 
-The final command checks the entire application list. The local verification
-was run in batches, with separate and overlapping checks.
+The full verification selects 556 application modules. The [joint import audit](test/All.lean) checks all 6,990 declarations from those modules, including definitions and generated declarations. The [joint output](verification/all.txt) and the [concrete model output](verification/models.txt) report the allowed axioms `propext`, `Classical.choice` and `Quot.sound`. The [model audit](test/Models.lean) covers the 195 additional modules and their 2,336 declarations. These counts overlap.
 
-* The [joint core](verification/integration.txt) uses prebuilt mathlib and
-  Pesin dependencies, compiles 657 modules and replays 333 application
-  modules. Add `--core-only` to the last command to select this list.
-* The [supplement](verification/supplement.txt) rebuilds 28 further
-  application modules against the core and replays them. It covers the
-  strong arcs, intrinsic surfaces and angular estimate.
-* The [joint import audit](test/All.lean) imports the application roots
-  together. It checks every declaration in the selected modules against
-  the allowlist `propext`, `Classical.choice`, `Quot.sound`. The
-  [result](verification/all.txt) counts 4,654 distinct declarations in 361
-  modules, including definitions and generated declarations. The joint
-  suite has 533 flag, 1,046 smooth, eight additional CenterJoint, 2,703
-  integration and 364 supplementary declarations. Shared tests are counted once.
+The [replay record](verification/replay.txt) covers the application modules and a separate local check of the 916 non-mathlib dependency modules in this build. The check script replays the applications. It does not attempt to replay mathlib.
 
-The 157 smooth modules are included in the 333 core modules. The replay
-counts refer to applications only. These checks do not replay all external
-dependencies or mathlib.
+Earlier verification records describe smaller checkpoints. The [joint core](verification/integration.txt) replayed 333 application modules. Pass `--core-only` to select that stage. The [supplement](verification/supplement.txt) added 28 modules for strong arcs, surfaces and angles. The 157 smooth modules are part of the joint core.
 
 The [flag audit](test/Flags.lean) covers all declarations in the 37 flag
 application modules. The default check also runs the [joint audit](test/Axioms.lean)
