@@ -1,10 +1,17 @@
 """Verify the flag application in a Lean environment with mathlib.
 
 Pass --flags-only to omit the separate Pesin extension and CenterJoint.
+Add --smooth PATH for the tangent comparison. PATH names the pinned
+smoothDynamics dependency of the newer Ledrappier-Young checkout.
+With --smooth and no --flags-only, also check the smooth volume,
+center graph and measurable graph applications against PesinBridge.
+In this mode --core-only selects the first integration checkpoint.
+The default includes both strong-arc constructions and the joint audit.
 
 The two arguments name checkouts of lean4-ledrappier-young and
 lean4-ergodic-theory. Only the files listed in sources.txt are read from
-them. All intermediate files are confined to a temporary directory.
+them in the original check. The smooth check additionally reads smooth-sources.txt.
+All intermediate files are confined to a temporary directory.
 """
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from hashlib import sha256
@@ -31,6 +38,351 @@ FLAG_MODULES = [
     "TheoremBBridge.BowenPlaques",
     "TheoremBBridge.CountingTransfer", "TheoremBBridge.CountingIncidence", "TheoremBBridge.CountingProduct", "TheoremBBridge.CountingDimension",
     "TheoremBBridge.CrossWord",
+    "TheoremBBridge.BowenCoordinates",
+    "TheoremBBridge.BowenFactor",
+    "TheoremBBridge.BowenGap",
+    "TheoremBBridge.BowenJoining",
+    "TheoremBBridge.BowenJointRate",
+    "TheoremBBridge.BowenPowers",
+    "TheoremBBridge.BowenProduct",
+    "TheoremBBridge.BowenPullback",
+    "TheoremBBridge.BowenShift",
+    "TheoremBBridge.BowenWeighted",
+]
+
+
+SMOOTH_MODULES = [
+    "CenterSmooth",
+    "TheoremBBase",
+    "TheoremBBridge.Alignment",
+    "TheoremBBridge.AmbientBoth",
+    "TheoremBBridge.AmbientBound",
+    "TheoremBBridge.AmbientChart",
+    "TheoremBBridge.AmbientCombine",
+    "TheoremBBridge.AmbientComparison",
+    "TheoremBBridge.AmbientCone",
+    "TheoremBBridge.AmbientCost",
+    "TheoremBBridge.AmbientGain",
+    "TheoremBBridge.AmbientGeometry",
+    "TheoremBBridge.AmbientGrowth",
+    "TheoremBBridge.AmbientHausdorff",
+    "TheoremBBridge.AmbientJoint",
+    "TheoremBBridge.AmbientLocal",
+    "TheoremBBridge.AmbientLower",
+    "TheoremBBridge.AmbientManifold",
+    "TheoremBBridge.AmbientMass",
+    "TheoremBBridge.AmbientOverlap",
+    "TheoremBBridge.AmbientPadded",
+    "TheoremBBridge.AmbientPast",
+    "TheoremBBridge.AmbientPatch",
+    "TheoremBBridge.AmbientPlaque",
+    "TheoremBBridge.AmbientPointwise",
+    "TheoremBBridge.AmbientRank",
+    "TheoremBBridge.AmbientRefinement",
+    "TheoremBBridge.AmbientRelative",
+    "TheoremBBridge.AmbientRelativeBase",
+    "TheoremBBridge.AmbientRelativeChord",
+    "TheoremBBridge.AmbientRelativeCompare",
+    "TheoremBBridge.AmbientRelativeEnvelope",
+    "TheoremBBridge.AmbientRelativeFrame",
+    "TheoremBBridge.AmbientRelativeFrequent",
+    "TheoremBBridge.AmbientRelativeGeometry",
+    "TheoremBBridge.AmbientRelativeMass",
+    "TheoremBBridge.AmbientRelativePatch",
+    "TheoremBBridge.AmbientRelativeTest",
+    "TheoremBBridge.AmbientRelativeTransfer",
+    "TheoremBBridge.AmbientRelativeUpper",
+    "TheoremBBridge.AmbientRelativeVolume",
+    "TheoremBBridge.AmbientSeen",
+    "TheoremBBridge.AmbientTerminal",
+    "TheoremBBridge.AmbientTests",
+    "TheoremBBridge.AmbientTriple",
+    "TheoremBBridge.AmbientTripleBall",
+    "TheoremBBridge.AmbientUpper",
+    "TheoremBBridge.AmbientVolume",
+    "TheoremBBridge.AmbientWindow",
+    "TheoremBBridge.BallComparison",
+    "TheoremBBridge.BallDilation",
+    "TheoremBBridge.BaseSeen",
+    "TheoremBBridge.CenterRates",
+    "TheoremBBridge.CountingDirection",
+    "TheoremBBridge.CountingExact",
+    "TheoremBBridge.CountingMarker",
+    "TheoremBBridge.CountingObservation",
+    "TheoremBBridge.CountingReset",
+    "TheoremBBridge.CountingTransverse",
+    "TheoremBBridge.CountingVisit",
+    "TheoremBBridge.CountingWindow",
+    "TheoremBBridge.ErgodicDimension",
+    "TheoremBBridge.FactorBall",
+    "TheoremBBridge.FactorLocal",
+    "TheoremBBridge.FactorSeen",
+    "TheoremBBridge.FactorUpper",
+    "TheoremBBridge.FastEntropy",
+    "TheoremBBridge.FastGraph",
+    "TheoremBBridge.GainIntrinsic",
+    "TheoremBBridge.GapControl",
+    "TheoremBBridge.LeafSpectrum",
+    "TheoremBBridge.NeutralBlock",
+    "TheoremBBridge.NeutralControl",
+    "TheoremBBridge.NeutralCuts",
+    "TheoremBBridge.NeutralDelay",
+    "TheoremBBridge.NeutralDisks",
+    "TheoremBBridge.NeutralEntropy",
+    "TheoremBBridge.NeutralFlag",
+    "TheoremBBridge.NeutralFormula",
+    "TheoremBBridge.NeutralMarker",
+    "TheoremBBridge.ProjectedProfile",
+    "TheoremBBridge.ProjectionCost",
+    "TheoremBBridge.ProjectionLikelihood",
+    "TheoremBBridge.RelativeLocalCover",
+    "TheoremBBridge.RelativeLocalInterpolate",
+    "TheoremBBridge.RelativeLocalLower",
+    "TheoremBBridge.RelativeLocalMass",
+    "TheoremBBridge.RelativeLocalOverlap",
+    "TheoremBBridge.RelativeLocalRadii",
+    "TheoremBBridge.RelativeLocalSpread",
+    "TheoremBBridge.RelativeLocalUpper",
+    "TheoremBBridge.RelativeSlope",
+    "TheoremBBridge.RelativeTransfer",
+    "TheoremBBridge.SpectralFactor",
+    "TheoremBBridge.SpectralProfile",
+    "TheoremBBridge.Spectrum",
+    "TheoremBBridge.SpectrumCenter",
+    "TheoremBBridge.SpectrumCore",
+    "TheoremBBridge.SpectrumExcess",
+    "TheoremBBridge.SpectrumExcessAlgebra",
+    "TheoremBBridge.SpectrumExcessBand",
+    "TheoremBBridge.SpectrumExcessMeasure",
+    "TheoremBBridge.SpectrumExcessMidpoint",
+    "TheoremBBridge.SpectrumExcessOrbit",
+    "TheoremBBridge.SpectrumExcessRank",
+    "TheoremBBridge.SpectrumExcessSplit",
+    "TheoremBBridge.SpectrumExcessTangent",
+    "TheoremBBridge.SpectrumMetric",
+    "TheoremBBridge.SpectrumRank",
+    "TheoremBBridge.SumCases",
+    "TheoremBBridge.TangentDirection",
+    "TheoremBBridge.TerminalLaw",
+    "TheoremBBridge.VerticalZero",
+    "TheoremBExact",
+    "TheoremBGeneral",
+    "TheoremBNeutral",
+    "TheoremBPointwise",
+    "TheoremBRelative",
+    "TheoremBSmooth",
+    "TheoremBSum",
+]
+
+
+INTEGRATION_MODULES = [
+    "CenterIntrinsic",
+    "CenterOrbits",
+    "CenterVolume",
+    "ConditionalInvariance",
+    "ConditionalTransport",
+    "MeasurableSection",
+    "TheoremBBridge.ArcContinue",
+    "TheoremBBridge.ArcGerm",
+    "TheoremBBridge.ArcStrong",
+    "TheoremBBridge.EntropyCut",
+    "TheoremBBridge.EqualCut",
+    "TheoremBBridge.FlatDescent",
+    "TheoremBBridge.FlatLifts",
+    "TheoremBBridge.FlatQuotient",
+    "TheoremBBridge.GeneralLiftCut",
+    "TheoremBBridge.GeneralLiftDisks",
+    "TheoremBBridge.GeneralLiftEntire",
+    "TheoremBBridge.GeneralLiftEntropy",
+    "TheoremBBridge.GeneralLiftIntrinsic",
+    "TheoremBBridge.GeneralLiftLabel",
+    "TheoremBBridge.GeneralLiftProjection",
+    "TheoremBBridge.GeneralLiftSubordinate",
+    "TheoremBBridge.GraphConditional",
+    "TheoremBBridge.GraphLabels",
+    "TheoremBBridge.LiftTransport",
+    "TheoremBBridge.MeasurableLift",
+    "TheoremBBridge.SlopeAngle",
+    "TheoremBBridge.SlopeArc",
+    "TheoremBBridge.SlopeArcSpeed",
+    "TheoremBBridge.SlopeArcs",
+    "TheoremBBridge.SlopeAssembly",
+    "TheoremBBridge.SlopeAt",
+    "TheoremBBridge.SlopeBand",
+    "TheoremBBridge.SlopeCanonical",
+    "TheoremBBridge.SlopeChart",
+    "TheoremBBridge.SlopeComparisons",
+    "TheoremBBridge.SlopeCondition",
+    "TheoremBBridge.SlopeConstruct",
+    "TheoremBBridge.SlopeCoverage",
+    "TheoremBBridge.SlopeDerivative",
+    "TheoremBBridge.SlopeDirection",
+    "TheoremBBridge.SlopeDisk",
+    "TheoremBBridge.SlopeDistortion",
+    "TheoremBBridge.SlopeFastGap",
+    "TheoremBBridge.SlopeFastLog",
+    "TheoremBBridge.SlopeFrame",
+    "TheoremBBridge.SlopeGeometry",
+    "TheoremBBridge.SlopeIndependence",
+    "TheoremBBridge.SlopeIntrinsic",
+    "TheoremBBridge.SlopeInverse",
+    "TheoremBBridge.SlopeLines",
+    "TheoremBBridge.SlopeLocal",
+    "TheoremBBridge.SlopeMotion",
+    "TheoremBBridge.SlopeObservation",
+    "TheoremBBridge.SlopeOscillation",
+    "TheoremBBridge.SlopeParameter",
+    "TheoremBBridge.SlopePast",
+    "TheoremBBridge.SlopeProducts",
+    "TheoremBBridge.SlopeRadial",
+    "TheoremBBridge.SlopeRates",
+    "TheoremBBridge.SlopeScale",
+    "TheoremBBridge.SlopeTracking",
+    "TheoremBBridge.SlopeTube",
+    "TheoremBBridge.SlopeUnitMap",
+    "TheoremBBridge.SlopeUnitSpeed",
+    "TheoremBBridge.SlopeWindow",
+    "TheoremBBridge.SlopeWindowAssign",
+    "TheoremBBridge.SlopeWindowBasis",
+    "TheoremBBridge.SlopeWindowBounds",
+    "TheoremBBridge.SlopeWindowCone",
+    "TheoremBBridge.SlopeWindowCreate",
+    "TheoremBBridge.SlopeWindowFixed",
+    "TheoremBBridge.SlopeWindowFrame",
+    "TheoremBBridge.SlopeWindowHeight",
+    "TheoremBBridge.SlopeWindowLocate",
+    "TheoremBBridge.SlopeWindowNormalize",
+    "TheoremBBridge.SlopeWindowOrder",
+    "TheoremBBridge.SlopeWindowRates",
+    "TheoremBBridge.SlopeWindowResidual",
+    "TheoremBBridge.SlopeWindowUnique",
+    "TheoremBBridge.SlopeWindowUpdate",
+    "TheoremBBridge.SlopeWindowWinner",
+    "TheoremBBridge.SpectrumVolumeCenter",
+    "TheoremBBridge.SpectrumVolumeChart",
+    "TheoremBBridge.SpectrumVolumeDCenter",
+    "TheoremBBridge.SpectrumVolumeEntropy",
+    "TheoremBBridge.SpectrumVolumeFubini",
+    "TheoremBBridge.SpectrumVolumeLine",
+    "TheoremBBridge.SpectrumVolumeLines",
+    "TheoremBBridge.SpectrumVolumeMass",
+    "TheoremBBridge.SpectrumVolumeOrbit",
+    "TheoremBBridge.SpectrumVolumePure",
+    "TheoremBBridge.SpectrumVolumeRank",
+    "TheoremBBridge.VerticalAction",
+    "TheoremBBridge.VerticalAffine",
+    "TheoremBBridge.VerticalArc",
+    "TheoremBBridge.VerticalArcCone",
+    "TheoremBBridge.VerticalAtlas",
+    "TheoremBBridge.VerticalBundle",
+    "TheoremBBridge.VerticalCenter",
+    "TheoremBBridge.VerticalCenterCurves",
+    "TheoremBBridge.VerticalChord",
+    "TheoremBBridge.VerticalCoefficient",
+    "TheoremBBridge.VerticalCone",
+    "TheoremBBridge.VerticalConnected",
+    "TheoremBBridge.VerticalCoordinates",
+    "TheoremBBridge.VerticalCurves",
+    "TheoremBBridge.VerticalDensity",
+    "TheoremBBridge.VerticalDerivative",
+    "TheoremBBridge.VerticalDirectional",
+    "TheoremBBridge.VerticalDisk",
+    "TheoremBBridge.VerticalFamily",
+    "TheoremBBridge.VerticalFlat",
+    "TheoremBBridge.VerticalFlow",
+    "TheoremBBridge.VerticalGeometry",
+    "TheoremBBridge.VerticalGerm",
+    "TheoremBBridge.VerticalGerms",
+    "TheoremBBridge.VerticalGraph",
+    "TheoremBBridge.VerticalGraphTrace",
+    "TheoremBBridge.VerticalGraphs",
+    "TheoremBBridge.VerticalHolder",
+    "TheoremBBridge.VerticalHolderLift",
+    "TheoremBBridge.VerticalImmersion",
+    "TheoremBBridge.VerticalInverse",
+    "TheoremBBridge.VerticalJet",
+    "TheoremBBridge.VerticalKernel",
+    "TheoremBBridge.VerticalLift",
+    "TheoremBBridge.VerticalLiftedArc",
+    "TheoremBBridge.VerticalLocal",
+    "TheoremBBridge.VerticalMap",
+    "TheoremBBridge.VerticalModel",
+    "TheoremBBridge.VerticalNatural",
+    "TheoremBBridge.VerticalNear",
+    "TheoremBBridge.VerticalOrient",
+    "TheoremBBridge.VerticalOscillation",
+    "TheoremBBridge.VerticalPast",
+    "TheoremBBridge.VerticalPatch",
+    "TheoremBBridge.VerticalPesin",
+    "TheoremBBridge.VerticalPlanar",
+    "TheoremBBridge.VerticalPlane",
+    "TheoremBBridge.VerticalProjection",
+    "TheoremBBridge.VerticalProjective",
+    "TheoremBBridge.VerticalPropagation",
+    "TheoremBBridge.VerticalQuotient",
+    "TheoremBBridge.VerticalRates",
+    "TheoremBBridge.VerticalRegular",
+    "TheoremBBridge.VerticalReparam",
+    "TheoremBBridge.VerticalReturn",
+    "TheoremBBridge.VerticalSheet",
+    "TheoremBBridge.VerticalSheets",
+    "TheoremBBridge.VerticalSmooth",
+    "TheoremBBridge.VerticalStrict",
+    "TheoremBBridge.VerticalStrong",
+    "TheoremBBridge.VerticalSupported",
+    "TheoremBBridge.VerticalTangent",
+    "TheoremBBridge.VerticalTheoremD",
+    "TheoremBBridge.VerticalTrace",
+    "TheoremBBridge.VerticalTransform",
+    "TheoremBBridge.VerticalTube",
+    "TheoremBBridge.VerticalTypical",
+    "TheoremBBridge.VerticalVelocity",
+    "TheoremBBridge.VerticalVolume",
+    "TheoremBBridge.VerticalWindow",
+    "TheoremDAutomatic",
+    "TheoremDCone",
+    "TheoremDEndpoint",
+    "TheoremDFlat",
+    "TheoremDIntegral",
+    "TheoremDIntrinsic",
+    "TheoremDLines",
+    "TheoremDNegative",
+    "TheoremDPatches",
+    "TheoremDRegularity",
+    "TheoremDTorus",
+    "TheoremDWindow",
+]
+
+
+SUPPLEMENT_MODULES = [
+    "TheoremBBridge.ArcAngle",
+    "TheoremBBridge.ArcLog",
+    "TheoremBBridge.ArcOscCompare",
+    "TheoremBBridge.ArcPair",
+    "TheoremBBridge.ArcQuotient",
+    "TheoremBBridge.ArcReverse",
+    "TheoremBBridge.ArcWindow",
+    "TheoremBBridge.LiftedStrongArc",
+    "TheoremBBridge.SlopeUnstableArc",
+    "TheoremBBridge.SlopeUnstableBack",
+    "TheoremBBridge.SlopeUnstableData",
+    "TheoremBBridge.SlopeUnstableField",
+    "TheoremBBridge.SlopeUnstableFixed",
+    "TheoremBBridge.SlopeUnstableGraph",
+    "TheoremBBridge.SlopeUnstableLength",
+    "TheoremBBridge.SlopeUnstableLift",
+    "TheoremBBridge.SlopeUnstableLimit",
+    "TheoremBBridge.SlopeUnstableModel",
+    "TheoremBBridge.SlopeUnstableOrbit",
+    "TheoremBBridge.SlopeUnstableSmooth",
+    "TheoremBBridge.SlopeUnstableTangent",
+    "TheoremBBridge.SlopeUnstableTangentLine",
+    "TheoremBBridge.SlopeUnstableTorus",
+    "TheoremBBridge.VerticalBaseSurface",
+    "TheoremBBridge.VerticalSurfaces",
+    "TheoremBBridge.VerticalTangency",
+    "TheoremDAngle",
+    "TheoremDPerturbation",
 ]
 
 
@@ -38,8 +390,16 @@ def module_path(name, ext):
     return Path(*name.split(".")).with_suffix(ext)
 
 
-def verify(ly, et, work, flags_only):
-    modules = FLAG_MODULES if flags_only else [*FLAG_MODULES, "CenterJoint"]
+def verify(ly, et, work, flags_only, smooth=None, core_only=False):
+    modules = list(FLAG_MODULES)
+    if not flags_only:
+        modules.append("CenterJoint")
+    if smooth:
+        modules.extend(SMOOTH_MODULES)
+        if not flags_only:
+            modules.extend(INTEGRATION_MODULES)
+            if not core_only:
+                modules.extend(SUPPLEMENT_MODULES)
     src = work / "src"
     obj = work / "obj"
     src.mkdir()
@@ -47,9 +407,12 @@ def verify(ly, et, work, flags_only):
     env = dict(os.environ, LEAN_PATH=os.pathsep.join(map(str, [obj, *ROOTS])),
                LEAN_NUM_THREADS=os.environ.get("MODULE_THREADS", "2"))
     external = {}
-    for line in (HERE / "sources.txt").read_text().splitlines():
+    lines = (HERE / "sources.txt").read_text().splitlines()
+    if smooth:
+        lines.extend((HERE / "smooth-sources.txt").read_text().splitlines())
+    for line in lines:
         digest, package, rel = line.split()
-        data = {"ly": ly, "et": et}[package].joinpath(rel).read_bytes()
+        data = {"ly": ly, "et": et, "sm": smooth}[package].joinpath(rel).read_bytes()
         if sha256(data).hexdigest() != digest:
             raise ValueError(f"Unexpected contents of {package}/{rel}")
         external[Path(rel)] = data
@@ -123,12 +486,19 @@ def verify(ly, et, work, flags_only):
     tests = ["test/Flags.lean"]
     if not flags_only:
         tests.append("test/Axioms.lean")
+    if smooth:
+        tests.append("test/Smooth.lean")
+        if not flags_only:
+            tests.append("test/Integration.lean")
+            if not core_only:
+                tests.extend(["test/Supplement.lean", "test/All.lean"])
     for test in tests:
         subprocess.run(["lean", "-DwarningAsError=true", test],
                        env=env, cwd=HERE, check=True)
 
     def replay(n):
-        subprocess.run(["leanchecker", "-v", n], cwd=src, env=env, check=True)
+        subprocess.run(["leanchecker", "-v", n], cwd=src,
+                       env=dict(env, LEAN_NUM_THREADS="1"), check=True)
 
     with ThreadPoolExecutor(max_workers=JOBS) as pool:
         list(pool.map(replay, modules))
@@ -142,6 +512,10 @@ if __name__ == "__main__":
     parser.add_argument("ly", type=Path)
     parser.add_argument("et", type=Path)
     parser.add_argument("--flags-only", action="store_true")
+    parser.add_argument("--smooth", type=Path, metavar="SMOOTH_DEP")
+    parser.add_argument("--core-only", action="store_true",
+                        help="omit the 28 strong-arc, surface and angle modules and joint import test")
     args = parser.parse_args()
     with TemporaryDirectory(prefix="ly-graphs-") as tmp:
-        verify(args.ly.resolve(), args.et.resolve(), Path(tmp), args.flags_only)
+        verify(args.ly.resolve(), args.et.resolve(), Path(tmp), args.flags_only,
+               args.smooth.resolve() if args.smooth else None, args.core_only)

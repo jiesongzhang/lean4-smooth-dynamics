@@ -1,0 +1,1505 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+mathlib v4.36.0 (fc4f59e577feb1a4956671bc04ac18aaaf8cd842)
+lean4-ledrappier-young 71467ae9fb1c76111f6a037cc51f642bab5eacc7
+lean4-ergodic-theory ae16fa3851e3ff46b64d05e3a2639662ece39863
+lean4-smooth-dynamics (additional LY modules) 99e1b8347d9fc008fee1f16cffbc23622464620f
+RenormalisationCLT c1d64fefda04df5a24ee4cdb93ed32deb82dcb69, compact imports.
+Joint check.py LY ET --smooth SM. Mathlib and PesinBridge including dependencies prebuilt.
+Core list corresponding to --core-only. Additional Castro modules RenormalisationCLT.Pesin.RegularityReduction and RenormalisationCLT.Pesin.Defs.HigherRegularity prebuilt.
+Compiling 657 modules.
+Built ErgodicTheory.Entropy.FactorMap
+Built ErgodicTheory.Continuous.Suspension.Basic
+Built ErgodicTheory.Entropy.Conditional.CondExpEquivariant
+Built BothTimes
+Built InvariantGraphs.Entropy
+Built InvariantGraphs.Comparison
+Built ErgodicTheory.Entropy.Partition.Basic
+Built ErgodicTheory.Multifractal.LocalDimension
+Built LedrappierYoung.CompactBlock
+Built LedrappierYoung.ChartMatrix
+Built LedrappierYoung.CompactDerivative
+Built LedrappierYoung.GramFrame
+Built LedrappierYoung.LinearWindow
+Built LedrappierYoung.Likelihood
+Built LedrappierYoung.SectionCode
+Built LedrappierYoung.MarkerCost
+Built LedrappierYoung.SpectralIntervals
+Built LedrappierYoung.MeasurableBasis
+Built SlowSequence
+Built ShiftModel
+Built SmoothDynamics.DerivativeCocycle
+Built SmoothDynamics.ConeRates
+Built SmoothDynamics.ErgodicGraph
+Built SmoothDynamics.TorusShear
+Built SmoothDynamics.TwoSpeed
+Built SmoothDynamics.PesinBlocks
+Built SmoothDynamics.RiemannianVolume
+Built SmoothDynamics.WeightedPlaque
+Built SmoothDynamicsErgodic.MovingMaker
+Built TheoremBBridge.Alignment
+Built TheoremBBridge.GeneralLiftEntropy
+Built TheoremBBridge.Mass
+Built TheoremBBridge.SlopeProducts
+Built TheoremBBridge.Uniform
+Built ErgodicTheory.TwoSided.CocycleZ
+Built InvariantGraphs.ConditionalLaw
+Built TheoremBBridge.SpectrumCore
+Built TheoremBBridge.GeneralLiftDisks
+Built TheoremBBridge.ConditionalBalls
+Built ErgodicTheory.Entropy.Partition.Join
+Built TheoremBBridge.Comparison
+Built ErgodicTheory.Entropy.Conditional.Basic
+Built ErgodicTheory.Multifractal.HausdorffDimension
+Built LedrappierYoung.SpectralCuts
+Built LedrappierYoung.HyperbolicPair
+Built SmoothDynamics.HolderRemainder
+Built SmoothDynamics.RectangleMass
+Built TheoremBBridge.SlopeAngle
+Built LedrappierYoung.RiemannianChart
+Built TheoremBBridge.SlopeArc
+Built TheoremBBridge.SlopeAssembly
+Built ErgodicTheory.Entropy.Partition.PreimageInvariance
+Built InvariantGraphs.Labels
+Built ErgodicTheory.Entropy.Partition.JoinSubadditive
+Built ErgodicTheory.Entropy.Conditional.Continuity
+Built ErgodicTheory.Entropy.Conditional.Mono
+Built InvariantGraphs.MaskedKernel
+Built TheoremBBridge.GeneralLiftProjection
+Built SmoothDynamicsErgodic.ExactDimension
+Built SmoothDynamics
+Built SmoothDynamicsErgodic.LowerDimension
+Built TheoremBBridge.SlopeIndependence
+Built TheoremBBridge.SlopeMotion
+Built LedrappierYoung.MetricPatches
+Built TheoremBBridge.SpectrumMetric
+Built InvariantGraphs.Partitions
+Built TheoremBBridge.SlopeDistortion
+Built TheoremBBridge.SlopeParameter
+Built ErgodicTheory.Entropy.Conditional.Pullback
+Built ErgodicTheory.Entropy.Partition.Pullback
+Built BallComparison
+Built TheoremBBridge.FactorDimension
+Built TheoremBBridge.GeneralLiftEntire
+Built TheoremBBridge.SlopeChart
+Built TheoremBBridge.SlopeCondition
+Built TheoremBBridge.SlopeFastGap
+Built TheoremBBridge.AmbientBound
+Built LedrappierYoung.BorelAtlas
+Built LedrappierYoung.PairDerivative
+Built ErgodicTheory.Entropy.Conditional.JointPullback
+Built ErgodicTheory.Entropy.Conditional.ChainRule
+Built TheoremBBridge.AmbientRelativeFrame
+Built ErgodicTheory.Entropy.KolmogorovSinai.Basic
+Built TheoremBBridge.SlopeCoverage
+Built ProductGeometry
+Built TheoremBBridge.SlopeFrame
+Built TheoremBBridge.SlopeFastLog
+Built LedrappierYoung.InverseHolder
+Built ErgodicTheory.Entropy.KolmogorovSinai.Bounds
+Built TheoremBBridge.AmbientRelativeChord
+Built ErgodicTheory.Entropy.KolmogorovSinai.Join
+Built ErgodicTheory.Krieger.SMB.AlgoetCover
+Built TheoremBBridge.SlopeTracking
+Built ErgodicTheory.Krieger.SMB.InfoFunction
+Built ErgodicTheory.Entropy.KolmogorovSinai.Infimum
+Built ErgodicTheory.Entropy.KolmogorovSinai.System
+Built ErgodicTheory.Entropy.Ruelle.AtomCount
+Built ErgodicTheory.Entropy.Relative.Basic
+Built ErgodicTheory.Entropy.KolmogorovSinai.Mono
+Built ErgodicTheory.Krieger.SMB.Basic
+Built ErgodicTheory.Entropy.FactorEntropy
+Built LedrappierYoung.InverseEntropy
+Built ErgodicTheory.Entropy.Generator
+Built ErgodicTheory.Entropy.AbramovRokhlinPartition
+Built ErgodicTheory.Entropy.Product.FactorBound
+Built ErgodicTheory.Entropy.Conditional.BlockSubadditive
+Built ErgodicTheory.Entropy.Relative.System
+Built ErgodicTheory.Entropy.Product.Rectangle
+Built ErgodicTheory.Entropy.FactorGeneratorSaturate
+Built ErgodicTheory.Entropy.Conditional.GivenPartition
+Built ErgodicTheory.Entropy.Relative.Conjugacy
+Built ErgodicTheory.Entropy.Partition.JoinSigmaAlgebra
+Built ErgodicTheory.Entropy.AbramovRokhlinDefect
+Built ErgodicTheory.Entropy.KolmogorovSinai.Pow
+Built InvariantGraphs.Coding
+Built ErgodicTheory.Entropy.Conditional.ChainRuleSigmaAlgebra
+Built ErgodicTheory.Krieger.SMB.Sharp
+Built ErgodicTheory.Entropy.KolmogorovSinai.CondBound
+Built ErgodicTheory.Krieger.SMB.NameCovering
+Built SmoothDynamicsErgodic.Recovery
+Built ErgodicTheory.Entropy.Relative.MovingLimit
+Built ErgodicTheory.Krieger.SMB.Pointwise
+Built ErgodicTheory.Entropy.GeneratorTheorem
+Built ErgodicTheory.Entropy.Conditional.RefiningLimit
+Built SmoothDynamicsErgodic.FiltrationInfo
+Built SmoothDynamicsErgodic.Basic
+Built ErgodicTheory.Krieger.SMB.ChungMaker
+Built ErgodicTheory.Entropy.Product.Identity
+Built SmoothDynamicsErgodic.Ambiguity
+Built SmoothDynamicsErgodic.Exceptional
+Built SmoothDynamicsErgodic.RectangleRate
+Built InvariantGraphs.ConcreteEntropy
+Built ErgodicTheory.Krieger.SMB.BreimanTelescoping
+Built SmoothDynamicsErgodic.Approximate
+Built ErgodicTheory.Entropy.AbramovRokhlin
+Built SmoothDynamicsErgodic.LedrappierYoung
+Built LedrappierYoung.Blocks
+Built LedrappierYoung.MassRatio
+Built LedrappierYoung.Kraft
+Built LedrappierYoung.StableEntropy
+Built InvariantGraphs.StepTransport
+Built LedrappierYoung.TreeWeight
+Built LedrappierYoung.PaddedGrid
+Built LedrappierYoung.BlockDensity
+Built InvariantGraphs
+Built TheoremBBridge.FactorComparison
+Built PartialEntropy
+Built LedrappierYoung.Mesh
+Built PartitionBridge
+Built Information
+Built Terminal
+Built RateBridge
+Built LedrappierYoung.Slack
+Built LedrappierYoung.SlowEntropy
+Built GeometricBound
+Built LedrappierYoung.Sandwich
+Built LedrappierYoung.BallSandwich
+Built LedrappierYoung.TubeWindows
+Built LedrappierYoung.MarkerTube
+Built LedrappierYoung.VariableWindow
+Built LedrappierYoung.WindowDecay
+Built LedrappierYoung.GridCut
+Built SingleRate
+Built EntropyOrder
+Built FactorSplit
+Built TheoremB
+Built LedrappierYoung.FastPartition
+Built LedrappierYoung.Core
+Built TheoremBBridge.LocalTrace
+Built LedrappierYoung.Words
+Built TheoremBBridge.FastProjection
+Built LedrappierYoung.PastCover
+Built TheoremBBridge.WordRate
+Built ConditionalDimension
+Built LedrappierYoung.TemperedRadius
+Built LedrappierYoung.Insertion
+Built FiniteFlag
+Built LedrappierYoung.Nonuniform
+Built LedrappierYoung.AngleControl
+Built TheoremBBridge.BlockProduct
+Built LedrappierYoung.ChartRadius
+Built CenterEntropy
+Built LedrappierYoung.Distortion
+Built LedrappierYoung.CodeBound
+Built LedrappierYoung.FastFlag
+Built LedrappierYoung.BandAddition
+Built TheoremBBridge.CrossWord
+Built TheoremBBridge.Rectangles
+Built TheoremBBridge.ShiftDimension
+Built CenterFromFlag
+Built LedrappierYoung.Separation
+Built LedrappierYoung.TransverseEnvelope
+Built LedrappierYoung.TransverseGrid
+Built TheoremBBridge.CountingTransfer
+Built TheoremBRectangles
+Built LedrappierYoung.SymbolWeight
+Built LedrappierYoung.FastDimension
+Built LedrappierYoung.TransverseRecovery
+Built TheoremBBridge.CountingIncidence
+Built CenterJoint
+Built TheoremBBridge.BowenGeometry
+Built TheoremBBridge.DiagonalDimension
+Built LedrappierYoung.Forecast
+Built LedrappierYoung.TransverseChart
+Built TheoremBBridge.BowenDimension
+Built TheoremBBridge.CountingProduct
+Built TheoremBBridge.BowenPowers
+Built LedrappierYoung.Adapted
+Built CenterRectangles
+Built TheoremBBridge.BowenUniform
+Built LedrappierYoung.TransverseRank
+Built TheoremBBridge.BowenPullback
+Built TheoremBBridge.BowenWeighted
+Built TheoremBBridge.CountingDimension
+Built LedrappierYoung.HolderBound
+Built LedrappierYoung.WindowChart
+Built TheoremBBridge.BowenJointRate
+Built TheoremBBridge.CountingWindow
+Built TheoremBBridge.BowenPlaques
+Built TheoremBBridge.BowenGap
+Built LedrappierYoung.ChartCost
+Built TheoremBBridge.BowenCoordinates
+Built LedrappierYoung.WindowBound
+Built TheoremBBridge.BowenJoining
+Built LedrappierYoung.ChartCompare
+Built LedrappierYoung.TypicalMass
+Built TheoremBBridge.BowenFactor
+Built LedrappierYoung.CrossStep
+Built LedrappierYoung.Balance
+Built LedrappierYoung.GeometricFlag
+Built LedrappierYoung.LabelStep
+Built LedrappierYoung.ReturnEnvelope
+Built LedrappierYoung.LeafSections
+Built LedrappierYoung.PowerModulus
+Built LedrappierYoung.ReturnShrink
+Built TheoremBBridge.BowenProduct
+Built LedrappierYoung.ChartDecay
+Built LedrappierYoung.Branching
+Built LedrappierYoung.PastEndpoint
+Built LedrappierYoung.LevelGrowth
+Built LedrappierYoung.ChartFlag
+Built LedrappierYoung.LyapunovWeight
+Built LedrappierYoung.SectionBounds
+Built LedrappierYoung.SplitStep
+Built LedrappierYoung.SequencePicard
+Built TheoremBBridge.BowenShift
+Built LedrappierYoung.LocalLaw
+Built LedrappierYoung.AdaptiveGrid
+Built LedrappierYoung.RecurrentCode
+Built LedrappierYoung.Reset
+Built LedrappierYoung.PartialFlag
+Built LedrappierYoung.LyapunovGrowth
+Built LedrappierYoung.RateMargins
+Built LedrappierYoung.SectionCone
+Built LedrappierYoung.WeightedUpdate
+Built LedrappierYoung.RadiusGrid
+Built LedrappierYoung.SplitDerivative
+Built LedrappierYoung.CrossOrbit
+Built LedrappierYoung.LeafClearance
+Built LedrappierYoung.RecurrentPlaques
+Built LedrappierYoung.NeutralRecovery
+Built LedrappierYoung.LeafCoordinates
+Built LedrappierYoung.CompleteFlag
+Built LedrappierYoung.BackwardControl
+Built LedrappierYoung.LyapunovGrowthFrame
+Built LedrappierYoung.WeightedOrbit
+Built LedrappierYoung.ThreeCones
+Built LedrappierYoung.AdaptiveClearance
+Built LedrappierYoung.ClearAll
+Built LedrappierYoung.LevelCut
+Built LedrappierYoung.RecurrentTower
+Built LedrappierYoung.BackwardWindow
+Built LedrappierYoung.TerminalBlock
+Built LedrappierYoung.FastDistinction
+Built LedrappierYoung.SplitDistances
+Built LedrappierYoung.GraphLipschitz
+Built LedrappierYoung.MarkerGrid
+Built LedrappierYoung.LyapunovGrowthMET
+Built LedrappierYoung.NeutralWindow
+Built LedrappierYoung.ZeroPast
+Built LedrappierYoung.BackwardCharts
+Built LedrappierYoung.MovingChart
+Built LedrappierYoung.NeutralEndpoint
+Built LedrappierYoung.AtlasLoss
+Built LedrappierYoung.NearLipschitz
+Built LedrappierYoung.RecurrentFormula
+Built LedrappierYoung.ChartDerivative
+Built LedrappierYoung.Bands
+Built LedrappierYoung.ChartMidpoint
+Built LedrappierYoung.ChartOrbits
+Built LedrappierYoung.NeutralTower
+Built LedrappierYoung.LocalGeometry
+Built LedrappierYoung.FrameSelection
+Built LedrappierYoung.FrameDerivative
+Built LedrappierYoung.LyapunovNorm
+Built LedrappierYoung.ControlShift
+Built LedrappierYoung.NormedCoordinate
+Built TheoremBBridge.AmbientCone
+Built TheoremBBridge.AmbientWindow
+Built LedrappierYoung.AdaptiveFormula
+Built LedrappierYoung.TubeGraph
+Built LedrappierYoung.BlockGrowth
+Built LedrappierYoung.FrameCost
+Built LedrappierYoung.MeasurableInverse
+Built LedrappierYoung.ScaledDerivative
+Built LedrappierYoung.TrackingDelay
+Built TheoremBBridge.AmbientPatch
+Built LedrappierYoung.LyapunovGrowthShift
+Built LedrappierYoung.LyapunovFrame
+Built LedrappierYoung.BackwardFlag
+Built LedrappierYoung.FastGraph
+Built TheoremBBridge.GapControl
+Built LedrappierYoung.InverseCost
+Built LedrappierYoung.MarkerDecay
+Built LedrappierYoung.BandRates
+Built LedrappierYoung.FastDisks
+Built LedrappierYoung.LocalSections
+Built LedrappierYoung.BasisCoordinates
+Built LedrappierYoung.TubeObservation
+Built LedrappierYoung.ProjectedChords
+Built LedrappierYoung.PastRepresentative
+Built TheoremBBridge.CountingDirection
+Built LedrappierYoung.DerivativePatch
+Built LedrappierYoung.InvariantBand
+Built LedrappierYoung.ScaledFrame
+Built LedrappierYoung.DelayedControl
+Built TheoremBBridge.CountingReset
+Built LedrappierYoung.RegularSplitting
+Built LedrappierYoung.PesinCharts
+Built LedrappierYoung.RegularScale
+Built LedrappierYoung.BandCocycle
+Built LedrappierYoung.CommonBand
+Built LedrappierYoung.BoundedSplitting
+Built TheoremBBridge.CountingMarker
+Built LedrappierYoung.ChartFormula
+Built LedrappierYoung.TangentRates
+Built LedrappierYoung.SpectralGrowth
+Built LedrappierYoung.NormalBlocks
+Built TheoremBBridge.CountingObservation
+Built LedrappierYoung.DelayedFlag
+Built LedrappierYoung.NegativeGrowth
+Built LedrappierYoung.DiagonalCost
+Built LedrappierYoung.NormalizedChart
+Built TheoremBBridge.CountingVisit
+Built LedrappierYoung.SpectralCoordinates
+Built LedrappierYoung.AmbientDerivative
+Built LedrappierYoung.ReferenceCharts
+Built LedrappierYoung.ContractingFrame
+Built LedrappierYoung.AmbientRemainder
+Built TheoremBBridge.CountingTransverse
+Built LedrappierYoung.AmbientCharts
+Built LedrappierYoung.ScaleDerivative
+Built TheoremBBridge.CountingExact
+Built LedrappierYoung.AmbientEmbedding
+Built LedrappierYoung.SubexponentialFrame
+Built LedrappierYoung.ContractingBall
+Built LedrappierYoung.AmbientWindow
+Built LedrappierYoung.MetricTracking
+Built LedrappierYoung.AmbientLipschitz
+Built LedrappierYoung.ScaledAtlas
+Built LedrappierYoung.SubexponentialWindow
+Built TheoremBBridge.AmbientMass
+Built LedrappierYoung.NormalizedAtlas
+Built LedrappierYoung.FiniteObservation
+Built LedrappierYoung.FullContraction
+Built LedrappierYoung.DiskTracking
+Built LedrappierYoung.ManifoldAtlas
+Built TheoremBBridge.AmbientOverlap
+Built LedrappierYoung.PlaqueInterior
+Built LedrappierYoung.ChartConstruction
+Built LedrappierYoung.Subexponential
+Built LedrappierYoung.AtomDisk
+Built TheoremBBridge.AmbientComparison
+Built LedrappierYoung.LocalLyapunov
+Built LedrappierYoung.LocalAgreement
+Built TheoremBBridge.AmbientTests
+Built TheoremBBridge.AmbientCombine
+Built LedrappierYoung.TerminalDecay
+Built LedrappierYoung.SpectralDisks
+Built TheoremBBridge.AmbientRelativeBase
+Built LedrappierYoung.SpectralTerminal
+Built LedrappierYoung.SpectralWindows
+Built LedrappierYoung.InclusiveDisk
+Built TheoremBBridge.NeutralBlock
+Built LedrappierYoung.SpectralPast
+Built TheoremBBridge.NeutralMarker
+Built LedrappierYoung.HyperbolicFlag
+Built TheoremBBridge.AmbientGrowth
+Built TheoremBBridge.AmbientChart
+Built TheoremBBridge.NeutralDelay
+Built TheoremBBridge.NeutralControl
+Built LedrappierYoung.DiskFlag
+Built LedrappierYoung.AmbientEntropy
+Built TheoremBBridge.NeutralEntropy
+Built LedrappierYoung.SpectralFormula
+Built TheoremBBridge.NeutralCuts
+Built LedrappierYoung.AmbientFormula
+Built TheoremBBridge.NeutralDisks
+Built LedrappierYoung.DiskFormula
+Built LedrappierYoung.FastPartitionTest
+Built LedrappierYoung.SubordinateFormula
+Built LedrappierYoung.SingletonFlag
+Built LedrappierYoung.DerivativeSpectrum
+Built TheoremBBridge.SpectrumVolumeMass
+Built TheoremBBridge.AmbientPlaque
+Built LedrappierYoung.IntrinsicDimension
+Built LedrappierYoung.Nonpositive
+Built TheoremBBridge.NeutralFormula
+Built LedrappierYoung.RiemannianFormula
+Built LedrappierYoung.TangentFormula
+Built TheoremBBridge.SpectralProfile
+Built LedrappierYoung.EmptyFlag
+Built LedrappierYoung.ZeroDisk
+Built LedrappierYoung.HyperbolicMeasure
+Built TheoremBBridge.SpectrumRank
+Built LedrappierYoung.BothDirections
+Built TheoremBBridge.Spectrum
+Built LedrappierYoung.ZeroFlag
+Built LedrappierYoung.PositiveSpectrum
+Built TheoremBBridge.LeafSpectrum
+Built TheoremBBridge.TangentDirection
+Built TheoremBBridge.SpectrumVolumeChart
+Built TheoremBBridge.SpectrumCenter
+Built TheoremBBridge.SpectrumExcessAlgebra
+Built TheoremBBridge.SpectrumExcessBand
+Built TheoremBBridge.SpectrumExcessMeasure
+Built TheoremBBridge.SpectrumExcessOrbit
+Built TheoremBBridge.ProjectedProfile
+Built LedrappierYoung.NeutralFormula
+Built TheoremBBridge.AmbientGeometry
+Built TheoremBBridge.TerminalLaw
+Built TheoremBBridge.SpectrumVolumeRank
+Built TheoremBBridge.VerticalReturn
+Built TheoremBBridge.SpectrumExcessSplit
+Built TheoremBBridge.SpectrumVolumeLine
+Built TheoremBBridge.SpectralFactor
+Built TheoremBBridge.NeutralFlag
+Built TheoremBBridge.SpectrumVolumeFubini
+Built TheoremBBridge.VerticalDerivative
+Built TheoremBBridge.SpectrumExcessMidpoint
+Built TheoremBSmooth
+Built TheoremBBridge.GainIntrinsic
+Built TheoremBBridge.AmbientLower
+Built TheoremBBridge.SpectrumVolumeEntropy
+Built TheoremBBridge.SpectrumExcessTangent
+Built TheoremBBridge.VerticalAction
+Built TheoremBBridge.AmbientTerminal
+Built TheoremBExact
+Built TheoremBBridge.BaseSeen
+Built TheoremBBridge.SpectrumVolumeCenter
+Built TheoremBBridge.VerticalRates
+Built TheoremBBridge.AmbientCost
+Built TheoremBBridge.AmbientPast
+Built TheoremBBridge.AmbientSeen
+Built TheoremBBridge.FastGraph
+Built TheoremBGeneral
+Built TheoremBBridge.VerticalPlane
+Built TheoremBBridge.AmbientRank
+Built TheoremBBridge.SpectrumVolumeLines
+Built TheoremBBridge.AmbientRefinement
+Built TheoremBBridge.AmbientVolume
+Built TheoremBBridge.CenterRates
+Built TheoremBBridge.AmbientManifold
+Built TheoremBBridge.FactorSeen
+Built TheoremBBridge.SpectrumExcessRank
+Built TheoremBBridge.SlopeWindowRates
+Built TheoremBBridge.VerticalCenter
+Built TheoremBBridge.SpectrumVolumePure
+Built TheoremBBridge.ProjectionCost
+Built TheoremBBridge.AmbientHausdorff
+Built TheoremBBridge.FastEntropy
+Built TheoremBBase
+Built TheoremBBridge.VerticalZero
+Built TheoremBBridge.SpectrumExcess
+Built TheoremBBridge.SlopePast
+Built TheoremBBridge.VerticalSmooth
+Built TheoremBBridge.AmbientPointwise
+Built TheoremBBridge.SpectrumVolumeOrbit
+Built TheoremBBridge.AmbientJoint
+Built TheoremBBridge.EntropyCut
+Built CenterSmooth
+Built TheoremBBridge.SlopeTube
+Built TheoremBBridge.VerticalTube
+Built TheoremBBridge.BallComparison
+Built TheoremBBridge.VerticalBundle
+Built TheoremBBridge.SpectrumVolumeDCenter
+Built TheoremBBridge.AmbientRelativeFrequent
+Built TheoremBBridge.SlopeDerivative
+Built TheoremBBridge.AmbientRelativeTransfer
+Built TheoremBBridge.AmbientUpper
+Built TheoremBBridge.GeneralLiftLabel
+Built TheoremBBridge.EqualCut
+Built TheoremBBridge.MeasurableLift
+Built TheoremBBridge.SlopeAt
+Built TheoremBBridge.BallDilation
+Built TheoremBBridge.VerticalPast
+Built TheoremBBridge.VerticalKernel
+Built TheoremBBridge.AmbientRelativeEnvelope
+Built TheoremBBridge.SlopeBand
+Built CenterVolume
+Built TheoremBBridge.AmbientLocal
+Built TheoremBBridge.SlopeLines
+Built TheoremBBridge.ErgodicDimension
+Built TheoremBBridge.ProjectionLikelihood
+Built TheoremBBridge.GeneralLiftCut
+Built TheoremBBridge.GraphConditional
+Built TheoremBBridge.SlopeLocal
+Built TheoremBNeutral
+Built TheoremBBridge.RelativeSlope
+Built TheoremBBridge.VerticalDirectional
+Built TheoremBBridge.AmbientRelativeTest
+Built TheoremBBridge.VerticalProjective
+Built CenterOrbits
+Built TheoremBBridge.SlopeDirection
+Built TheoremBBridge.AmbientTriple
+Built TheoremBBridge.SlopeUnitSpeed
+Built TheoremBBridge.GraphLabels
+Built TheoremBBridge.GeneralLiftIntrinsic
+Built TheoremBBridge.SumCases
+Built TheoremBBridge.AmbientRelativePatch
+Built TheoremBBridge.VerticalPropagation
+Built TheoremBBridge.AmbientRelativeVolume
+Built TheoremBBridge.AmbientTripleBall
+Built TheoremBBridge.SlopeObservation
+Built TheoremBBridge.VerticalGraph
+Built TheoremBBridge.SlopeInverse
+Built TheoremBBridge.SlopeRadial
+Built TheoremBBridge.SlopeUnitMap
+Built CenterIntrinsic
+Built TheoremBBridge.GeneralLiftSubordinate
+Built MeasurableSection
+Built TheoremBBridge.AmbientRelativeCompare
+Built TheoremBBridge.AmbientPadded
+Built TheoremBBridge.SlopeWindowBounds
+Built TheoremBBridge.AmbientRelativeMass
+Built TheoremBBridge.RelativeLocalMass
+Built TheoremBBridge.VerticalConnected
+Built TheoremBBridge.SlopeArcs
+Built TheoremBBridge.VerticalInverse
+Built TheoremBBridge.VerticalVolume
+Built TheoremBBridge.AmbientRelativeGeometry
+Built TheoremBBridge.AmbientRelative
+Built TheoremBBridge.SlopeDisk
+Built TheoremBBridge.RelativeLocalOverlap
+Built ConditionalInvariance
+Built TheoremBBridge.AmbientRelativeUpper
+Built TheoremBBridge.SlopeWindowFrame
+Built TheoremBBridge.RelativeLocalSpread
+Built TheoremBBridge.SlopeArcSpeed
+Built TheoremBBridge.VerticalJet
+Built TheoremBBridge.VerticalLift
+Built TheoremBBridge.AmbientBoth
+Built TheoremBBridge.VerticalDisk
+Built TheoremBBridge.RelativeLocalRadii
+Built TheoremBBridge.LiftTransport
+Built TheoremBBridge.RelativeLocalInterpolate
+Built TheoremBBridge.SlopeRates
+Built TheoremBBridge.ArcContinue
+Built TheoremBBridge.VerticalReparam
+Built TheoremBBridge.VerticalModel
+Built TheoremBBridge.RelativeLocalCover
+Built TheoremBBridge.AmbientGain
+Built TheoremBBridge.VerticalDensity
+Built TheoremBBridge.RelativeLocalUpper
+Built TheoremBBridge.SlopeComparisons
+Built ConditionalTransport
+Built TheoremBBridge.VerticalChord
+Built TheoremBBridge.VerticalAffine
+Built TheoremBBridge.VerticalTheoremD
+Built TheoremBBridge.RelativeLocalLower
+Built TheoremBSum
+Built TheoremBBridge.VerticalPatch
+Built TheoremBBridge.SlopeOscillation
+Built TheoremBBridge.VerticalHolder
+Built TheoremBBridge.VerticalCone
+Built TheoremBBridge.VerticalCoordinates
+Built TheoremBBridge.FactorUpper
+Built TheoremBBridge.SlopeScale
+Built TheoremBBridge.VerticalSupported
+Built TheoremBBridge.VerticalCurves
+Built TheoremBBridge.VerticalTangent
+Built TheoremBBridge.VerticalNear
+Built TheoremBBridge.SlopeCanonical
+Built TheoremBRelative
+Built TheoremBBridge.VerticalGerm
+Built TheoremBBridge.VerticalProjection
+Built TheoremBBridge.VerticalImmersion
+Built TheoremBBridge.VerticalHolderLift
+Built TheoremBBridge.SlopeConstruct
+Built TheoremBBridge.VerticalFlow
+Built TheoremBBridge.VerticalAtlas
+Built TheoremBBridge.FactorBall
+Built TheoremBBridge.VerticalLocal
+Built TheoremBBridge.SlopeIntrinsic
+Built TheoremBBridge.VerticalMap
+Built TheoremBBridge.VerticalPesin
+Built TheoremBBridge.FactorLocal
+Built TheoremBBridge.VerticalPlanar
+Built TheoremBBridge.SlopeGeometry
+Built TheoremBBridge.RelativeTransfer
+Built TheoremBBridge.VerticalStrict
+Built TheoremBPointwise
+Built TheoremBBridge.VerticalOscillation
+Built TheoremBBridge.VerticalArc
+Built TheoremDIntrinsic
+Built TheoremDLines
+Built TheoremDEndpoint
+Built TheoremDRegularity
+Built TheoremDNegative
+Built TheoremDPatches
+Built TheoremBBridge.VerticalOrient
+Built TheoremBBridge.VerticalCoefficient
+Built TheoremBBridge.SlopeWindow
+Built TheoremBBridge.SlopeWindowWinner
+Built TheoremBBridge.VerticalFlat
+Built TheoremBBridge.SlopeWindowHeight
+Built TheoremBBridge.VerticalNatural
+Built TheoremBBridge.SlopeWindowCone
+Built TheoremBBridge.FlatQuotient
+Built TheoremBBridge.VerticalTypical
+Built TheoremBBridge.FlatDescent
+Built TheoremDFlat
+Built TheoremBBridge.SlopeWindowUnique
+Built TheoremBBridge.FlatLifts
+Built TheoremBBridge.VerticalVelocity
+Built TheoremBBridge.SlopeWindowBasis
+Built TheoremBBridge.ArcGerm
+Built TheoremBBridge.VerticalStrong
+Built TheoremBBridge.SlopeWindowResidual
+Built TheoremBBridge.SlopeWindowLocate
+Built TheoremBBridge.ArcStrong
+Built TheoremBBridge.SlopeWindowUpdate
+Built TheoremBBridge.VerticalTrace
+Built TheoremBBridge.SlopeWindowNormalize
+Built TheoremBBridge.SlopeWindowFixed
+Built TheoremBBridge.VerticalGeometry
+Built TheoremBBridge.SlopeWindowAssign
+Built TheoremBBridge.SlopeWindowOrder
+Built TheoremBBridge.VerticalRegular
+Built TheoremDWindow
+Built TheoremBBridge.SlopeWindowCreate
+Built TheoremBBridge.VerticalLiftedArc
+Built TheoremDCone
+Built TheoremBBridge.VerticalArcCone
+Built TheoremBBridge.VerticalGraphTrace
+Built TheoremBBridge.VerticalCenterCurves
+Built TheoremBBridge.VerticalGraphs
+Built TheoremBBridge.VerticalFamily
+Built TheoremBBridge.VerticalWindow
+Built TheoremBBridge.VerticalGerms
+Built TheoremDAutomatic
+Built TheoremBBridge.VerticalTransform
+Built TheoremDTorus
+Built TheoremBBridge.VerticalSheet
+Built TheoremBBridge.VerticalSheets
+Built TheoremBBridge.VerticalQuotient
+Built TheoremDIntegral
+'InvariantGraphs.theoremB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.theoremB_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.FactorFlag.ofFastProfiles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.FastProjection.AtCut.observed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.centeredWord_rates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.TwoSided.forget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.TwoSided.pair_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.TwoSided.dimension_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.TwoSided.Coding.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.TwoSided.at_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.theoremB_rectangles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.Center.center_exact_of_rectangles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.ShiftModel.shift_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.ShiftModel.shift_factor_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.Bowen.Bounds.of_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.Bowen.Bounds.coding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.Bowen.Bounds.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.Bowen.factor_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.FastProjection.observed_of_leaf_inclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.Bowen.Bounds.coding_of_plaques' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.TwoSided.condition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.crossWord_rates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.TwoSided.TransverseCoding.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.theoremB_counting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.Bowen.Product.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.Bowen.Product.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.Bowen.Shifts.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.Bowen.Shifts.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+TheoremBBridge.Comparison  17
+TheoremBBridge.Mass  2
+TheoremBBridge.Uniform  17
+TheoremBBridge.ConditionalBalls  4
+TheoremBBridge.FactorDimension  5
+TheoremBBridge.FactorComparison  5
+TheoremB  97
+CenterEntropy  5
+CenterFromFlag  4
+TheoremBBridge.BlockProduct  4
+TheoremBBridge.WordRate  10
+TheoremBBridge.Rectangles  5
+TheoremBBridge.FastProjection  8
+TheoremBBridge.LocalTrace  3
+TheoremBBridge.DiagonalDimension  2
+TheoremBBridge.ShiftDimension  5
+TheoremBRectangles  9
+CenterRectangles  3
+TheoremBBridge.BowenGeometry  42
+TheoremBBridge.BowenDimension  14
+TheoremBBridge.BowenUniform  16
+TheoremBBridge.BowenPlaques  7
+TheoremBBridge.CountingTransfer  7
+TheoremBBridge.CountingIncidence  22
+TheoremBBridge.CountingProduct  15
+TheoremBBridge.CountingDimension  6
+TheoremBBridge.CrossWord  3
+TheoremBBridge.BowenCoordinates  38
+TheoremBBridge.BowenFactor  43
+TheoremBBridge.BowenGap  14
+TheoremBBridge.BowenJoining  22
+TheoremBBridge.BowenJointRate  8
+TheoremBBridge.BowenPowers  7
+TheoremBBridge.BowenProduct  15
+TheoremBBridge.BowenPullback  4
+TheoremBBridge.BowenShift  14
+TheoremBBridge.BowenWeighted  31
+PASS. Audited 533 application declarations.
+'InvariantGraphs.LedrappierYoung.finite_flag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.theoremA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.theoremC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.theoremB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.theoremB_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.FactorFlag.ofGeometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.theoremD_of_slope_comparisons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.Center.center_exact_of_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.center_graph_from_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+TheoremBBridge.Comparison  17
+TheoremBBridge.Mass  2
+TheoremBBridge.Uniform  17
+TheoremBBridge.ConditionalBalls  4
+TheoremBBridge.FactorDimension  5
+TheoremBBridge.FactorComparison  5
+TheoremB  97
+CenterEntropy  5
+CenterFromFlag  4
+CenterJoint  8
+PASS. Audited 164 application declarations.
+'LedrappierYoung.TangentSpectrum.factor_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.NoZeroRate.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.RiemannianFormula.simple_of_realized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.RatesRealized.centerLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.TangentSpectrum.leafSpectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.UnstableFlag.aligned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.UnstableFlag.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.tangent_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.theoremB_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.counting_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.UnstableFlag.direction_or_atoms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.TwoSided.Counting.Direction.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.hyperbolic_exact_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.theoremB_hyperbolic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.ledrappier_young_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.ledrappier_young_two_sided_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.tangent_factors_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.theoremB_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.FastPartition.zero_of_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.FastEntropy.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.center_of_rates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.riemannian_lowerHD_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.general_lower_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.theoremB_base_hyperbolic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.theoremB_neutral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.theoremB_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.theoremB_relative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.theoremB_pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.RelativePointwise.local_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.RelativePointwise.exact_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.TangentComparison.gain_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.TangentComparison.gain_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.CenterRank.vertical_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.TwoSided.Counting.ae_dilation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.excess_bound_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.CenterRank.factor_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.TangentComparison.upper_relative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.TwoSided.Counting.relative_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.general_pointwise_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.general_ambient_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.TangentComparison.projected_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.TwoSided.Counting.projected_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+CenterSmooth  12
+TheoremBBase  9
+TheoremBBridge.Alignment  43
+TheoremBBridge.AmbientBoth  1
+TheoremBBridge.AmbientBound  10
+TheoremBBridge.AmbientChart  7
+TheoremBBridge.AmbientCombine  3
+TheoremBBridge.AmbientComparison  3
+TheoremBBridge.AmbientCone  12
+TheoremBBridge.AmbientCost  15
+TheoremBBridge.AmbientGain  9
+TheoremBBridge.AmbientGeometry  15
+TheoremBBridge.AmbientGrowth  7
+TheoremBBridge.AmbientHausdorff  5
+TheoremBBridge.AmbientJoint  3
+TheoremBBridge.AmbientLocal  10
+TheoremBBridge.AmbientLower  12
+TheoremBBridge.AmbientManifold  8
+TheoremBBridge.AmbientMass  4
+TheoremBBridge.AmbientOverlap  8
+TheoremBBridge.AmbientPadded  6
+TheoremBBridge.AmbientPast  3
+TheoremBBridge.AmbientPatch  4
+TheoremBBridge.AmbientPlaque  10
+TheoremBBridge.AmbientPointwise  10
+TheoremBBridge.AmbientRank  15
+TheoremBBridge.AmbientRefinement  17
+TheoremBBridge.AmbientRelative  2
+TheoremBBridge.AmbientRelativeBase  1
+TheoremBBridge.AmbientRelativeChord  10
+TheoremBBridge.AmbientRelativeCompare  9
+TheoremBBridge.AmbientRelativeEnvelope  9
+TheoremBBridge.AmbientRelativeFrame  11
+TheoremBBridge.AmbientRelativeFrequent  6
+TheoremBBridge.AmbientRelativeGeometry  8
+TheoremBBridge.AmbientRelativeMass  5
+TheoremBBridge.AmbientRelativePatch  8
+TheoremBBridge.AmbientRelativeTest  10
+TheoremBBridge.AmbientRelativeTransfer  1
+TheoremBBridge.AmbientRelativeUpper  5
+TheoremBBridge.AmbientRelativeVolume  4
+TheoremBBridge.AmbientSeen  8
+TheoremBBridge.AmbientTerminal  5
+TheoremBBridge.AmbientTests  7
+TheoremBBridge.AmbientTriple  5
+TheoremBBridge.AmbientTripleBall  2
+TheoremBBridge.AmbientUpper  11
+TheoremBBridge.AmbientVolume  7
+TheoremBBridge.AmbientWindow  9
+TheoremBBridge.BallComparison  9
+TheoremBBridge.BallDilation  5
+TheoremBBridge.BaseSeen  12
+TheoremBBridge.CenterRates  5
+TheoremBBridge.CountingDirection  1
+TheoremBBridge.CountingExact  2
+TheoremBBridge.CountingMarker  19
+TheoremBBridge.CountingObservation  2
+TheoremBBridge.CountingReset  5
+TheoremBBridge.CountingTransverse  2
+TheoremBBridge.CountingVisit  7
+TheoremBBridge.CountingWindow  9
+TheoremBBridge.ErgodicDimension  1
+TheoremBBridge.FactorBall  12
+TheoremBBridge.FactorLocal  8
+TheoremBBridge.FactorSeen  10
+TheoremBBridge.FactorUpper  8
+TheoremBBridge.FastEntropy  10
+TheoremBBridge.FastGraph  3
+TheoremBBridge.GainIntrinsic  24
+TheoremBBridge.GapControl  6
+TheoremBBridge.LeafSpectrum  17
+TheoremBBridge.NeutralBlock  8
+TheoremBBridge.NeutralControl  10
+TheoremBBridge.NeutralCuts  25
+TheoremBBridge.NeutralDelay  4
+TheoremBBridge.NeutralDisks  8
+TheoremBBridge.NeutralEntropy  8
+TheoremBBridge.NeutralFlag  12
+TheoremBBridge.NeutralFormula  9
+TheoremBBridge.NeutralMarker  13
+TheoremBBridge.ProjectedProfile  4
+TheoremBBridge.ProjectionCost  8
+TheoremBBridge.ProjectionLikelihood  9
+TheoremBBridge.RelativeLocalCover  1
+TheoremBBridge.RelativeLocalInterpolate  8
+TheoremBBridge.RelativeLocalLower  1
+TheoremBBridge.RelativeLocalMass  5
+TheoremBBridge.RelativeLocalOverlap  1
+TheoremBBridge.RelativeLocalRadii  4
+TheoremBBridge.RelativeLocalSpread  4
+TheoremBBridge.RelativeLocalUpper  4
+TheoremBBridge.RelativeSlope  8
+TheoremBBridge.RelativeTransfer  2
+TheoremBBridge.SpectralFactor  17
+TheoremBBridge.SpectralProfile  28
+TheoremBBridge.Spectrum  15
+TheoremBBridge.SpectrumCenter  20
+TheoremBBridge.SpectrumCore  9
+TheoremBBridge.SpectrumExcess  9
+TheoremBBridge.SpectrumExcessAlgebra  4
+TheoremBBridge.SpectrumExcessBand  8
+TheoremBBridge.SpectrumExcessMeasure  1
+TheoremBBridge.SpectrumExcessMidpoint  9
+TheoremBBridge.SpectrumExcessOrbit  9
+TheoremBBridge.SpectrumExcessRank  9
+TheoremBBridge.SpectrumExcessSplit  12
+TheoremBBridge.SpectrumExcessTangent  14
+TheoremBBridge.SpectrumMetric  9
+TheoremBBridge.SpectrumRank  22
+TheoremBBridge.SumCases  9
+TheoremBBridge.TangentDirection  15
+TheoremBBridge.TerminalLaw  16
+TheoremBBridge.VerticalZero  8
+TheoremBExact  11
+TheoremBGeneral  9
+TheoremBNeutral  10
+TheoremBPointwise  8
+TheoremBRelative  9
+TheoremBSmooth  11
+TheoremBSum  8
+PASS. Audited 1046 application declarations.
+'LedrappierYoung.center_base_of_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.center_base_of_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.center_data_of_orbits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.center_of_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.theoremD_of_compatible_orbits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.FastEntropy.step_at_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.equal_cut_entropies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.comparison_of_section' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.common_measurable_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.measurable_graph_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.conditional_invariance_of_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.factor_bijective_fast_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.exists_fast_refinement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.compare_subordinate_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.intrinsic_cut_of_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.conditional_invariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.CenterResult.intrinsic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.StrongArc.LineFrame.ae_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.Vertical.LineFibers.diffeo_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.Vertical.ProjectiveModel.center_result_holder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LedrappierYoung.Vertical.ProjectiveModel.theoremD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.Vertical.ProjectiveModel.theoremD_negative_endpoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LedrappierYoung.Vertical.ProjectiveModel.theoremD_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.Vertical.ProjectiveModel.theoremD_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.Vertical.ProjectiveModel.theoremD_of_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.Vertical.ProjectiveModel.theoremD_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.Vertical.ProjectiveModel.theoremD_local_endpoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LedrappierYoung.Vertical.ProjectiveModel.theoremD_local_negative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LedrappierYoung.Vertical.ProjectiveModel.theoremD_local_negative_endpoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LedrappierYoung.Vertical.supported_patch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.conditional_invariance_of_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.transport_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.Vertical.ProjectiveModel.theoremD_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.Vertical.ProjectiveModel.theoremD_flat_negative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LedrappierYoung.Vertical.ProjectiveBundle.connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.Vertical.FlatLift.local_patches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.StrongArc.arc_continue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.Vertical.IntegralArcs.included' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.Vertical.IntegralArcs.inverse_germ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.Vertical.FlatQuotient.surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.Vertical.FlatQuotient.descends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.Vertical.FlatQuotient.regular_descended' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.Vertical.FlatQuotient.lifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.Vertical.HasGraphDisks.immersed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.Vertical.HasSheets.disks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.Vertical.DiskContraction.ae_contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.Vertical.ProjectiveModel.theoremD_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.Vertical.ProjectiveModel.theoremD_relabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.Vertical.ProjectiveModel.theoremD_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.Vertical.ProjectiveModel.theoremD_graph_window' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LedrappierYoung.Vertical.ProjectiveModel.theoremD_automatic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.Vertical.ProjectiveModel.theoremD_automatic_immersed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LedrappierYoung.Vertical.ProjectiveModel.theoremD_near_product' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LedrappierYoung.Vertical.ProjectiveModel.theoremD_lattice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.Vertical.ProjectiveModel.theoremD_sheets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.Vertical.ProjectiveModel.theoremD_near_product_sheets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LedrappierYoung.Vertical.ProjectiveModel.theoremD_lattice_sheets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LedrappierYoung.Vertical.ProjectiveModel.theoremD_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+CenterIntrinsic  8
+CenterOrbits  11
+CenterVolume  10
+ConditionalInvariance  11
+ConditionalTransport  8
+MeasurableSection  8
+TheoremBBridge.ArcContinue  2
+TheoremBBridge.ArcGerm  32
+TheoremBBridge.ArcStrong  10
+TheoremBBridge.EntropyCut  5
+TheoremBBridge.EqualCut  12
+TheoremBBridge.FlatDescent  12
+TheoremBBridge.FlatLifts  8
+TheoremBBridge.FlatQuotient  30
+TheoremBBridge.GeneralLiftCut  1
+TheoremBBridge.GeneralLiftDisks  9
+TheoremBBridge.GeneralLiftEntire  8
+TheoremBBridge.GeneralLiftEntropy  5
+TheoremBBridge.GeneralLiftIntrinsic  9
+TheoremBBridge.GeneralLiftLabel  3
+TheoremBBridge.GeneralLiftProjection  9
+TheoremBBridge.GeneralLiftSubordinate  1
+TheoremBBridge.GraphConditional  1
+TheoremBBridge.GraphLabels  3
+TheoremBBridge.LiftTransport  1
+TheoremBBridge.MeasurableLift  1
+TheoremBBridge.SlopeAngle  37
+TheoremBBridge.SlopeArc  48
+TheoremBBridge.SlopeArcSpeed  20
+TheoremBBridge.SlopeArcs  35
+TheoremBBridge.SlopeAssembly  5
+TheoremBBridge.SlopeAt  3
+TheoremBBridge.SlopeBand  9
+TheoremBBridge.SlopeCanonical  11
+TheoremBBridge.SlopeChart  43
+TheoremBBridge.SlopeComparisons  8
+TheoremBBridge.SlopeCondition  3
+TheoremBBridge.SlopeConstruct  17
+TheoremBBridge.SlopeCoverage  16
+TheoremBBridge.SlopeDerivative  43
+TheoremBBridge.SlopeDirection  17
+TheoremBBridge.SlopeDisk  9
+TheoremBBridge.SlopeDistortion  16
+TheoremBBridge.SlopeFastGap  36
+TheoremBBridge.SlopeFastLog  10
+TheoremBBridge.SlopeFrame  6
+TheoremBBridge.SlopeGeometry  8
+TheoremBBridge.SlopeIndependence  24
+TheoremBBridge.SlopeIntrinsic  8
+TheoremBBridge.SlopeInverse  8
+TheoremBBridge.SlopeLines  59
+TheoremBBridge.SlopeLocal  2
+TheoremBBridge.SlopeMotion  45
+TheoremBBridge.SlopeObservation  16
+TheoremBBridge.SlopeOscillation  8
+TheoremBBridge.SlopeParameter  32
+TheoremBBridge.SlopePast  13
+TheoremBBridge.SlopeProducts  96
+TheoremBBridge.SlopeRadial  9
+TheoremBBridge.SlopeRates  13
+TheoremBBridge.SlopeScale  7
+TheoremBBridge.SlopeTracking  37
+TheoremBBridge.SlopeTube  3
+TheoremBBridge.SlopeUnitMap  17
+TheoremBBridge.SlopeUnitSpeed  30
+TheoremBBridge.SlopeWindow  11
+TheoremBBridge.SlopeWindowAssign  9
+TheoremBBridge.SlopeWindowBasis  6
+TheoremBBridge.SlopeWindowBounds  8
+TheoremBBridge.SlopeWindowCone  27
+TheoremBBridge.SlopeWindowCreate  14
+TheoremBBridge.SlopeWindowFixed  2
+TheoremBBridge.SlopeWindowFrame  10
+TheoremBBridge.SlopeWindowHeight  8
+TheoremBBridge.SlopeWindowLocate  12
+TheoremBBridge.SlopeWindowNormalize  9
+TheoremBBridge.SlopeWindowOrder  10
+TheoremBBridge.SlopeWindowRates  20
+TheoremBBridge.SlopeWindowResidual  7
+TheoremBBridge.SlopeWindowUnique  7
+TheoremBBridge.SlopeWindowUpdate  7
+TheoremBBridge.SlopeWindowWinner  1
+TheoremBBridge.SpectrumVolumeCenter  11
+TheoremBBridge.SpectrumVolumeChart  14
+TheoremBBridge.SpectrumVolumeDCenter  10
+TheoremBBridge.SpectrumVolumeEntropy  12
+TheoremBBridge.SpectrumVolumeFubini  10
+TheoremBBridge.SpectrumVolumeLine  34
+TheoremBBridge.SpectrumVolumeLines  16
+TheoremBBridge.SpectrumVolumeMass  3
+TheoremBBridge.SpectrumVolumeOrbit  33
+TheoremBBridge.SpectrumVolumePure  12
+TheoremBBridge.SpectrumVolumeRank  13
+TheoremBBridge.VerticalAction  23
+TheoremBBridge.VerticalAffine  36
+TheoremBBridge.VerticalArc  8
+TheoremBBridge.VerticalArcCone  11
+TheoremBBridge.VerticalAtlas  30
+TheoremBBridge.VerticalBundle  16
+TheoremBBridge.VerticalCenter  26
+TheoremBBridge.VerticalCenterCurves  15
+TheoremBBridge.VerticalChord  14
+TheoremBBridge.VerticalCoefficient  15
+TheoremBBridge.VerticalCone  38
+TheoremBBridge.VerticalConnected  9
+TheoremBBridge.VerticalCoordinates  27
+TheoremBBridge.VerticalCurves  50
+TheoremBBridge.VerticalDensity  9
+TheoremBBridge.VerticalDerivative  15
+TheoremBBridge.VerticalDirectional  19
+TheoremBBridge.VerticalDisk  10
+TheoremBBridge.VerticalFamily  32
+TheoremBBridge.VerticalFlat  40
+TheoremBBridge.VerticalFlow  19
+TheoremBBridge.VerticalGeometry  12
+TheoremBBridge.VerticalGerm  31
+TheoremBBridge.VerticalGerms  27
+TheoremBBridge.VerticalGraph  18
+TheoremBBridge.VerticalGraphTrace  10
+TheoremBBridge.VerticalGraphs  25
+TheoremBBridge.VerticalHolder  23
+TheoremBBridge.VerticalHolderLift  11
+TheoremBBridge.VerticalImmersion  11
+TheoremBBridge.VerticalInverse  5
+TheoremBBridge.VerticalJet  7
+TheoremBBridge.VerticalKernel  9
+TheoremBBridge.VerticalLift  15
+TheoremBBridge.VerticalLiftedArc  12
+TheoremBBridge.VerticalLocal  16
+TheoremBBridge.VerticalMap  11
+TheoremBBridge.VerticalModel  30
+TheoremBBridge.VerticalNatural  9
+TheoremBBridge.VerticalNear  9
+TheoremBBridge.VerticalOrient  18
+TheoremBBridge.VerticalOscillation  8
+TheoremBBridge.VerticalPast  13
+TheoremBBridge.VerticalPatch  46
+TheoremBBridge.VerticalPesin  16
+TheoremBBridge.VerticalPlanar  23
+TheoremBBridge.VerticalPlane  15
+TheoremBBridge.VerticalProjection  1
+TheoremBBridge.VerticalProjective  27
+TheoremBBridge.VerticalPropagation  11
+TheoremBBridge.VerticalQuotient  14
+TheoremBBridge.VerticalRates  18
+TheoremBBridge.VerticalRegular  13
+TheoremBBridge.VerticalReparam  1
+TheoremBBridge.VerticalReturn  11
+TheoremBBridge.VerticalSheet  40
+TheoremBBridge.VerticalSheets  13
+TheoremBBridge.VerticalSmooth  14
+TheoremBBridge.VerticalStrict  9
+TheoremBBridge.VerticalStrong  11
+TheoremBBridge.VerticalSupported  9
+TheoremBBridge.VerticalTangent  19
+TheoremBBridge.VerticalTheoremD  10
+TheoremBBridge.VerticalTrace  11
+TheoremBBridge.VerticalTransform  6
+TheoremBBridge.VerticalTube  3
+TheoremBBridge.VerticalTypical  10
+TheoremBBridge.VerticalVelocity  17
+TheoremBBridge.VerticalVolume  10
+TheoremBBridge.VerticalWindow  17
+TheoremDAutomatic  9
+TheoremDCone  9
+TheoremDEndpoint  11
+TheoremDFlat  9
+TheoremDIntegral  12
+TheoremDIntrinsic  12
+TheoremDLines  8
+TheoremDNegative  10
+TheoremDPatches  11
+TheoremDRegularity  8
+TheoremDTorus  14
+TheoremDWindow  22
+PASS. Audited 2703 application declarations.
+replaying TheoremBBridge.ConditionalBalls
+replaying TheoremBBridge.Comparison
+replaying TheoremBBridge.Uniform
+replaying TheoremBBridge.Mass
+replaying TheoremBBridge.FactorDimension
+replaying CenterEntropy
+replaying TheoremBBridge.FactorComparison
+replaying TheoremB
+replaying TheoremBBridge.BlockProduct
+replaying TheoremBBridge.WordRate
+replaying CenterFromFlag
+replaying TheoremBBridge.Rectangles
+replaying TheoremBBridge.FastProjection
+replaying TheoremBBridge.LocalTrace
+replaying TheoremBBridge.ShiftDimension
+replaying TheoremBBridge.DiagonalDimension
+replaying TheoremBRectangles
+replaying TheoremBBridge.BowenGeometry
+replaying CenterRectangles
+replaying TheoremBBridge.BowenDimension
+replaying TheoremBBridge.BowenUniform
+replaying TheoremBBridge.CountingTransfer
+replaying TheoremBBridge.BowenPlaques
+replaying TheoremBBridge.CountingProduct
+replaying TheoremBBridge.CountingIncidence
+replaying TheoremBBridge.CountingDimension
+replaying TheoremBBridge.CrossWord
+replaying TheoremBBridge.BowenGap
+replaying TheoremBBridge.BowenCoordinates
+replaying TheoremBBridge.BowenFactor
+replaying TheoremBBridge.BowenJoining
+replaying TheoremBBridge.BowenPowers
+replaying TheoremBBridge.BowenJointRate
+replaying TheoremBBridge.BowenProduct
+replaying TheoremBBridge.BowenPullback
+replaying TheoremBBridge.BowenShift
+replaying TheoremBBridge.BowenWeighted
+replaying CenterJoint
+replaying CenterSmooth
+replaying TheoremBBase
+replaying TheoremBBridge.Alignment
+replaying TheoremBBridge.AmbientBoth
+replaying TheoremBBridge.AmbientBound
+replaying TheoremBBridge.AmbientCombine
+replaying TheoremBBridge.AmbientChart
+replaying TheoremBBridge.AmbientComparison
+replaying TheoremBBridge.AmbientCone
+replaying TheoremBBridge.AmbientCost
+replaying TheoremBBridge.AmbientGeometry
+replaying TheoremBBridge.AmbientGain
+replaying TheoremBBridge.AmbientGrowth
+replaying TheoremBBridge.AmbientLocal
+replaying TheoremBBridge.AmbientHausdorff
+replaying TheoremBBridge.AmbientJoint
+replaying TheoremBBridge.AmbientLower
+replaying TheoremBBridge.AmbientOverlap
+replaying TheoremBBridge.AmbientManifold
+replaying TheoremBBridge.AmbientMass
+replaying TheoremBBridge.AmbientPadded
+replaying TheoremBBridge.AmbientPast
+replaying TheoremBBridge.AmbientPatch
+replaying TheoremBBridge.AmbientPointwise
+replaying TheoremBBridge.AmbientPlaque
+replaying TheoremBBridge.AmbientRefinement
+replaying TheoremBBridge.AmbientRank
+replaying TheoremBBridge.AmbientRelative
+replaying TheoremBBridge.AmbientRelativeBase
+replaying TheoremBBridge.AmbientRelativeChord
+replaying TheoremBBridge.AmbientRelativeCompare
+replaying TheoremBBridge.AmbientRelativeEnvelope
+replaying TheoremBBridge.AmbientRelativeFrame
+replaying TheoremBBridge.AmbientRelativeFrequent
+replaying TheoremBBridge.AmbientRelativeGeometry
+replaying TheoremBBridge.AmbientRelativeMass
+replaying TheoremBBridge.AmbientRelativePatch
+replaying TheoremBBridge.AmbientRelativeTest
+replaying TheoremBBridge.AmbientRelativeTransfer
+replaying TheoremBBridge.AmbientRelativeUpper
+replaying TheoremBBridge.AmbientRelativeVolume
+replaying TheoremBBridge.AmbientTerminal
+replaying TheoremBBridge.AmbientSeen
+replaying TheoremBBridge.AmbientTests
+replaying TheoremBBridge.AmbientTriple
+replaying TheoremBBridge.AmbientTripleBall
+replaying TheoremBBridge.AmbientVolume
+replaying TheoremBBridge.AmbientUpper
+replaying TheoremBBridge.AmbientWindow
+replaying TheoremBBridge.BallComparison
+replaying TheoremBBridge.BallDilation
+replaying TheoremBBridge.BaseSeen
+replaying TheoremBBridge.CenterRates
+replaying TheoremBBridge.CountingDirection
+replaying TheoremBBridge.CountingExact
+replaying TheoremBBridge.CountingMarker
+replaying TheoremBBridge.CountingObservation
+replaying TheoremBBridge.CountingReset
+replaying TheoremBBridge.CountingTransverse
+replaying TheoremBBridge.CountingVisit
+replaying TheoremBBridge.CountingWindow
+replaying TheoremBBridge.ErgodicDimension
+replaying TheoremBBridge.FactorBall
+replaying TheoremBBridge.FactorLocal
+replaying TheoremBBridge.FactorSeen
+replaying TheoremBBridge.FactorUpper
+replaying TheoremBBridge.FastEntropy
+replaying TheoremBBridge.FastGraph
+replaying TheoremBBridge.GainIntrinsic
+replaying TheoremBBridge.GapControl
+replaying TheoremBBridge.LeafSpectrum
+replaying TheoremBBridge.NeutralCuts
+replaying TheoremBBridge.NeutralBlock
+replaying TheoremBBridge.NeutralControl
+replaying TheoremBBridge.NeutralDelay
+replaying TheoremBBridge.NeutralDisks
+replaying TheoremBBridge.NeutralEntropy
+replaying TheoremBBridge.NeutralFlag
+replaying TheoremBBridge.NeutralFormula
+replaying TheoremBBridge.ProjectedProfile
+replaying TheoremBBridge.ProjectionCost
+replaying TheoremBBridge.NeutralMarker
+replaying TheoremBBridge.ProjectionLikelihood
+replaying TheoremBBridge.RelativeLocalCover
+replaying TheoremBBridge.RelativeLocalLower
+replaying TheoremBBridge.RelativeLocalInterpolate
+replaying TheoremBBridge.RelativeLocalMass
+replaying TheoremBBridge.RelativeLocalOverlap
+replaying TheoremBBridge.RelativeLocalRadii
+replaying TheoremBBridge.RelativeLocalSpread
+replaying TheoremBBridge.RelativeSlope
+replaying TheoremBBridge.RelativeLocalUpper
+replaying TheoremBBridge.SpectralFactor
+replaying TheoremBBridge.RelativeTransfer
+replaying TheoremBBridge.SpectralProfile
+replaying TheoremBBridge.Spectrum
+replaying TheoremBBridge.SpectrumCenter
+replaying TheoremBBridge.SpectrumCore
+replaying TheoremBBridge.SpectrumExcess
+replaying TheoremBBridge.SpectrumExcessAlgebra
+replaying TheoremBBridge.SpectrumExcessBand
+replaying TheoremBBridge.SpectrumExcessMeasure
+replaying TheoremBBridge.SpectrumExcessMidpoint
+replaying TheoremBBridge.SpectrumExcessOrbit
+replaying TheoremBBridge.SpectrumExcessRank
+replaying TheoremBBridge.SpectrumExcessSplit
+replaying TheoremBBridge.SpectrumExcessTangent
+replaying TheoremBBridge.SpectrumMetric
+replaying TheoremBBridge.SpectrumRank
+replaying TheoremBBridge.SumCases
+replaying TheoremBBridge.TangentDirection
+replaying TheoremBBridge.TerminalLaw
+replaying TheoremBBridge.VerticalZero
+replaying TheoremBExact
+replaying TheoremBNeutral
+replaying TheoremBGeneral
+replaying TheoremBPointwise
+replaying TheoremBRelative
+replaying TheoremBSmooth
+replaying TheoremBSum
+replaying CenterOrbits
+replaying CenterIntrinsic
+replaying ConditionalInvariance
+replaying CenterVolume
+replaying MeasurableSection
+replaying ConditionalTransport
+replaying TheoremBBridge.ArcGerm
+replaying TheoremBBridge.ArcContinue
+replaying TheoremBBridge.EntropyCut
+replaying TheoremBBridge.ArcStrong
+replaying TheoremBBridge.FlatDescent
+replaying TheoremBBridge.EqualCut
+replaying TheoremBBridge.FlatLifts
+replaying TheoremBBridge.FlatQuotient
+replaying TheoremBBridge.GeneralLiftCut
+replaying TheoremBBridge.GeneralLiftDisks
+replaying TheoremBBridge.GeneralLiftEntire
+replaying TheoremBBridge.GeneralLiftEntropy
+replaying TheoremBBridge.GeneralLiftIntrinsic
+replaying TheoremBBridge.GeneralLiftLabel
+replaying TheoremBBridge.GeneralLiftProjection
+replaying TheoremBBridge.GeneralLiftSubordinate
+replaying TheoremBBridge.GraphConditional
+replaying TheoremBBridge.GraphLabels
+replaying TheoremBBridge.LiftTransport
+replaying TheoremBBridge.MeasurableLift
+replaying TheoremBBridge.SlopeAngle
+replaying TheoremBBridge.SlopeArc
+replaying TheoremBBridge.SlopeArcSpeed
+replaying TheoremBBridge.SlopeAssembly
+replaying TheoremBBridge.SlopeAt
+replaying TheoremBBridge.SlopeArcs
+replaying TheoremBBridge.SlopeBand
+replaying TheoremBBridge.SlopeCanonical
+replaying TheoremBBridge.SlopeComparisons
+replaying TheoremBBridge.SlopeChart
+replaying TheoremBBridge.SlopeCondition
+replaying TheoremBBridge.SlopeConstruct
+replaying TheoremBBridge.SlopeCoverage
+replaying TheoremBBridge.SlopeDerivative
+replaying TheoremBBridge.SlopeDirection
+replaying TheoremBBridge.SlopeDisk
+replaying TheoremBBridge.SlopeDistortion
+replaying TheoremBBridge.SlopeFastGap
+replaying TheoremBBridge.SlopeFastLog
+replaying TheoremBBridge.SlopeFrame
+replaying TheoremBBridge.SlopeGeometry
+replaying TheoremBBridge.SlopeIndependence
+replaying TheoremBBridge.SlopeIntrinsic
+replaying TheoremBBridge.SlopeInverse
+replaying TheoremBBridge.SlopeLocal
+replaying TheoremBBridge.SlopeLines
+replaying TheoremBBridge.SlopeMotion
+replaying TheoremBBridge.SlopeObservation
+replaying TheoremBBridge.SlopeOscillation
+replaying TheoremBBridge.SlopeParameter
+replaying TheoremBBridge.SlopePast
+replaying TheoremBBridge.SlopeProducts
+replaying TheoremBBridge.SlopeRadial
+replaying TheoremBBridge.SlopeScale
+replaying TheoremBBridge.SlopeTracking
+replaying TheoremBBridge.SlopeRates
+replaying TheoremBBridge.SlopeTube
+replaying TheoremBBridge.SlopeUnitMap
+replaying TheoremBBridge.SlopeUnitSpeed
+replaying TheoremBBridge.SlopeWindow
+replaying TheoremBBridge.SlopeWindowAssign
+replaying TheoremBBridge.SlopeWindowCone
+replaying TheoremBBridge.SlopeWindowBounds
+replaying TheoremBBridge.SlopeWindowBasis
+replaying TheoremBBridge.SlopeWindowCreate
+replaying TheoremBBridge.SlopeWindowFixed
+replaying TheoremBBridge.SlopeWindowHeight
+replaying TheoremBBridge.SlopeWindowFrame
+replaying TheoremBBridge.SlopeWindowLocate
+replaying TheoremBBridge.SlopeWindowOrder
+replaying TheoremBBridge.SlopeWindowNormalize
+replaying TheoremBBridge.SlopeWindowRates
+replaying TheoremBBridge.SlopeWindowResidual
+replaying TheoremBBridge.SlopeWindowUpdate
+replaying TheoremBBridge.SlopeWindowWinner
+replaying TheoremBBridge.SlopeWindowUnique
+replaying TheoremBBridge.SpectrumVolumeCenter
+replaying TheoremBBridge.SpectrumVolumeChart
+replaying TheoremBBridge.SpectrumVolumeDCenter
+replaying TheoremBBridge.SpectrumVolumeEntropy
+replaying TheoremBBridge.SpectrumVolumeFubini
+replaying TheoremBBridge.SpectrumVolumeLine
+replaying TheoremBBridge.SpectrumVolumeLines
+replaying TheoremBBridge.SpectrumVolumeOrbit
+replaying TheoremBBridge.SpectrumVolumeMass
+replaying TheoremBBridge.SpectrumVolumePure
+replaying TheoremBBridge.SpectrumVolumeRank
+replaying TheoremBBridge.VerticalAction
+replaying TheoremBBridge.VerticalAffine
+replaying TheoremBBridge.VerticalArc
+replaying TheoremBBridge.VerticalArcCone
+replaying TheoremBBridge.VerticalBundle
+replaying TheoremBBridge.VerticalAtlas
+replaying TheoremBBridge.VerticalCenter
+replaying TheoremBBridge.VerticalCenterCurves
+replaying TheoremBBridge.VerticalCoefficient
+replaying TheoremBBridge.VerticalChord
+replaying TheoremBBridge.VerticalCone
+replaying TheoremBBridge.VerticalConnected
+replaying TheoremBBridge.VerticalCurves
+replaying TheoremBBridge.VerticalCoordinates
+replaying TheoremBBridge.VerticalDensity
+replaying TheoremBBridge.VerticalDirectional
+replaying TheoremBBridge.VerticalDerivative
+replaying TheoremBBridge.VerticalDisk
+replaying TheoremBBridge.VerticalFamily
+replaying TheoremBBridge.VerticalFlow
+replaying TheoremBBridge.VerticalFlat
+replaying TheoremBBridge.VerticalGeometry
+replaying TheoremBBridge.VerticalGerm
+replaying TheoremBBridge.VerticalGerms
+replaying TheoremBBridge.VerticalGraphTrace
+replaying TheoremBBridge.VerticalGraph
+replaying TheoremBBridge.VerticalGraphs
+replaying TheoremBBridge.VerticalImmersion
+replaying TheoremBBridge.VerticalHolderLift
+replaying TheoremBBridge.VerticalHolder
+replaying TheoremBBridge.VerticalInverse
+replaying TheoremBBridge.VerticalJet
+replaying TheoremBBridge.VerticalLift
+replaying TheoremBBridge.VerticalLiftedArc
+replaying TheoremBBridge.VerticalKernel
+replaying TheoremBBridge.VerticalLocal
+replaying TheoremBBridge.VerticalMap
+replaying TheoremBBridge.VerticalNatural
+replaying TheoremBBridge.VerticalModel
+replaying TheoremBBridge.VerticalNear
+replaying TheoremBBridge.VerticalOrient
+replaying TheoremBBridge.VerticalPast
+replaying TheoremBBridge.VerticalOscillation
+replaying TheoremBBridge.VerticalPatch
+replaying TheoremBBridge.VerticalPesin
+replaying TheoremBBridge.VerticalPlane
+replaying TheoremBBridge.VerticalPlanar
+replaying TheoremBBridge.VerticalProjection
+replaying TheoremBBridge.VerticalProjective
+replaying TheoremBBridge.VerticalPropagation
+replaying TheoremBBridge.VerticalQuotient
+replaying TheoremBBridge.VerticalRates
+replaying TheoremBBridge.VerticalRegular
+replaying TheoremBBridge.VerticalReparam
+replaying TheoremBBridge.VerticalReturn
+replaying TheoremBBridge.VerticalSheet
+replaying TheoremBBridge.VerticalSheets
+replaying TheoremBBridge.VerticalSmooth
+replaying TheoremBBridge.VerticalStrict
+replaying TheoremBBridge.VerticalStrong
+replaying TheoremBBridge.VerticalSupported
+replaying TheoremBBridge.VerticalTangent
+replaying TheoremBBridge.VerticalTheoremD
+replaying TheoremBBridge.VerticalTrace
+replaying TheoremBBridge.VerticalTube
+replaying TheoremBBridge.VerticalTransform
+replaying TheoremBBridge.VerticalTypical
+replaying TheoremBBridge.VerticalVelocity
+replaying TheoremBBridge.VerticalWindow
+replaying TheoremBBridge.VerticalVolume
+replaying TheoremDAutomatic
+replaying TheoremDCone
+replaying TheoremDEndpoint
+replaying TheoremDFlat
+replaying TheoremDIntegral
+replaying TheoremDLines
+replaying TheoremDIntrinsic
+replaying TheoremDNegative
+replaying TheoremDPatches
+replaying TheoremDWindow
+replaying TheoremDRegularity
+replaying TheoremDTorus
+PASS. Replayed 333 application modules.

@@ -1,0 +1,123 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+mathlib v4.36.0 (fc4f59e577feb1a4956671bc04ac18aaaf8cd842)
+lean4-ledrappier-young 71467ae9fb1c76111f6a037cc51f642bab5eacc7
+lean4-ergodic-theory ae16fa3851e3ff46b64d05e3a2639662ece39863
+lean4-smooth-dynamics (additional LY modules) 99e1b8347d9fc008fee1f16cffbc23622464620f
+RenormalisationCLT c1d64fefda04df5a24ee4cdb93ed32deb82dcb69, compact imports.
+Supplementary pass after the joint core checkpoint. Prebuilt dependencies and core applications.
+All supplementary objects built in a fresh output tree with lean -DwarningAsError=true.
+Ran test/Supplement.lean and leanchecker -v for each supplementary module.
+
+Modules 28
+Excluded []
+Compiling 28 supplementary application modules against the core build.
+Built TheoremBBridge.LiftedStrongArc
+Built TheoremBBridge.ArcQuotient
+Built TheoremBBridge.ArcWindow
+Built TheoremBBridge.VerticalTangency
+Built TheoremBBridge.VerticalBaseSurface
+Built TheoremBBridge.VerticalSurfaces
+Built TheoremBBridge.ArcPair
+Built TheoremBBridge.ArcReverse
+Built TheoremBBridge.SlopeUnstableFixed
+Built TheoremBBridge.SlopeUnstableOrbit
+Built TheoremBBridge.SlopeUnstableLimit
+Built TheoremBBridge.SlopeUnstableTangent
+Built TheoremBBridge.SlopeUnstableGraph
+Built TheoremBBridge.SlopeUnstableSmooth
+Built TheoremBBridge.SlopeUnstableModel
+Built TheoremBBridge.SlopeUnstableField
+Built TheoremBBridge.SlopeUnstableLift
+Built TheoremBBridge.SlopeUnstableData
+Built TheoremBBridge.SlopeUnstableTangentLine
+Built TheoremBBridge.SlopeUnstableLength
+Built TheoremBBridge.SlopeUnstableBack
+Built TheoremBBridge.SlopeUnstableArc
+Built TheoremBBridge.SlopeUnstableTorus
+Built TheoremDPerturbation
+Built TheoremBBridge.ArcAngle
+Built TheoremBBridge.ArcLog
+Built TheoremBBridge.ArcOscCompare
+Built TheoremDAngle
+'LedrappierYoung.Vertical.FlatQuotient.radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.Vertical.FlatQuotient.projected_arcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.Vertical.FlatQuotient.strong_graphs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.Vertical.HasBaseSurfaces.sheets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.Vertical.ProjectiveModel.reverse_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.Vertical.ProjectiveModel.theoremD_lattice_surfaces' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LedrappierYoung.Vertical.ProjectiveModel.twin_arcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.Vertical.ProjectiveModel.theoremD_perturbation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LedrappierYoung.Vertical.chordAngle_eq_arccos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.Vertical.observed_eq_arccos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.Vertical.chordAngle_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.Vertical.log_comparable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.Vertical.compare_osc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.Vertical.arcAngleOsc_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.Vertical.ProjectiveModel.PositiveConclusion.angle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LedrappierYoung.Vertical.ProjectiveModel.NegativeConclusion.angle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+TheoremBBridge.ArcAngle  14
+TheoremBBridge.ArcLog  1
+TheoremBBridge.ArcOscCompare  1
+TheoremBBridge.ArcPair  14
+TheoremBBridge.ArcQuotient  13
+TheoremBBridge.ArcReverse  23
+TheoremBBridge.ArcWindow  8
+TheoremBBridge.LiftedStrongArc  31
+TheoremBBridge.SlopeUnstableArc  9
+TheoremBBridge.SlopeUnstableBack  2
+TheoremBBridge.SlopeUnstableData  9
+TheoremBBridge.SlopeUnstableField  3
+TheoremBBridge.SlopeUnstableFixed  32
+TheoremBBridge.SlopeUnstableGraph  18
+TheoremBBridge.SlopeUnstableLength  4
+TheoremBBridge.SlopeUnstableLift  11
+TheoremBBridge.SlopeUnstableLimit  4
+TheoremBBridge.SlopeUnstableModel  4
+TheoremBBridge.SlopeUnstableOrbit  7
+TheoremBBridge.SlopeUnstableSmooth  14
+TheoremBBridge.SlopeUnstableTangent  23
+TheoremBBridge.SlopeUnstableTangentLine  10
+TheoremBBridge.SlopeUnstableTorus  8
+TheoremBBridge.VerticalBaseSurface  36
+TheoremBBridge.VerticalSurfaces  13
+TheoremBBridge.VerticalTangency  32
+TheoremDAngle  11
+TheoremDPerturbation  9
+PASS. Audited 364 application declarations.
+replaying TheoremBBridge.ArcQuotient
+replaying TheoremBBridge.LiftedStrongArc
+replaying TheoremBBridge.ArcWindow
+replaying TheoremBBridge.VerticalTangency
+replaying TheoremBBridge.VerticalSurfaces
+replaying TheoremBBridge.VerticalBaseSurface
+replaying TheoremBBridge.ArcReverse
+replaying TheoremBBridge.ArcPair
+replaying TheoremBBridge.SlopeUnstableFixed
+replaying TheoremBBridge.SlopeUnstableOrbit
+replaying TheoremBBridge.SlopeUnstableLimit
+replaying TheoremBBridge.SlopeUnstableTangent
+replaying TheoremBBridge.SlopeUnstableGraph
+replaying TheoremBBridge.SlopeUnstableSmooth
+replaying TheoremBBridge.SlopeUnstableField
+replaying TheoremBBridge.SlopeUnstableModel
+replaying TheoremBBridge.SlopeUnstableData
+replaying TheoremBBridge.SlopeUnstableLift
+replaying TheoremBBridge.SlopeUnstableLength
+replaying TheoremBBridge.SlopeUnstableTangentLine
+replaying TheoremBBridge.SlopeUnstableBack
+replaying TheoremBBridge.SlopeUnstableArc
+replaying TheoremBBridge.SlopeUnstableTorus
+replaying TheoremDPerturbation
+replaying TheoremBBridge.ArcLog
+replaying TheoremBBridge.ArcAngle
+replaying TheoremBBridge.ArcOscCompare
+replaying TheoremDAngle
+PASS. Replayed 28 supplementary application modules.

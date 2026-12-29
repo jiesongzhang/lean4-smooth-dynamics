@@ -1,10 +1,129 @@
 # Invariant graphs with geometric Ledrappier–Young flags
 
-[双向编码的证明及适用范围](Rectangles.zh.md) · [Flag build and replay](verification/flags.txt)
+[正反向计数](Neutral.zh.md) · [相对维数](Relative.zh.md) · [同半径的逐点极限](Pointwise.zh.md) · [定理 D 的几何输入](Perturbation.zh.md) · [Joint audit](verification/all.txt)
 
-[Theorem B](TheoremB.lean) and the [center graph application](CenterJoint.lean) use the independent [Ledrappier–Young project](https://github.com/jiesongzhang/lean4-ledrappier-young/tree/7e739815c8ce878f4c448c3c579556e58e63056e). Both results have explicit geometric hypotheses. The unrestricted smooth flag and local product theorems remain open in this development.
+## Where to start
+
+| Result | Main entry | Scope |
+| --- | --- | --- |
+| Theorem B | [theoremB_pointwise](TheoremBPointwise.lean) | Relative ball estimates at equal radii, with vertical neutral multiplicity |
+| Theorem B, original formulation | [theoremB_general](TheoremBGeneral.lean) | Lower bound with the maximum of the gains and equality for hyperbolic lifts |
+| Conditional invariance | [conditional_invariance_of_dimension](ConditionalTransport.lean) | Arbitrary ergodic lift, a spectral gap and equality of lower dimensions |
+| Center graph | [theoremD_perturbation](TheoremDPerturbation.lean) | Both signs, with strong arcs constructed and local surface data still required |
+| Angular oscillation | [PositiveConclusion.angle and NegativeConclusion.angle](TheoremDAngle.lean) | The exponent for the unoriented angle on the intrinsic fast-leaf balls |
+
+## Relative dimension at the same radius
+
+Let $F$ on $Y$ and $T$ on $X$ be diffeomorphisms of compact Riemannian manifolds with locally Hölder derivatives in charts. Let $\pi$ be a $C^1$ submersion satisfying $\pi F=T\pi$. Let $\nu$ be an ergodic probability upstairs, $\mu=\pi_*\nu$, $G=G^++G^-$ and $m=m_Y-m_X$, the difference of the two multiplicities of the zero Lyapunov exponent. Write
+
+$$
+\Delta_y(r) = \frac{\log\nu(B(y,r))-\log\mu(B(\pi y,r))}{\log r}.
+$$
+
+For $\nu$-almost every $y$ the formal result is
+
+$$
+G \le \liminf_{r\downarrow0}\Delta_y(r)
+\le \limsup_{r\downarrow0}\Delta_y(r) \le G+m .
+$$
+
+[TheoremBSum](TheoremBSum.lean) and [TheoremBRelative](TheoremBRelative.lean) give the corresponding bounds for Hausdorff dimensions. The lower bound adds the two gains without a hyperbolicity assumption. The upper bound loses only the dimension of the vertical part of the neutral space. For an ergodic probability in this setting, the infima over positive-mass and full-mass Borel sets agree by [ergodic_dimension](TheoremBBridge/ErgodicDimension.lean).
+
+[VerticalZero](TheoremBBridge/VerticalZero.lean) identifies $m=0$ with almost sure absence of zero from the vertical spectrum. In that case the **difference** of the logarithmic mass quotients tends to $G$. The extension has local dimension $s+G$ if and only if the base has local dimension $s$ at the corresponding point, almost everywhere and simultaneously for every $s$. The same equivalence holds for exact dimensionality. This allows neutral directions on both manifolds. No general existence of the two limits in the neutral case is inferred.
+
+[GainIntrinsic](TheoremBBridge/GainIntrinsic.lean) proves independence of the chosen tangent comparison and additivity given comparisons for the three sides of a tower. See [Pointwise.zh.md](Pointwise.zh.md) for the quantifiers and the dilation argument, which uses no doubling assumption on the probability.
+
+## The original statement of Theorem B
+
+The original comparison is
+[`LedrappierYoung.theoremB_general`](TheoremBGeneral.lean).
+Let $F,T$ be diffeomorphisms of compact Riemannian manifolds, with
+locally Hölder derivatives in charts. A $C^1$ submersion $p$ satisfies
+$pF=Tp$ and pushes the ergodic probability $\nu$ forward to $\mu$.
+Lean constructs both entropy flags, proves nonnegativity and the
+endpoint identities for the defects, and establishes
+
+$$
+\underline{\dim}_H \nu\geq\underline{\dim}_H \mu+\max\{G^+,G^-\}.
+$$
+
+If the extension has no zero tangent rates, both measures are exact
+dimensional and the **same flags** satisfy
+
+$$
+\dim_H \nu=\dim_H \mu+G^++G^-.
+$$
+
+* [NeutralFlag](TheoremBBridge/NeutralFlag.lean) obtains the two-sided
+  Ledrappier–Young formula with arbitrary multiplicity of the zero
+  exponent. The last positive level has full entropy. Its conditional
+  dimension need not account for all the ambient dimension.
+  [中性方向的证明](Neutral.zh.md) explains the separate observations
+  used to recover the endpoint.
+* [Spectrum](TheoremBBridge/Spectrum.lean) descends hyperbolicity and
+  identifies the upstairs spectrum as the union of the base and vertical
+  spectra. [SpectralFactor](TheoremBBridge/SpectralFactor.lean) matches
+  each threshold with the appropriate base level, including repeated
+  levels and the point partition.
+* [LeafSpectrum](TheoremBBridge/LeafSpectrum.lean) improves backward
+  contraction within a spectral gap. [ProjectedProfile](TheoremBBridge/ProjectedProfile.lean)
+  turns this into the positive conditional mass required by the
+  partial entropy comparison.
+* [TheoremBSmooth](TheoremBSmooth.lean) proves the lower bound without
+  using additivity. Equality of finite lower dimensions forces equality
+  of all partial entropies in both directions.
+* [TangentDirection](TheoremBBridge/TangentDirection.lean) and
+  [TerminalLaw](TheoremBBridge/TerminalLaw.lean) supply the geometric
+  input to [the counting argument](Counting.zh.md). In particular
+  `hyperbolic_exact_dimension` proves local addition on one manifold
+  independently of any factor. The forward and backward observations
+  may differ.
+
+This uses the [Ledrappier–Young project](https://github.com/jiesongzhang/lean4-ledrappier-young/tree/71467ae9fb1c76111f6a037cc51f642bab5eacc7).
+[TheoremBExact](TheoremBExact.lean) is a separate hyperbolic entry point.
+The general comparison uses no ambient product theorem for neutral measures.
+
+The dimension of the base is automatically finite by
+[AmbientBound](TheoremBBridge/AmbientBound.lean). For a hyperbolic
+base, [TheoremBBase](TheoremBBase.lean) is a shorter proof of the additive
+lower bound with $G^+ + G^-$ in place of the maximum. The extension
+can still have a zero exponent. The argument uses the lower estimate
+by the sum of the two flag dimensions upstairs and exact dimension
+downstairs.
+
+## Section 4 and measurable sections
+
+[ConditionalTransport](ConditionalTransport.lean) proves conditional invariance for an arbitrary ergodic lift over a smooth submersion of positive fiber dimension between compact connected smooth Riemannian manifolds. The diffeomorphisms have Hölder derivatives. A positive base exponent $a$ is strictly above all vertical exponents almost everywhere. Equality of the two lower Hausdorff dimensions yields an interval $(\sigma,a)$ with $\sigma>0$ above all vertical rates. For each cutoff in this interval the fast entropies agree and there is one jointly measurable inverse on the fast leaves. For every increasing subordinate base label $b$ there is an increasing subordinate refinement $d$ upstairs with
+
+$$
+\pi_*\nu_z^d=\mu_{\pi z}^b,\qquad
+\nu_z^d=(L_t(z,\cdot))_*\mu_{\pi z}^b
+$$
+
+almost everywhere. The map $L_t$ is chosen before $b$. The conull sets for conditional probabilities may depend on the label.
+
+[MeasurableSection](MeasurableSection.lean) proves the measurable
+invariant section corollary. The systems are compact connected
+Riemannian manifolds with Hölder differentiable dynamics in both
+directions. A positive base exponent lies above every vertical
+exponent. For a smooth submersion with positive fiber dimension and
+a measurable equivariant section, equality of lower Hausdorff dimensions
+gives a single jointly measurable lift. At almost every center the
+section agrees with it for almost every conditional partner, for each
+increasing subordinate label. Agreement is understood with respect to the conditional probabilities.
+
+[EqualCut](TheoremBBridge/EqualCut.lean) compares partial entropy at
+the same cut in the tangent and Pesin descriptions. [GraphConditional](TheoremBBridge/GraphConditional.lean)
+characterizes equality by the projected conditional probabilities.
+[GraphLabels](TheoremBBridge/GraphLabels.lean) handles subordination
+on a set of full measure.
 
 ## Geometry and counting
+
+[BowenShift](TheoremBBridge/BowenShift.lean) applies the counting
+method to ergodic joinings of two-sided shifts at arbitrary positive
+integer speeds. The projection formulas and equality criteria use
+the coordinate entropy rates. See [多速度符号系统](Bowen.zh.md).
 
 * [BowenDimension](TheoremBBridge/BowenDimension.lean) proves exact
   dimension $h/a+h/b$ from the forward and backward orbit bounds
@@ -47,7 +166,7 @@ $[-n,0]$ separately. For some $c>0$ their joint cell at almost every centre
 must contain and be contained in balls of radii $e^{-cn+o(n)}$ relative to
 that set. The two error terms can differ and depend on the centre. Empty
 flags use point partitions. Constructing such cells for general smooth
-hyperbolic measures is open here.
+hyperbolic measures is open here. The proof in [TheoremBExact](TheoremBExact.lean) bypasses this coding requirement.
 
 * [WordRate](TheoremBBridge/WordRate.lean) obtains both ordinary and conditional
   word rates. [BlockProduct](TheoremBBridge/BlockProduct.lean) compares the
@@ -69,7 +188,43 @@ hyperbolic measures is open here.
   these shifts the dimension difference is twice the relative entropy
   divided by $\log 2$. This application uses no flag or coding hypotheses.
 
-## Center graphs
+## Theorem D on a flat quotient
+
+In the namespace `LedrappierYoung.Vertical.ProjectiveModel`, [theoremD_perturbation](TheoremDPerturbation.lean) starts with fixed data for a compact flat quotient in an isometric frame and a projective bundle model. A linear automorphism preserves the covering kernel in both directions. Its normalized eigenbasis has one contracting direction, a fixed center and one expanding direction. The two uniform bounds are the displacement from the model and the operator norm of the forward derivative difference.
+
+The proof constructs the descended linear map, both lifts, three continuous invariant lines, the two rate gaps and continuous families of embedded unit-speed strong stable and unstable arcs. All of these choices precede the measure. For an ergodic probability absolutely continuous with respect to three-dimensional Hausdorff measure, only the sign of the center exponent selects which surface hypothesis is needed.
+
+**Remaining geometric hypothesis.** [HasBaseSurfaces](TheoremBBridge/VerticalBaseSurface.lean) asks for a local $C^1$ immersion at a set of centers of positive outer measure. It must be locally saturated by the relevant strong arcs and contain a family of regular center curves that are $C^2$ in the curve parameter. Position, frame velocity and its parameter derivative must be jointly continuous at the origin. These data live on the base. The proof recovers the lift, tangent plane, graph coordinates and contraction. Constructing these surfaces for every perturbation and instantiating the fixed models on the concrete torus and projective bundle remain separate tasks.
+
+With that input, set $c=|\chi_c|$ and $a=\chi_u$ or $|\chi_s|$ according to the sign. For $\phi(x)=(x,E^c_x)$, $\nu=\phi_*\mu$, Lean gives
+
+$$
+\underline{\dim}_H\nu>3,\qquad
+\underline{\dim}_{\rm B}\phi(M)\ge3+c/a,\qquad
+\lim_{r\downarrow0}\frac{\log\operatorname{osc}_{x,t}(r)}{\log r}=1-c/a
+$$
+
+for each $c<t<a$ and almost every $x$. [TheoremDAngle](TheoremDAngle.lean) transfers the chord estimate to the angle, identified with $\arccos|\langle v,w\rangle|$ for unit representatives in a real inner product frame. For $C^{2+\alpha}$ regularity the graph measure is exact dimensional. [IntrinsicCenterLaw](TheoremDIntrinsic.lean) identifies the entropy $h_*$ at all cutoffs in $(a-c,a)$, and the entropy $a$ at cutoffs in $(c,a-c)$. It gives $c\le h_*<a$ and
+
+$$
+\dim_H\nu=3+\left(\frac{1}{a-c}-\frac{1}{a}\right)(a-h_*)\le 3+\frac ca .
+$$
+
+See [the line construction](SlopeWindow.zh.md), [the strong arcs](SlopeUnstable.zh.md), [the local geometry](Vertical.zh.md) and [the complete entry point](Perturbation.zh.md).
+
+## Earlier center graph entry points
+
+[CenterSmooth](CenterSmooth.lean) proves `center_of_rates` for a
+measurable section. The assumptions include the three base and five
+lifted tangent rates, the base KS entropy and the smooth factor data.
+The proof constructs all flags, derives the rank bounds, compares the
+second forward level with the first base level, and proves zero
+dimension at the fastest inverse level. There is no coding, local
+product, partial entropy or inverse-singleton assumption. The first
+partial entropy is independent of the chosen increasing generating
+fast partition. The two endpoints in
+[CenterLaw](TheoremBBridge/CenterRates.lean) are attained exactly at
+$h=a$ and $h=c$, respectively. Strict gain is equivalent to $h<a$.
 
 [CenterJoint](CenterJoint.lean) uses the same lifted probability throughout. It obtains strict Hausdorff gain from [the endpoint argument](../pesin/PesinBridge/DCenter.lean), transfers the two base entropies to the graph, and applies the factor comparison to the second forward level. [CenterFromFlag](CenterFromFlag.lean) applies `finite_flag` in both time directions. The resulting entropy and conditional dimension identities give the formula in [CenterEntropy](CenterEntropy.lean).
 
@@ -91,7 +246,16 @@ Time reversal recovers the inverse entropy from the forward entropy.
 Strict gain remains an explicit input, available under the separate endpoint
 hypotheses. This result uses the rate $s=a+c$.
 
-## Hypotheses still needed
+[CenterVolume](CenterVolume.lean) derives the base entropy and fast
+rate for smooth invariant volume. [CenterOrbits](CenterOrbits.lean)
+combines it with the endpoint argument and verifies the dimension
+formula, the strict lower bound, the lower box dimension estimate
+and the oscillation limit for the same graph. It assumes the center
+patch and orbitwise estimates, including the identification of the
+matrix cocycle with the base derivative. Constructing that geometry
+for a prescribed perturbation is a separate step.
+
+## Hypotheses in the original center application
 
 * The [endpoint geometry](../pesin/TheoremD.zh.md), including the typical center patch, orbitwise fiber charts and control of slope errors along strong arcs.
 * Geometric flags. Their labels are increasing, separate points by future names modulo null sets and have a finite-observation past at the terminal level. At adjacent levels one needs two relative mass comparisons between balls and cylinders, with subexponential errors. See [Geometry](https://github.com/jiesongzhang/lean4-ledrappier-young/blob/7e739815c8ce878f4c448c3c579556e58e63056e/GeometricBound.lean).
@@ -113,20 +277,79 @@ git -C .lake/et-check checkout --detach ae16fa3851e3ff46b64d05e3a2639662ece39863
 lake env python3 extensions/ly-graphs/check.py --flags-only .lake/ly-check .lake/et-check
 ```
 
-To include `CenterJoint`, first build the [Pesin extension](../pesin/README.md#build-and-verification)
-with its compact import configuration. Reuse the two checkouts above.
+For the smooth theorem, use the newer LY revision and the additional
+smooth dynamics source files it references. This also includes all of
+the flag-only tests above. Run from the repository root after the setup above.
+
+```sh
+git -C .lake/ly-check checkout --detach 71467ae9fb1c76111f6a037cc51f642bab5eacc7
+git clone https://github.com/jiesongzhang/lean4-smooth-dynamics.git .lake/sm-check
+git -C .lake/sm-check checkout --detach 99e1b8347d9fc008fee1f16cffbc23622464620f
+lake env python3 extensions/ly-graphs/check.py --flags-only .lake/ly-check .lake/et-check --smooth .lake/sm-check
+```
+
+The independent smooth build validates [source hashes](smooth-sources.txt)
+and runs [the smooth audit](test/Smooth.lean). Its [log](verification/smooth.txt)
+covers 574 compilation units, with only mathlib and its dependencies prebuilt.
+It audited 533 flag declarations and 1,046 additional smooth declarations
+and replayed all 157 application modules.
+
+For the joint build, first build the [Pesin extension](../pesin/README.md#build-and-verification)
+with its compact import configuration. Keep the three checkouts at the
+smooth revisions above. On Linux the following commands build additional
+prerequisites and run all application tests, including the strong arcs and angles.
 
 ```sh
 cd extensions/pesin
-lake --packages=.lake/compact.json build Mathlib.Analysis.PSeries Mathlib.MeasureTheory.Function.Floor
-lake --packages=.lake/compact.json env python3 ../ly-graphs/check.py ../../.lake/ly-check ../../.lake/et-check
+ulimit -s 65536
+lake --packages=.lake/compact.json build \
+  Mathlib.Analysis.PSeries Mathlib.MeasureTheory.Function.Floor \
+  Mathlib.Topology.MetricSpace.Closeds \
+  Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv \
+  Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff \
+  Mathlib.Analysis.Calculus.BumpFunction.InnerProduct \
+  Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds \
+  Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse \
+  RenormalisationCLT.Pesin.RegularityReduction \
+  RenormalisationCLT.Pesin.Defs.HigherRegularity \
+  RenormalisationCLT.Manifold.ChartMetric
+lake --packages=.lake/compact.json env python3 ../ly-graphs/check.py \
+  ../../.lake/ly-check ../../.lake/et-check --smooth ../../.lake/sm-check
 ```
 
-The [check script](check.py) verifies [the selected external source files](sources.txt) and builds the required modules. Castro's project already includes part of ErgodicTheory. The script combines existing objects with the additional entropy and dimension modules in a temporary search path, avoiding a second copy of the existing modules. Set the environment variable JOBS to limit compilation and replay concurrency. It defaults to three.
+The [check script](check.py) verifies the selected sources and compiles
+the applications in a temporary tree with warnings treated as errors.
+Existing dependency objects on the Lean path can be reused. The script
+links the parts of ErgodicTheory already present in the Pesin build with
+the additional entropy and dimension modules. Set `JOBS` to control
+compilation and replay concurrency. The default is three.
 
-The [flag audit](test/Flags.lean) covers all declarations in the 27 flag
+### Verification records
+
+The final command checks the entire application list. The local verification
+was run in batches, with separate and overlapping checks.
+
+* The [joint core](verification/integration.txt) uses prebuilt mathlib and
+  Pesin dependencies, compiles 657 modules and replays 333 application
+  modules. Add `--core-only` to the last command to select this list.
+* The [supplement](verification/supplement.txt) rebuilds 28 further
+  application modules against the core and replays them. It covers the
+  strong arcs, intrinsic surfaces and angular estimate.
+* The [joint import audit](test/All.lean) imports the application roots
+  together. It checks every declaration in the selected modules against
+  the allowlist `propext`, `Classical.choice`, `Quot.sound`. The
+  [result](verification/all.txt) counts 4,654 distinct declarations in 361
+  modules, including definitions and generated declarations. The joint
+  suite has 533 flag, 1,046 smooth, eight additional CenterJoint, 2,703
+  integration and 364 supplementary declarations. Shared tests are counted once.
+
+The 157 smooth modules are included in the 333 core modules. The replay
+counts refer to applications only. These checks do not replay all external
+dependencies or mathlib.
+
+The [flag audit](test/Flags.lean) covers all declarations in the 37 flag
 application modules. The default check also runs the [joint audit](test/Axioms.lean)
-for the original ten modules together with the Pesin extension.
+for the original application modules together with the Pesin extension.
 [flags.txt](verification/flags.txt) records the independent check of the
 rectangle results. [check.txt](verification/check.txt) is the earlier joint
 check at `8c8a9c7`. These are local checks and do not replay all of mathlib.

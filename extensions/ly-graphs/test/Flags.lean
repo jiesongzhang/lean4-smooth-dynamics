@@ -1,3 +1,4 @@
+import TheoremBBridge.BowenShift
 import TheoremBBridge.CrossWord
 import TheoremBBridge.CountingDimension
 import TheoremBBridge.BowenPlaques
@@ -33,6 +34,11 @@ import Lean
 #print axioms InvariantGraphs.TwoSided.TransverseCoding.exact
 #print axioms InvariantGraphs.theoremB_counting
 
+#print axioms InvariantGraphs.Bowen.Product.exact
+#print axioms InvariantGraphs.Bowen.Product.projection
+#print axioms InvariantGraphs.Bowen.Shifts.exact
+#print axioms InvariantGraphs.Bowen.Shifts.projection
+
 open Lean Elab Command
 set_option maxHeartbeats 0 in
 run_cmd do
@@ -48,7 +54,17 @@ run_cmd do
     `TheoremBBridge.BowenGeometry, `TheoremBBridge.BowenDimension, `TheoremBBridge.BowenUniform,
     `TheoremBBridge.BowenPlaques,
     `TheoremBBridge.CountingTransfer, `TheoremBBridge.CountingIncidence, `TheoremBBridge.CountingProduct, `TheoremBBridge.CountingDimension,
-    `TheoremBBridge.CrossWord]
+    `TheoremBBridge.CrossWord,
+    `TheoremBBridge.BowenCoordinates,
+    `TheoremBBridge.BowenFactor,
+    `TheoremBBridge.BowenGap,
+    `TheoremBBridge.BowenJoining,
+    `TheoremBBridge.BowenJointRate,
+    `TheoremBBridge.BowenPowers,
+    `TheoremBBridge.BowenProduct,
+    `TheoremBBridge.BowenPullback,
+    `TheoremBBridge.BowenShift,
+    `TheoremBBridge.BowenWeighted]
   let mut counts : NameMap Nat := {}
   let mut total : Nat := 0
   for (decl, _) in env.constants do
