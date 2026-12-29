@@ -34,6 +34,8 @@ import TheoremBPointwise
 import TheoremBRelative
 import TheoremBSum
 import FourierExamples
+import FourierDensity
+import FourierSeparation
 import TheoremBBridge.ApproxHausdorff
 import TheoremBBridge.ApproxPieces
 import TheoremBBridge.CUFinalHolder
@@ -64,6 +66,10 @@ module once, including the original CenterJoint test's shared dependencies. -/
 #print axioms LedrappierYoung.CatModel.sharp_entropy
 #print axioms LedrappierYoung.Vertical.theoremD_local
 #print axioms LedrappierYoung.Fourier.fourier_examples
+#print axioms LedrappierYoung.Fourier.scalar_concentration
+#print axioms LedrappierYoung.Fourier.scalar_failure_uniform
+#print axioms LedrappierYoung.Fourier.lift_failure_uniform
+#print axioms LedrappierYoung.Fourier.eventually_separated_examples
 
 open Lean Elab Command
 set_option maxHeartbeats 0 in
@@ -432,6 +438,10 @@ run_cmd do
     `TheoremDTorus,
     `TheoremDWindow,
     `FourierExamples,
+    `FourierDensity,
+    `FourierSeparation,
+    `TheoremBBridge.FamilyConcentration,
+    `TheoremBBridge.FamilyUniform,
     `TheoremBBridge.ApproxDensity,
     `TheoremBBridge.ApproxFlat,
     `TheoremBBridge.ApproxHausdorff,

@@ -8,11 +8,11 @@ RenormalisationCLT c1d64fefda04df5a24ee4cdb93ed32deb82dcb69, compact imports.
 NNIP joint application check, grouped runs
 Base revision 4dc9a0b4356b79fbe14ba48ec139b6337c25d989
 
-Strict compilation of 556 applications with -DwarningAsError=true.
+Strict compilation of 560 applications with -DwarningAsError=true.
 Kernel replay with leanchecker -v, one application module per invocation.
 361 original applications passed.
-195 additional applications passed.
-556 distinct applications passed.
+199 additional applications passed.
+560 distinct applications passed.
 The file application.sha256 covers these exact local sources.
 From extensions/ly-graphs run sha256sum -c verification/application.sha256.
 
@@ -35,6 +35,6 @@ test/Axioms.lean    PASS. Audited 164 application declarations.
 test/Smooth.lean    PASS. Audited 1046 application declarations.
 test/Integration.lean    PASS. Audited 2703 application declarations.
 test/Supplement.lean    PASS. Audited 364 application declarations.
-test/Models.lean    PASS. Audited 2336 distinct application declarations from 195 modules.
-test/All.lean    PASS. Audited 6990 distinct application declarations from 556 modules.
+test/Models.lean    PASS. Audited 2346 distinct application declarations from 199 modules.
+test/All.lean    PASS. Audited 7000 distinct application declarations from 560 modules.
 These test sets overlap. The distinct joint count is the last line above.

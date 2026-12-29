@@ -1,4 +1,6 @@
 import FourierExamples
+import FourierDensity
+import FourierSeparation
 import TheoremBBridge.ApproxHausdorff
 import TheoremBBridge.ApproxPieces
 import TheoremBBridge.CUFinalHolder
@@ -36,6 +38,10 @@ import Lean
 #print axioms LedrappierYoung.CatModel.graph_exact
 #print axioms LedrappierYoung.CatModel.sharp_entropy
 #print axioms LedrappierYoung.Fourier.fourier_examples
+#print axioms LedrappierYoung.Fourier.scalar_concentration
+#print axioms LedrappierYoung.Fourier.scalar_failure_uniform
+#print axioms LedrappierYoung.Fourier.lift_failure_uniform
+#print axioms LedrappierYoung.Fourier.eventually_separated_examples
 #print axioms LedrappierYoung.Fourier.fast_leaf_iff
 #print axioms LedrappierYoung.Fourier.section_threshold
 #print axioms LedrappierYoung.Fourier.projection_iff
@@ -50,6 +56,10 @@ run_cmd do
   let env ← getEnv
   let expected := [
     `FourierExamples,
+    `FourierDensity,
+    `FourierSeparation,
+    `TheoremBBridge.FamilyConcentration,
+    `TheoremBBridge.FamilyUniform,
     `TheoremBBridge.ApproxDensity,
     `TheoremBBridge.ApproxFlat,
     `TheoremBBridge.ApproxHausdorff,

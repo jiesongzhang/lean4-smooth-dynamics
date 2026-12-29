@@ -46,14 +46,14 @@ private theorem two_near (hθ : 0 < θ) (hC : 0 ≤ C)
   refine (dist_triangle_right _ _ z).trans ?_
   linarith [near _ hx, near _ hy]
 
-theorem hole (hθ : 0 < θ) (hK : 0 < K) (hC : 0 ≤ C)
+theorem restricted_hole (hθ : 0 < θ) (hK : 0 < K) (hC : 0 ≤ C)
     (hu : ∀ x y, dist (g x) (g y) ≤ C * dist x y ^ θ)
     (hδ : 0 < δ) (hs : δ < 1/4) (hk : 3*C*δ^θ ≤ K/4)
     (hR : 0 < R) (hr : r ≤ K/8 * R^θ)
     {x : X} (ho : ∃ y, dist y x ≤ R/2 ∧ K * R ^ θ ≤ dist (g y) (g x))
-    {z : Y} (hx : x ∈ thickening (δ*R) (g ⁻¹' closedBall z r)) :
+    {z : Y} {S : Set X} (hS : S ⊆ g ⁻¹' closedBall z r) (hx : x ∈ thickening (δ*R) S) :
     ∃ y, closedBall y (δ*R) ⊆ closedBall x R ∩
-      (thickening R (g ⁻¹' closedBall z r) \ thickening (δ*R) (g ⁻¹' closedBall z r)) := by
+      (thickening R S \ thickening (δ*R) S) := by
   obtain ⟨y,hy,hg⟩ := ho
   have hscale := mul_lt_mul_of_pos_right hs hR
   refine ⟨y,fun w hw => ?_⟩
@@ -63,13 +63,24 @@ theorem hole (hθ : 0 < θ) (hK : 0 < K) (hC : 0 ≤ C)
   · obtain ⟨p,hp,hxp⟩ := mem_thickening_iff.mp hx
     exact mem_thickening_iff.mpr ⟨p,hp,by linarith [dist_triangle w x p]⟩
   intro he
-  have hb := two_near hθ hC hu hx he
+  have hb := two_near hθ hC hu (thickening_subset_of_subset _ hS hx)
+    (thickening_subset_of_subset _ hS he)
   have hc := (hu w y).trans (mul_le_mul_of_nonneg_left
     (rpow_le_rpow dist_nonneg hd hθ.le) hC)
   rw [Real.mul_rpow hδ.le hR.le] at hb hc
   have hi := mul_le_mul_of_nonneg_right hk (Real.rpow_nonneg hR.le θ)
   rw [dist_comm] at hc
   linarith [dist_triangle (g y) (g w) (g x),mul_pos hK (rpow_pos_of_pos hR θ)]
+
+theorem hole (hθ : 0 < θ) (hK : 0 < K) (hC : 0 ≤ C)
+    (hu : ∀ x y, dist (g x) (g y) ≤ C * dist x y ^ θ)
+    (hδ : 0 < δ) (hs : δ < 1/4) (hk : 3*C*δ^θ ≤ K/4)
+    (hR : 0 < R) (hr : r ≤ K/8 * R^θ)
+    {x : X} (ho : ∃ y, dist y x ≤ R/2 ∧ K * R ^ θ ≤ dist (g y) (g x))
+    {z : Y} (hx : x ∈ thickening (δ*R) (g ⁻¹' closedBall z r)) :
+    ∃ y, closedBall y (δ*R) ⊆ closedBall x R ∩
+      (thickening R (g ⁻¹' closedBall z r) \ thickening (δ*R) (g ⁻¹' closedBall z r)) :=
+  restricted_hole hθ hK hC hu hδ hs hk hR hr ho (z := z) (Subset.refl _) hx
 
 end
 end LedrappierYoung.Oscillation

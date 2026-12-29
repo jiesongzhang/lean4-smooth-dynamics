@@ -63,3 +63,32 @@ $$
 这一步有一个适用于一般度量空间的证明。[strict_gain](TheoremBBridge/ExampleGap.lean) 假定底空间二可数、带有限 Borel 测度，所有小球的测度统一与 $r^D$ 双边可比。可测映射 $g$ 满足 $d(x,y)\le d(gx,gy)\le C d(x,y)^\theta$，其中 $0<\theta<1$。若在每个充分小的尺度 $R$、每个中心 $x$，都存在 $d(x,y)\le R/2$ 且 $d(gx,gy)\ge KR^\theta$，则图测度的下 Hausdorff 维数严格超过 $D$。证明先在小球原像的加厚集附近[找到孔洞](TheoremBBridge/ExampleHoles.lean)，再对距离至多为 $R$ 的点对[交换积分顺序](TheoremBBridge/ExampleDrop.lean)，得到[固定比例的质量损失](TheoremBBridge/ExampleLoss.lean)。[迭代到停止尺度](TheoremBBridge/ExampleDropPower.lean) 得到严格的幂次增益。这里的映射已经包含底坐标。
 
 [猫映射的进一步计算](CatEntropy.zh.md) 取 $P=\left(\begin{smallmatrix}2&1\\1&1\end{smallmatrix}\right)$、$k=(1,0)$，给出快熵和图测度的精确维数。一般 $P,k$ 使用上面的质量界。两个范围的结果均未确定整张图的 Hausdorff 维数是否达到盒维数。
+
+## 任意球心处的密度与两张图的 Hausdorff 维数分离
+
+固定一个 $i$。任取 $\beta>\theta_i$ 和 $M>0$，则存在 $s>2$、$C,\varepsilon>0$，使得对所有 $x\in\mathbb T^2$、$z\in\mathbb R$ 和 $0<r<\varepsilon$，
+
+$$
+m\{y\in \overline B(x,r):|u_i(y)-z|\le M r^\beta\}\le C r^s.
+$$
+
+[标量集中估计](FourierDensity.lean) 中的两个中心可在每个尺度任意选取。固定任意常数 $A$，对 $g=g_i$ 或 $g=u_i$ 都有
+
+$$
+\frac{m\{y\in\overline B(x,r):d(g(y),g(x))>A\,d(x,y)^\beta\}}
+{m(\overline B(x,r))}\longrightarrow 1
+$$
+
+且收敛对 $x$ 一致。结合 $\theta_i$ 阶的整体 Hölder 上界可知，要求估计仅在密度为一的点集上成立，也无法提高指数。
+
+[局部集中估计](TheoremBBridge/FamilyConcentration.lean) 的证明允许任意度量目标，只需底空间体积正则、映射具有 $\theta$ 阶上界和每个小球上的同阶振荡下界。先把窄带的原像截在半径 $r$ 的底球内。它的 $r$ 邻域质量至多为常数乘 $r^D$。每当 $Mr^\beta\le (K/8)R^\theta$，就能对这个交集应用一次[质量损失](TheoremBBridge/ExampleLoss.lean)。当 $\beta>\theta$ 时，可执行的次数随 $r$ 缩小而增加。[按两个尺度迭代](TheoremBBridge/ExampleDropPower.lean) 得到新的幂次 $s>D$，再[除以底球质量](TheoremBBridge/FamilyUniform.lean) 即得一致极限。
+
+另有一个[维数分离结论](FourierSeparation.lean)。固定 $1<c_1<\lambda$。当 $c_2$ 从下方充分接近 $\lambda$ 时，对每个 $m(S)>0$ 的集合同时有
+
+$$
+\dim_{\rm H}\Gamma_2
+<\underline{\dim}_{\rm H}\nu_1
+\le\dim_{\rm H} g_1(S).
+$$
+
+这是因为第一张图和 $\nu_1$ 与 $c_2$ 无关，而第二张图的上界 $3-\theta_2$ 趋向 $2$。两个斜积仍有相同的垂直谱。此论证没有断言任意 $c_1<c_2$ 都有严格的 Hausdorff 维数排序。

@@ -565,6 +565,10 @@ EXAMPLE_MODULES = [
 ]
 
 FAMILY_MODULES = [
+    "FourierDensity",
+    "FourierSeparation",
+    "TheoremBBridge.FamilyConcentration",
+    "TheoremBBridge.FamilyUniform",
     "FourierExamples",
     "TheoremBBridge.FamilyBaseLeaf",
     "TheoremBBridge.FamilyBaseLift",

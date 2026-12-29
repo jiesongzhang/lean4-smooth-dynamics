@@ -221,6 +221,10 @@ The Hausdorff dimension of the whole graph need not follow from the dimension of
 
 [FamilyFlags](TheoremBBridge/FamilyFlags.lean) describes the entire fast leaf at each cut $0\le t<\log\lambda$, including both vertical endpoints. The graph maps the base leaf into the fast leaf exactly when $t<\log c_i$. Projection on the full fast leaf is bijective exactly when $t\ge\log c_2$. The graph over any set of positive Haar measure has Hausdorff dimension strictly above two. See the [proof for the Fourier family](Examples.zh.md) and the [general mass estimate](TheoremBBridge/ExampleGap.lean).
 
+[FourierDensity](FourierDensity.lean) gives a uniform estimate at every center. For $\beta>\theta_i$ and $M>0$, the part of a base ball of radius $r$ where $|u_i-z|\le M r^\beta$ has Haar mass at most $C r^s$ for some $s>2$, uniformly in the ball center and $z$. For both the scalar series and the projective graph, the proportion of points violating any fixed $\beta$-Hölder bound tends uniformly to one. The [local concentration argument](TheoremBBridge/FamilyConcentration.lean) applies to metric targets without a lower Lipschitz hypothesis.
+
+[FourierSeparation](FourierSeparation.lean) fixes $c_1$ and lets $c_2$ approach $\lambda$ from below. For all sufficiently large $c_2$ in this interval, the entire second graph has Hausdorff dimension strictly below the lower Hausdorff dimension of the first graph measure. This also separates the second graph from the part of the first graph over **any** set of positive Haar measure.
+
 For $P(x,y)=(2x+y,x+y)$ and forcing $\cos(2\pi x)$, [sharp_entropy](TheoremBBridge/ExampleSharpEntropy.lean) further computes the exact dimension of the Haar graph measure in terms of its fast entropy above $\log c_i$. The [entropy notes](CatEntropy.zh.md) explain the exceptional threshold, the conditional probability calculation and the remaining gap between measure and set dimension.
 
 ## Earlier center graph entry points
@@ -337,7 +341,7 @@ compilation and replay concurrency. The default is three.
 
 ### Verification records
 
-The full verification selects 556 application modules. The [joint import audit](test/All.lean) checks all 6,990 declarations from those modules, including definitions and generated declarations. The [joint output](verification/all.txt) and the [concrete model output](verification/models.txt) report the allowed axioms `propext`, `Classical.choice` and `Quot.sound`. The [model audit](test/Models.lean) covers the 195 additional modules and their 2,336 declarations. These counts overlap.
+The full verification selects 560 application modules. The [joint import audit](test/All.lean) checks all 7,000 declarations from those modules, including definitions and generated declarations. The [joint output](verification/all.txt) and the [concrete model output](verification/models.txt) report the allowed axioms `propext`, `Classical.choice` and `Quot.sound`. The [model audit](test/Models.lean) covers the 199 additional modules and their 2,346 declarations. These counts overlap.
 
 The [replay record](verification/replay.txt) covers the application modules and a separate local check of the 916 non-mathlib dependency modules in this build. The check script replays the applications. It does not attempt to replay mathlib.
 

@@ -31,6 +31,10 @@ Allowed axioms: propext Classical.choice Quot.sound
 'LedrappierYoung.CatModel.graph_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LedrappierYoung.CatModel.sharp_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LedrappierYoung.Fourier.fourier_examples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.Fourier.scalar_concentration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.Fourier.scalar_failure_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.Fourier.lift_failure_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.Fourier.eventually_separated_examples' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LedrappierYoung.Fourier.fast_leaf_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LedrappierYoung.Fourier.section_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LedrappierYoung.Fourier.projection_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -38,4 +42,4 @@ Allowed axioms: propext Classical.choice Quot.sound
 'LedrappierYoung.Fourier.strict_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LedrappierYoung.Oscillation.strict_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LedrappierYoung.Vertical.theoremD_local' depends on axioms: [propext, Classical.choice, Quot.sound]
-PASS. Audited 2336 distinct application declarations from 195 modules.
+PASS. Audited 2346 distinct application declarations from 199 modules.

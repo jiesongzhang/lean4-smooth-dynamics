@@ -62,4 +62,23 @@ theorem drop_power {D A : ℝ} (hA : 0 < A) {θ δ k K : ℝ} (hθ : 0 < θ) (ht
   rw [div_rpow hr.le hK.le,show D + (1 - θ) * σ = (D - θ * σ) + σ by ring,rpow_add hr]
   ring
 
+/-- Use β as the radius exponent of the target ball, keeping the initial base
+scale equal to r. Raising the step condition to β recovers the desired one. -/
+theorem drop_exponent {D A : ℝ} (hA : 0 < A) {θ δ k K : ℝ} (hθ : 0 < θ)
+    {β : ℝ} (ht : θ < β) (hδ : 0 < δ) (hs : δ < 1)
+    (hk : 0 < k) (hl : k < 1) (hK : 0 < K) :
+    ∃ d C ε : ℝ, D < d ∧ 0 < C ∧ 0 < ε ∧
+      ∀ r : ℝ, 0 < r → r < ε → ∀ f : ℝ → ℝ, f r ≤ A * r ^ D →
+        (∀ R : ℝ, 0 < R → R ≤ r → r ^ β ≤ K * R ^ θ → f (δ * R) ≤ k * f R) →
+        ∃ R : ℝ, 0 < R ∧ f R ≤ C * r ^ d := by
+  have hβ := hθ.trans ht
+  obtain ⟨d,C,ε,hd,hC,hε,h⟩ := drop_power (D := D) hA (div_pos hθ hβ)
+    ((div_lt_one hβ).mpr ht) hδ hs hk hl (rpow_pos_of_pos hK β⁻¹)
+  refine ⟨d,C,ε,hd,hC,hε,fun r hr hr' f hf hstep => h r hr hr' f hf ?_⟩
+  intro R hR hR' hu
+  refine hstep R hR hR' ((rpow_le_rpow hr.le hu hβ.le).trans_eq ?_)
+  rw [mul_rpow (rpow_pos_of_pos hK _).le (rpow_pos_of_pos hR _).le,
+    ← rpow_mul hK.le,← rpow_mul hR.le,inv_mul_cancel₀ hβ.ne',rpow_one,
+    div_mul_cancel₀ _ hβ.ne']
+
 end LedrappierYoung.Oscillation
