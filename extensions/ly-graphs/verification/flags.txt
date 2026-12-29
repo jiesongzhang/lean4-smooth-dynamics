@@ -1,0 +1,201 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+mathlib v4.36.0 (fc4f59e577feb1a4956671bc04ac18aaaf8cd842)
+lean4-ledrappier-young 7e739815c8ce878f4c448c3c579556e58e63056e
+lean4-ergodic-theory ae16fa3851e3ff46b64d05e3a2639662ece39863
+Independent run of check.py --flags-only with mathlib and its dependencies prebuilt.
+No prebuilt SmoothDynamics, ErgodicTheory, LY or application objects on the search path.
+Excludes PesinBridge and CenterJoint.
+
+Compiling 140 modules.
+Built ErgodicTheory.Entropy.Conditional.CondExpEquivariant
+Built ErgodicTheory.Entropy.Partition.Basic
+Built ErgodicTheory.Multifractal.LocalDimension
+Built ErgodicTheory.Entropy.FactorMap
+Built ErgodicTheory.Ergodic.MaximalErgodic
+Built InvariantGraphs.Comparison
+Built SmoothDynamics.BallVolume
+Built InvariantGraphs.Entropy
+Built SmoothDynamics.ConditionalPlaques
+Built SmoothDynamics.BoundaryClearance
+Built SmoothDynamics.ConeRates
+Built SmoothDynamics.FastLeaves
+Built SmoothDynamics.InfoLimit
+Built SmoothDynamics.GraphDimension
+Built SmoothDynamics.IntervalVelocity
+Built SmoothDynamics.GraphPacking
+Built SmoothDynamics.LocalDimension
+Built SmoothDynamics.PesinBlocks
+Built SmoothDynamics.QuotientFlags
+Built SmoothDynamics.StableGraph
+Built SmoothDynamics.Submersion
+Built SmoothDynamics.TorusShear
+Built SmoothDynamics.WeightedPlaque
+Built TheoremBBridge.Uniform
+Built ErgodicTheory.Entropy.Partition.Join
+Built TheoremBBridge.Mass
+Built ErgodicTheory.Entropy.Conditional.Basic
+Built ErgodicTheory.Multifractal.HausdorffDimension
+Built InvariantGraphs.ConditionalLaw
+Built TheoremBBridge.Comparison
+Built TheoremBBridge.ConditionalBalls
+Built ErgodicTheory.Ergodic.Birkhoff
+Built SmoothDynamics.ConditionalTower
+Built SmoothDynamics.ConditionalTransport
+Built BothTimes
+Built SmoothDynamics.HolderRemainder
+Built SmoothDynamics.ErgodicGraph
+Built SmoothDynamics.RiemannianVolume
+Built SmoothDynamics.GrowthTransport
+Built ErgodicTheory.Entropy.Partition.PreimageInvariance
+Built ErgodicTheory.Entropy.Partition.JoinSubadditive
+Built SmoothDynamics.Subordinate
+Built ErgodicTheory.Entropy.Conditional.Continuity
+Built InvariantGraphs.MaskedKernel
+Built ErgodicTheory.Entropy.Conditional.Mono
+Built SmoothDynamicsErgodic.LowerDimension
+Built SmoothDynamics.Frame
+Built SmoothDynamicsErgodic.MovingMaker
+Built InvariantGraphs.Labels
+Built SmoothDynamicsErgodic.ExactDimension
+Built LedrappierYoung.Likelihood
+Built SmoothDynamics.ConditionalCylinder
+Built SmoothDynamics.DerivativeCocycle
+Built SmoothDynamics.EntropyDimension
+Built ErgodicTheory.Entropy.Conditional.Pullback
+Built ErgodicTheory.Entropy.Partition.Pullback
+Built ShiftModel
+Built InvariantGraphs.Partitions
+Built SlowSequence
+Built TheoremBBridge.FactorDimension
+Built SmoothDynamics.PartialGrowth
+Built SmoothDynamics.TransverseDimension
+Built SmoothDynamics.TwoSpeed
+Built ErgodicTheory.Entropy.Conditional.JointPullback
+Built ErgodicTheory.Entropy.Conditional.ChainRule
+Built ErgodicTheory.Entropy.KolmogorovSinai.Basic
+Built SmoothDynamics.RectangleMass
+Built ErgodicTheory.Krieger.SMB.InfoFunction
+Built ErgodicTheory.Entropy.KolmogorovSinai.Bounds
+Built ErgodicTheory.Entropy.KolmogorovSinai.Join
+Built ErgodicTheory.Krieger.SMB.AlgoetCover
+Built ErgodicTheory.Entropy.KolmogorovSinai.System
+Built SmoothDynamics
+Built ErgodicTheory.Entropy.KolmogorovSinai.Infimum
+Built ErgodicTheory.Entropy.Relative.Basic
+Built ErgodicTheory.Entropy.Generator
+Built ErgodicTheory.Entropy.FactorEntropy
+Built ErgodicTheory.Krieger.SMB.Basic
+Built BallComparison
+Built ErgodicTheory.Entropy.Conditional.BlockSubadditive
+Built ErgodicTheory.Entropy.KolmogorovSinai.Mono
+Built ErgodicTheory.Entropy.Relative.System
+Built ErgodicTheory.Entropy.AbramovRokhlinPartition
+Built ErgodicTheory.Entropy.Conditional.GivenPartition
+Built ErgodicTheory.Entropy.Product.FactorBound
+Built ErgodicTheory.Entropy.FactorGeneratorSaturate
+Built ErgodicTheory.Entropy.Product.Rectangle
+Built ProductGeometry
+Built ErgodicTheory.Entropy.Relative.Conjugacy
+Built ErgodicTheory.Entropy.AbramovRokhlinDefect
+Built ErgodicTheory.Entropy.Partition.JoinSigmaAlgebra
+Built ErgodicTheory.Entropy.Conditional.ChainRuleSigmaAlgebra
+Built InvariantGraphs.Coding
+Built ErgodicTheory.Entropy.KolmogorovSinai.Pow
+Built ErgodicTheory.Entropy.KolmogorovSinai.CondBound
+Built ErgodicTheory.Krieger.SMB.Sharp
+Built ErgodicTheory.Entropy.Relative.MovingLimit
+Built ErgodicTheory.Krieger.SMB.NameCovering
+Built ErgodicTheory.Entropy.GeneratorTheorem
+Built ErgodicTheory.Krieger.SMB.Pointwise
+Built ErgodicTheory.Entropy.Conditional.RefiningLimit
+Built SmoothDynamicsErgodic.Basic
+Built SmoothDynamicsErgodic.FiltrationInfo
+Built InvariantGraphs.ConcreteEntropy
+Built ErgodicTheory.Krieger.SMB.ChungMaker
+Built ErgodicTheory.Entropy.Product.Identity
+Built SmoothDynamicsErgodic.RectangleRate
+Built InvariantGraphs.StepTransport
+Built SmoothDynamicsErgodic.LedrappierYoung
+Built ErgodicTheory.Krieger.SMB.BreimanTelescoping
+Built ErgodicTheory.Entropy.AbramovRokhlin
+Built LedrappierYoung.Blocks
+Built InvariantGraphs
+Built TheoremBBridge.FactorComparison
+Built PartitionBridge
+Built Information
+Built PartialEntropy
+Built Terminal
+Built RateBridge
+Built GeometricBound
+Built LedrappierYoung.Sandwich
+Built EntropyOrder
+Built FactorSplit
+Built TheoremB
+Built LedrappierYoung.Words
+Built TheoremBBridge.LocalTrace
+Built TheoremBBridge.FastProjection
+Built LedrappierYoung.Core
+Built TheoremBBridge.WordRate
+Built LedrappierYoung.Insertion
+Built ConditionalDimension
+Built TheoremBBridge.BlockProduct
+Built FiniteFlag
+Built TheoremBBridge.ShiftDimension
+Built TheoremBBridge.Rectangles
+Built CenterEntropy
+Built TheoremBRectangles
+Built CenterFromFlag
+Built TheoremBBridge.DiagonalDimension
+Built CenterRectangles
+'InvariantGraphs.theoremB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.theoremB_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.FactorFlag.ofFastProfiles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.FastProjection.AtCut.observed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.centeredWord_rates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.TwoSided.forget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.TwoSided.pair_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.TwoSided.dimension_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.TwoSided.Coding.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.TwoSided.at_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.theoremB_rectangles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.Center.center_exact_of_rectangles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.ShiftModel.shift_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.ShiftModel.shift_factor_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+TheoremBBridge.Comparison  17
+TheoremBBridge.Mass  2
+TheoremBBridge.Uniform  17
+TheoremBBridge.ConditionalBalls  4
+TheoremBBridge.FactorDimension  5
+TheoremBBridge.FactorComparison  5
+TheoremB  95
+CenterEntropy  5
+CenterFromFlag  4
+TheoremBBridge.BlockProduct  4
+TheoremBBridge.WordRate  10
+TheoremBBridge.Rectangles  5
+TheoremBBridge.FastProjection  7
+TheoremBBridge.LocalTrace  3
+TheoremBBridge.DiagonalDimension  2
+TheoremBBridge.ShiftDimension  5
+TheoremBRectangles  9
+CenterRectangles  3
+PASS. Audited 202 application declarations.
+replaying TheoremBBridge.Comparison
+replaying TheoremBBridge.Uniform
+replaying TheoremBBridge.FactorDimension
+replaying TheoremBBridge.ConditionalBalls
+replaying TheoremBBridge.Mass
+replaying TheoremBBridge.FactorComparison
+replaying CenterEntropy
+replaying TheoremB
+replaying CenterFromFlag
+replaying TheoremBBridge.BlockProduct
+replaying TheoremBBridge.WordRate
+replaying TheoremBBridge.FastProjection
+replaying TheoremBBridge.Rectangles
+replaying TheoremBBridge.DiagonalDimension
+replaying TheoremBBridge.LocalTrace
+replaying TheoremBBridge.ShiftDimension
+replaying CenterRectangles
+replaying TheoremBRectangles
+PASS. Replayed 18 application modules.

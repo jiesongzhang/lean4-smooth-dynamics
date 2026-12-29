@@ -1,4 +1,6 @@
-"""Verify this extension inside the built Pesin project's Lake environment.
+"""Verify the flag application in a Lean environment with mathlib.
+
+Pass --flags-only to omit the separate Pesin extension and CenterJoint.
 
 The two arguments name checkouts of lean4-ledrappier-young and
 lean4-ergodic-theory. Only the files listed in sources.txt are read from
@@ -17,11 +19,14 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
 ROOTS = [Path(p).resolve() for p in os.environ["LEAN_PATH"].split(os.pathsep) if p]
 JOBS = max(1, int(os.environ.get("JOBS", "3")))
-MODULES = [
+FLAG_MODULES = [
     "TheoremBBridge.Comparison", "TheoremBBridge.Mass", "TheoremBBridge.Uniform",
     "TheoremBBridge.ConditionalBalls", "TheoremBBridge.FactorDimension",
     "TheoremBBridge.FactorComparison", "TheoremB", "CenterEntropy",
-    "CenterFromFlag", "CenterJoint",
+    "CenterFromFlag", "TheoremBBridge.BlockProduct", "TheoremBBridge.WordRate",
+    "TheoremBBridge.Rectangles", "TheoremBBridge.FastProjection",
+    "TheoremBBridge.LocalTrace", "TheoremBBridge.DiagonalDimension",
+    "TheoremBBridge.ShiftDimension", "TheoremBRectangles", "CenterRectangles",
 ]
 
 
@@ -29,7 +34,8 @@ def module_path(name, ext):
     return Path(*name.split(".")).with_suffix(ext)
 
 
-def verify(ly, et, work):
+def verify(ly, et, work, flags_only):
+    modules = FLAG_MODULES if flags_only else [*FLAG_MODULES, "CenterJoint"]
     src = work / "src"
     obj = work / "obj"
     src.mkdir()
@@ -62,10 +68,10 @@ def verify(ly, et, work):
         if name in deps:
             return
         target = module_path(name, ".olean")
-        if any((r / target).is_file() for r in ROOTS):
+        if name not in modules and any((r / target).is_file() for r in ROOTS):
             return
         path = module_path(name, ".lean")
-        if name in MODULES:
+        if name in modules:
             data = (HERE / path).read_bytes()
         elif path in external:
             data = external[path]
@@ -82,7 +88,7 @@ def verify(ly, et, work):
         for imported in imports:
             visit(imported)
 
-    for name in MODULES:
+    for name in modules:
         visit(name)
 
     def build(name):
@@ -90,12 +96,12 @@ def verify(ly, et, work):
         output.parent.mkdir(parents=True, exist_ok=True)
         if output.is_symlink():
             raise RuntimeError(f"Conflicting object {output}")
-        flags = ["-DwarningAsError=true"] if name in MODULES else []
+        flags = ["-DwarningAsError=true"] if name in modules else []
         subprocess.run(["lean", *flags, "-o", output, module_path(name, ".lean")],
                        env=env, cwd=src, check=True)
 
     pending = {}
-    print(f"Compiling {len(deps)} modules with the Pesin environment.", flush=True)
+    print(f"Compiling {len(deps)} modules.", flush=True)
     with ThreadPoolExecutor(max_workers=JOBS) as pool:
         while deps:
             for name in sorted(deps):
@@ -110,19 +116,28 @@ def verify(ly, et, work):
                     del deps[n]
                     print(f"Built {n}", flush=True)
 
-    subprocess.run(["lean", "-DwarningAsError=true", "test/Axioms.lean"],
-                   env=env, cwd=HERE, check=True)
+    tests = ["test/Flags.lean"]
+    if not flags_only:
+        tests.append("test/Axioms.lean")
+    for test in tests:
+        subprocess.run(["lean", "-DwarningAsError=true", test],
+                       env=env, cwd=HERE, check=True)
 
     def replay(n):
         subprocess.run(["leanchecker", "-v", n], cwd=src, env=env, check=True)
 
     with ThreadPoolExecutor(max_workers=JOBS) as pool:
-        list(pool.map(replay, MODULES))
-    print(f"PASS. Replayed {len(MODULES)} application modules.")
+        list(pool.map(replay, modules))
+    print(f"PASS. Replayed {len(modules)} application modules.")
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 3:
-        sys.exit("Usage: python3 check.py PATH_TO_LY PATH_TO_ERGODIC_THEORY")
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("ly", type=Path)
+    parser.add_argument("et", type=Path)
+    parser.add_argument("--flags-only", action="store_true")
+    args = parser.parse_args()
     with TemporaryDirectory(prefix="ly-graphs-") as tmp:
-        verify(Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve(), Path(tmp))
+        verify(args.ly.resolve(), args.et.resolve(), Path(tmp), args.flags_only)
