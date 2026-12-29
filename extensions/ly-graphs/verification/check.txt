@@ -1,0 +1,132 @@
+Compiling 100 modules with the Pesin environment.
+Built ErgodicTheory.Entropy.FactorMap
+Built ErgodicTheory.Entropy.Conditional.CondExpEquivariant
+Built BothTimes
+Built ErgodicTheory.Entropy.Partition.Basic
+Built InvariantGraphs.Comparison
+Built ErgodicTheory.Multifractal.LocalDimension
+Built InvariantGraphs.Entropy
+Built ShiftModel
+Built SlowSequence
+Built SmoothDynamics.ConeRates
+Built SmoothDynamics.ErgodicGraph
+Built SmoothDynamics.DerivativeCocycle
+Built SmoothDynamics.PesinBlocks
+Built SmoothDynamics.TorusShear
+Built SmoothDynamics.RiemannianVolume
+Built SmoothDynamics.TwoSpeed
+Built SmoothDynamics.WeightedPlaque
+Built TheoremBBridge.Mass
+Built TheoremBBridge.Uniform
+Built ErgodicTheory.Entropy.Conditional.Basic
+Built ErgodicTheory.Entropy.Partition.Join
+Built InvariantGraphs.ConditionalLaw
+Built TheoremBBridge.Comparison
+Built TheoremBBridge.ConditionalBalls
+Built ErgodicTheory.Multifractal.HausdorffDimension
+Built SmoothDynamics.HolderRemainder
+Built SmoothDynamics.RectangleMass
+Built ErgodicTheory.Entropy.Conditional.Continuity
+Built ErgodicTheory.Entropy.Conditional.Mono
+Built InvariantGraphs.MaskedKernel
+Built ErgodicTheory.Entropy.Partition.PreimageInvariance
+Built ErgodicTheory.Entropy.Partition.JoinSubadditive
+Built InvariantGraphs.Labels
+Built SmoothDynamicsErgodic.ExactDimension
+Built SmoothDynamicsErgodic.LowerDimension
+Built SmoothDynamics
+Built ErgodicTheory.Entropy.Partition.Pullback
+Built ErgodicTheory.Entropy.Conditional.Pullback
+Built InvariantGraphs.Partitions
+Built BallComparison
+Built ErgodicTheory.Entropy.KolmogorovSinai.Basic
+Built TheoremBBridge.FactorDimension
+Built ErgodicTheory.Entropy.Conditional.JointPullback
+Built ErgodicTheory.Entropy.Conditional.ChainRule
+Built ProductGeometry
+Built ErgodicTheory.Entropy.KolmogorovSinai.Bounds
+Built ErgodicTheory.Entropy.KolmogorovSinai.Join
+Built ErgodicTheory.Entropy.KolmogorovSinai.Infimum
+Built ErgodicTheory.Krieger.SMB.AlgoetCover
+Built ErgodicTheory.Krieger.SMB.InfoFunction
+Built ErgodicTheory.Entropy.KolmogorovSinai.System
+Built ErgodicTheory.Entropy.KolmogorovSinai.Mono
+Built ErgodicTheory.Entropy.Relative.Basic
+Built ErgodicTheory.Krieger.SMB.Basic
+Built ErgodicTheory.Entropy.FactorEntropy
+Built ErgodicTheory.Entropy.Generator
+Built ErgodicTheory.Entropy.Relative.System
+Built ErgodicTheory.Entropy.Conditional.BlockSubadditive
+Built ErgodicTheory.Entropy.AbramovRokhlinPartition
+Built ErgodicTheory.Entropy.Product.FactorBound
+Built ErgodicTheory.Entropy.Product.Rectangle
+Built ErgodicTheory.Entropy.Conditional.GivenPartition
+Built ErgodicTheory.Entropy.FactorGeneratorSaturate
+Built ErgodicTheory.Entropy.Relative.Conjugacy
+Built ErgodicTheory.Entropy.KolmogorovSinai.Pow
+Built ErgodicTheory.Entropy.AbramovRokhlinDefect
+Built ErgodicTheory.Entropy.Conditional.ChainRuleSigmaAlgebra
+Built InvariantGraphs.Coding
+Built ErgodicTheory.Entropy.Partition.JoinSigmaAlgebra
+Built ErgodicTheory.Krieger.SMB.Sharp
+Built ErgodicTheory.Entropy.KolmogorovSinai.CondBound
+Built ErgodicTheory.Entropy.Relative.MovingLimit
+Built ErgodicTheory.Krieger.SMB.Pointwise
+Built ErgodicTheory.Entropy.GeneratorTheorem
+Built SmoothDynamicsErgodic.FiltrationInfo
+Built SmoothDynamicsErgodic.Basic
+Built ErgodicTheory.Entropy.Conditional.RefiningLimit
+Built SmoothDynamicsErgodic.RectangleRate
+Built ErgodicTheory.Entropy.Product.Identity
+Built InvariantGraphs.ConcreteEntropy
+Built SmoothDynamicsErgodic.LedrappierYoung
+Built InvariantGraphs.StepTransport
+Built ErgodicTheory.Entropy.AbramovRokhlin
+Built InvariantGraphs
+Built TheoremBBridge.FactorComparison
+Built PartialEntropy
+Built Information
+Built PartitionBridge
+Built RateBridge
+Built Terminal
+Built GeometricBound
+Built FactorSplit
+Built EntropyOrder
+Built TheoremB
+Built LedrappierYoung.Core
+Built ConditionalDimension
+Built FiniteFlag
+Built CenterEntropy
+Built CenterFromFlag
+Built CenterJoint
+'InvariantGraphs.LedrappierYoung.finite_flag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.theoremA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.theoremC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.theoremB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.theoremB_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.FactorFlag.ofGeometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.theoremD_of_slope_comparisons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.Center.center_exact_of_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvariantGraphs.center_graph_from_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+TheoremBBridge.Comparison  17
+TheoremBBridge.Mass  2
+TheoremBBridge.Uniform  17
+TheoremBBridge.ConditionalBalls  4
+TheoremBBridge.FactorDimension  5
+TheoremBBridge.FactorComparison  5
+TheoremB  97
+CenterEntropy  5
+CenterFromFlag  4
+CenterJoint  8
+PASS. Audited 164 application declarations.
+replaying TheoremBBridge.Comparison
+replaying TheoremBBridge.Uniform
+replaying TheoremBBridge.Mass
+replaying TheoremBBridge.FactorDimension
+replaying TheoremBBridge.ConditionalBalls
+replaying TheoremBBridge.FactorComparison
+replaying CenterEntropy
+replaying TheoremB
+replaying CenterFromFlag
+replaying CenterJoint
+PASS. Replayed 10 application modules.

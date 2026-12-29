@@ -1,0 +1,30 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+mathlib v4.36.0 (fc4f59e577feb1a4956671bc04ac18aaaf8cd842)
+lean4-ledrappier-young 71467ae9fb1c76111f6a037cc51f642bab5eacc7
+lean4-ergodic-theory ae16fa3851e3ff46b64d05e3a2639662ece39863
+lean4-smooth-dynamics (additional LY modules) 99e1b8347d9fc008fee1f16cffbc23622464620f
+RenormalisationCLT c1d64fefda04df5a24ee4cdb93ed32deb82dcb69, compact imports.
+Full joint import and declaration audit using the precompiled application objects.
+lean -DwarningAsError=true test/All.lean
+Allowed axioms: propext Classical.choice Quot.sound
+
+'LedrappierYoung.theoremB_pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.conditional_invariance_of_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.Vertical.ProjectiveModel.theoremD_perturbation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LedrappierYoung.Vertical.ProjectiveModel.PositiveConclusion.angle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LedrappierYoung.Vertical.ProjectiveModel.NegativeConclusion.angle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LedrappierYoung.Vertical.theoremD_arc_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.CatModel.sharp_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.Vertical.theoremD_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.Fourier.fourier_examples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.Fourier.scalar_concentration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.Fourier.scalar_failure_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.Fourier.lift_failure_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LedrappierYoung.Fourier.eventually_separated_examples' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS. Audited 7000 distinct application declarations from 560 modules.

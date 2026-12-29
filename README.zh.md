@@ -149,11 +149,29 @@ bash replay-ergodic.sh
 | [ReturnWindow](SmoothDynamicsErgodic/ReturnWindow.lean)（可选） | 对任意 $0<u<v$，几乎每条轨道在所有充分大的 $(ut,vt)$ 中均访问给定正测集，再将回访时刻的估计推广至所有充分小的半径。 |
 | [LowerDimension](SmoothDynamicsErgodic/LowerDimension.lean)（可选） | 对每个严格小于下 Hausdorff 维数的固定指数，在几乎每个中心得到小球质量上界。 |
 
+## 可选的 Pesin 理论
+
+[快叶扩展](extensions/pesin/README.zh.md) 在正谱隙中构造单射浸入快叶，允许慢方向仍有正指数。对紧连通光滑黎曼流形上绝对连续的遍历不变概率，[fast_entropy_of_spectrum](extensions/pesin/PesinBridge/FastEntropyFormula.lean) 在指定阈值给出条件密度和快叶部分熵积分公式。这一定理可独立于图系统使用。
+
+设光滑因子映射的微分处处满射，纤维维数为正，且有连续不变截面。假设某个正基底指数大于图测度下的所有垂直指数。在上述基底假设下，[theoremA_formula](extensions/pesin/PesinBridge/TheoremAFormula.lean) 构造两个从属分割并证明部分熵损失非负。[theoremA_zero](extensions/pesin/PesinBridge/TheoremAZero.lean) 证明零损失等价于几乎处处整条快叶饱和。此时在整条叶的参数下，截面与投影互为微分同胚，两个方向的导数均局部 Hölder 连续。正损失等价于几乎处处不饱和。
+
+[theoremA](extensions/pesin/PesinBridge/TheoremA.lean) 将上述结论与正损失分支合并。记基底维数为 $k$，图测度为 $\nu$。若 $\Delta>0$，则最大垂直指数满足 $0<b<a$，并有 $\underline{\dim}_H\nu\ge k+(1/b-1/a)\Delta>k$ 和 $\underline{\dim}_B\Phi(M)\ge k+1-b/a$。[中文证明说明](extensions/pesin/TheoremA.zh.md) 介绍如何只用所选快叶和垂直方向推出这两条下界。
+
+[theoremC](extensions/pesin/PesinBridge/TheoremC.lean) 在正损失下选出零或一个正垂直指数 $\gamma$，将内蕴振荡的对数比限制在 $[\gamma/A,\gamma/a]$ 之间，并将下盒维估计改进为 $k+1-\gamma/a$。[two_graphs](extensions/pesin/PesinBridge/ExampleGraphs.lean) 在同一个猫映射上构造垂直谱相同、每个中心的振荡指数都不同的两个射影斜积。[中文说明](extensions/pesin/TheoremC.zh.md) 给出证明和适用范围。[一般 Fourier 例子](extensions/ly-graphs/Examples.zh.md) 给出非正交频率下的光滑射影斜积、逐点最优指数、完整快叶和精确盒维数。[猫映射的快熵](extensions/ly-graphs/CatEntropy.zh.md) 进一步给出图测度的精确维数。
+
+[非自治坐标模型](extensions/pesin/PesinBridge/AbsoluteHolonomy.lean) 还给出了平行横截面之间快叶 holonomy 的双向绝对连续性。扩展使用独立的 Lake 工程，主库的默认依赖保持不变。
+
+## 中心图与因子比较
+
+[提升映射只需 $C^1$ 的维数判据](extensions/pesin/PesinBridge/DRegularity.lean) 从维数没有增加推出典型快叶上的点态 Lipschitz 估计。[中心图的证明说明](extensions/pesin/TheoremD.zh.md) 列出中间定理需要的几何条件。
+
+[联合工程](extensions/ly-graphs/README.md) 接入独立的 Ledrappier–Young 库。[Theorem B](extensions/ly-graphs/TheoremBGeneral.lean) 从光滑因子映射和遍历测度构造双向旗标并给出维数比较。[逐点版本](extensions/ly-graphs/TheoremBPointwise.lean) 还允许中性方向。
+
+[Theorem D](extensions/ly-graphs/CenterGraphs.zh.md) 从二维环面的双曲整自同构出发，构造它与圆周恒等映射的乘积的统一 $C^1$ 邻域。对有绝对连续遍历概率且中心指数非零的 $C^2$ 扰动，得到严格 Hausdorff 维数增益、下盒维数估计和强弧上的夹角振荡指数。若二阶导数 Hölder 连续，还得到图测度的精确维数公式。[局部版本](extensions/ly-graphs/TheoremDLocal.lean) 给出正测度开集上的下盒维数下界和环境球中违反 Hölder 界的点所占的比例。
+
 ## 证明边界
 
-证明由 OpenAI Codex 辅助编写。公理检查的允许列表为 `propext`、`Classical.choice` 和
-`Quot.sound`。请另行阅读定理前提。库中没有断言已完成 Pesin 流形定理、
-一般光滑情形的 Ledrappier–Young 公式或等熵时的刚性定理。欢迎提交独立可复用的引理和对定理表述的审查。
+证明由 OpenAI Codex 辅助编写。公理检查只允许 `propext`、`Classical.choice` 和 `Quot.sound`。快叶扩展处理快空间维数为正的情形。Theorem A 有独立的直接证明。双向旗标与精确维数的依赖和适用条件见[联合工程](extensions/ly-graphs/README.md)。欢迎提交可复用的引理和对定理表述的审查。
 
 ## 开源许可
 
