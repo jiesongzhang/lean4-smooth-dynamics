@@ -137,7 +137,7 @@ This version also applies over the reals. -/
 theorem geomSum_surjective_of_fixed [CharZero k] [FiniteDimensional k V]
     {T : Module.End k V} {n : ℕ} (hn : 0 < n)
     (hfix : ∀ v : V, (T ^ n) v = v → T v = v) :
-    Function.Surjective (∑ i ∈ Finset.range n, T ^ i) := by
+    Function.Surjective ((∑ i ∈ Finset.range n, T ^ i) : Module.End k V) := by
   apply LinearMap.surjective_of_injective
   rw [← LinearMap.ker_eq_bot]
   apply eq_bot_iff.mpr
@@ -150,7 +150,8 @@ theorem geomSum_surjective_of_fixed [CharZero k] [FiniteDimensional k V]
 A nonzero kernel of the geometric sum would contain an eigenvector of `T`. -/
 theorem geomSum_surjective_of_spectrum [IsAlgClosed k] [CharZero k]
     [FiniteDimensional k V] {T : Module.End k V} (hT : NoTorsionEigenvalues T)
-    {n : ℕ} (hn : 0 < n) : Function.Surjective (∑ i ∈ Finset.range n, T ^ i) := by
+    {n : ℕ} (hn : 0 < n) :
+    Function.Surjective ((∑ i ∈ Finset.range n, T ^ i) : Module.End k V) := by
   let S : Module.End k V := ∑ i ∈ Finset.range n, T ^ i
   have hc : S * (T - 1) = (T - 1) * S :=
     (geom_sum_mul T n).trans (mul_geom_sum T n).symm
@@ -193,7 +194,8 @@ variable {k Γ L : Type*} [Field k] [Group Γ] [LieRing L] [LieAlgebra k L]
 /-- Finite-index invariance when the relevant geometric sums are onto.
 For each element of the larger subgroup we extract a positive power in the smaller one. -/
 theorem displacementIdeal_eq_of_geomSum (hle : H ≤ K) (hfin : H.relIndex K ≠ 0)
-    (hs : ∀ g ∈ K, ∀ n : ℕ, 0 < n → Function.Surjective (∑ i ∈ Finset.range n, ρ g ^ i)) :
+    (hs : ∀ g ∈ K, ∀ n : ℕ, 0 < n →
+      Function.Surjective ((∑ i ∈ Finset.range n, ρ g ^ i) : Module.End k L)) :
     displacementIdeal ρ H = displacementIdeal ρ K := by
   refine le_antisymm (displacementIdeal_mono hle) (displacementIdeal_le_iff.mpr ?_)
   intro g hg x

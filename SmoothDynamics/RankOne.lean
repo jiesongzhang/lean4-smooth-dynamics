@@ -6,9 +6,13 @@ Authors: Smooth Dynamics contributors
 module
 
 public import SmoothDynamics.RankOne.Absorption
+public import SmoothDynamics.RankOne.ChainRule
+public import SmoothDynamics.RankOne.Chart
 public import SmoothDynamics.RankOne.Displacement
 public import SmoothDynamics.RankOne.Endpoint
 public import SmoothDynamics.RankOne.Growth
+public import SmoothDynamics.RankOne.JetLimit
 public import SmoothDynamics.RankOne.Projection
+public import SmoothDynamics.RankOne.QuotientAction
 
 /-! # Rank-one factors and Anosov actions -/

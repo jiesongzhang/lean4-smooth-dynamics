@@ -60,6 +60,7 @@ theorem weighted_decay_of_mem_span (T : ℕ → V →ₗ[ℝ] V) (w : ℕ → �
     have hmul : Tendsto (fun n => ‖a‖ * (w n * ‖T n x‖)) atTop (𝓝 0) := by
       simpa only [mul_zero] using hx.const_mul ‖a‖
     refine hmul.congr' (Eventually.of_forall fun n => ?_)
+    change ‖a‖ * (w n * ‖T n x‖) = w n * ‖T n (a • x)‖
     rw [map_smul, norm_smul, mul_left_comm]
 
 /-- An inverse bound on the endpoint span and faster decay on the errors
