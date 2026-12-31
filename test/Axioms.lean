@@ -42,13 +42,17 @@ run_cmd do
       `SmoothDynamics.RankOne.Chart,
       `SmoothDynamics.RankOne.Displacement,
       `SmoothDynamics.RankOne.Endpoint,
+      `SmoothDynamics.RankOne.Fitting,
       `SmoothDynamics.RankOne.Growth,
       `SmoothDynamics.RankOne.Interpolation,
       `SmoothDynamics.RankOne.JetEmbedding,
       `SmoothDynamics.RankOne.JetLimit,
+      `SmoothDynamics.RankOne.JetProper,
       `SmoothDynamics.RankOne.JetRegularity,
+      `SmoothDynamics.RankOne.Plaque,
       `SmoothDynamics.RankOne.Projection,
       `SmoothDynamics.RankOne.QuotientAction,
+      `SmoothDynamics.RankOne.SecondOrder,
       `SmoothDynamics.RankOne.Splitting,
       `SmoothDynamics.RankOne.Wall] do
     unless byModule.contains mod do throwError "No declarations audited for {mod}"

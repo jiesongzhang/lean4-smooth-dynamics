@@ -151,6 +151,7 @@ theorem jetIncrement_derivative_le (hC : 0 ≤ C) (hs : 0 ≤ s)
   rw [pow_succ, mul_pow]
   ring
 
+omit [NormedAddCommGroup E] [NormedSpace ℝ E] in
 /-- Identify the sum of the corrections by telescoping and uniqueness of limits. -/
 theorem IsJetLimit.tsum_increment (hJ : IsJetLimit f T u J) {x : E}
     (hsum : Summable (fun n => jetIncrement f T u n x)) :

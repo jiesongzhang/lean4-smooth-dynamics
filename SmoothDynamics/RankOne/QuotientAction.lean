@@ -51,7 +51,7 @@ theorem fixed_of_noTorsion_baseChange [CharZero F] [IsAlgClosed F]
     rw [map_zero]
     have he := LinearMap.congr_fun (geom_sum_mul U n) w
     rw [mul_apply_eq_comp, LinearMap.sub_apply, LinearMap.sub_apply,
-      one_apply_eq_self, one_apply_eq_self, hw, sub_self] at he
+      one_apply_eq_self, hw, sub_self] at he
     exact he
   rw [LinearMap.sub_apply, one_apply_eq_self, sub_eq_zero] at hz
   change T.baseChange F ((1 : F) ⊗ₜ[k] v) = (1 : F) ⊗ₜ[k] v at hz

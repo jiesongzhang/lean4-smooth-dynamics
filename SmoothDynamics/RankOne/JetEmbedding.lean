@@ -33,6 +33,7 @@ variable {E V : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {f : E → E} {T : V ≃L[ℝ] V} {u J : E → V}
   {F : E →L[ℝ] E} {U : E →L[ℝ] V} {L : V →L[ℝ] E}
 
+omit [NormedSpace ℝ E] in
 /-- The limit in centered coordinates is itself centered. -/
 theorem IsJetLimit.map_zero (hJ : IsJetLimit f T u J) (hf : f 0 = 0) (hu : u 0 = 0) :
     J 0 = 0 := by
@@ -107,6 +108,7 @@ theorem exists_local_leftInverse [CompleteSpace E] {z : E} {m : ℕ∞ω} (hm : 
     L.contDiff.contDiffAt, ?_, hs.eventually_left_inverse⟩
   exact hs.to_localInverse.hasFDerivAt.comp (J z) L.hasFDerivAt
 
+omit [NormedSpace ℝ E] in
 /-- The local inverse suffices for injectivity on the entire contracting leaf. -/
 theorem IsJetLimit.injective_of_local_leftInverse (hJ : IsJetLimit f T u J)
     (hf : Injective f) (hconv : ∀ x, Tendsto (fun n => f^[n] x) atTop (𝓝 0))
@@ -143,6 +145,5 @@ theorem IsJetLimit.localInverse (hJ : IsJetLimit f T u J) (hS : IsOpen S) (h0 : 
       simpa only [norm_iteratedFDeriv_one] using
         jetIncrement_derivative_le hC hs hinv (hdef 1 n x hx)
   exact ⟨hsm, hd, exists_local_leftInverse (by simp) hsm hd hL⟩
-
 
 end SmoothDynamics.RankOne
