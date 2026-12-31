@@ -59,7 +59,7 @@ theorem uniform_growth_on_span (A : ℕ → V →ₗ[ℝ] V) (w : ℕ → ℝ)
     (hS : ∀ x ∈ S, ∃ C : ℝ, ∀ n, ‖A n x‖ ≤ C * w n) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ v ∈ Submodule.span ℝ S, ∀ n, ‖A n v‖ ≤ C * w n * ‖v‖ := by
   let E := Submodule.span ℝ S
-  letI : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let B : ℕ → E →L[ℝ] V := fun n =>
     (w n)⁻¹ • ((A n).comp E.subtype).toContinuousLinearMap
   have hnorm (n : ℕ) (x : E) : ‖B n x‖ = ‖A n x‖ / w n := by

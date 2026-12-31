@@ -42,9 +42,11 @@ run_cmd do
       `SmoothDynamics.RankOne.Displacement,
       `SmoothDynamics.RankOne.Endpoint,
       `SmoothDynamics.RankOne.Growth,
+      `SmoothDynamics.RankOne.Interpolation,
       `SmoothDynamics.RankOne.JetLimit,
       `SmoothDynamics.RankOne.Projection,
-      `SmoothDynamics.RankOne.QuotientAction] do
+      `SmoothDynamics.RankOne.QuotientAction,
+      `SmoothDynamics.RankOne.Wall] do
     unless byModule.contains mod do throwError "No declarations audited for {mod}"
     logInfo m!"{mod}: {byModule.getD mod 0} declarations"
   logInfo m!"Axiom audit passed for {n} declarations (including generated constants)."

@@ -38,7 +38,7 @@ theorem fixed_of_noTorsion_baseChange [CharZero F] [IsAlgClosed F]
     (hT : NoTorsionEigenvalues (T.baseChange F)) {n : ℕ} (hn : 0 < n)
     {v : V} (hv : (T ^ n) v = v) : T v = v := by
   let b := Module.Free.chooseBasis k V
-  haveI : FiniteDimensional F (F ⊗[k] V) := Module.Finite.of_basis (b.baseChange F)
+  have : FiniteDimensional F (F ⊗[k] V) := Module.Finite.of_basis (b.baseChange F)
   let U : Module.End F (F ⊗[k] V) := T.baseChange F
   let w := (1 : F) ⊗ₜ[k] v
   have hw : (U ^ n) w = w := by

@@ -166,7 +166,7 @@ theorem geomSum_surjective_of_spectrum [IsAlgClosed k] [CharZero k]
   apply LinearMap.surjective_of_injective
   rw [← LinearMap.ker_eq_bot]
   by_contra hker
-  haveI : Nontrivial (LinearMap.ker S) := Submodule.nontrivial_iff_ne_bot.mpr hker
+  have : Nontrivial (LinearMap.ker S) := Submodule.nontrivial_iff_ne_bot.mpr hker
   let U : Module.End k (LinearMap.ker S) := T.restrict hstable
   obtain ⟨μ, hμ⟩ := U.exists_eigenvalue
   obtain ⟨v, hv⟩ := hμ.exists_hasEigenvector

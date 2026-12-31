@@ -58,7 +58,7 @@ theorem retractChart_derivative (hR : HasFDerivAt R P 0) (hP : ∀ v, P (P v) = 
     (hsub.sub (P.hasFDerivAt.comp 0 hsub))
   refine h.congr_fderiv ?_
   ext v
-  simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.sub_apply,
+  simp only [add_apply, sub_apply,
     ContinuousLinearMap.comp_apply, ContinuousLinearMap.id_apply, map_sub, hP,
     sub_self, sub_zero]
   rw [add_comm, sub_add_cancel]
