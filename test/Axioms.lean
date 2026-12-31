@@ -35,7 +35,12 @@ run_cmd do
       `SmoothDynamics.GraphPacking, `SmoothDynamics.HolderRemainder, `SmoothDynamics.PartialGrowth,
       `SmoothDynamics.JacobianDistortion, `SmoothDynamics.IntervalVelocity, `SmoothDynamics.TorusShear,
       `SmoothDynamics.Frame, `SmoothDynamics.RiemannianVolume, `SmoothDynamics.Submersion,
-      `SmoothDynamics.WeightedPlaque] do
+      `SmoothDynamics.WeightedPlaque,
+      `SmoothDynamics.RankOne.Absorption,
+      `SmoothDynamics.RankOne.Displacement,
+      `SmoothDynamics.RankOne.Endpoint,
+      `SmoothDynamics.RankOne.Growth,
+      `SmoothDynamics.RankOne.Projection] do
     unless byModule.contains mod do throwError "No declarations audited for {mod}"
     logInfo m!"{mod}: {byModule.getD mod 0} declarations"
   logInfo m!"Axiom audit passed for {n} declarations (including generated constants)."

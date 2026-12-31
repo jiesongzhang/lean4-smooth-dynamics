@@ -192,3 +192,21 @@ example {k : ℕ} {q J l h : ℝ} (hq : 0 ≤ q) (hq' : q < 1) (hlh : l ≤ h)
   have b := a.compare le_rfl hq hq' le_rfl
   simp only [zero_div, Real.exp_zero, one_mul, div_one] at b
   exact ⟨le_antisymm (hlh.trans b.2) b.1, le_antisymm b.2 (b.1.trans hlh)⟩
+
+section RankOne
+open SmoothDynamics.RankOne
+
+/-- A squared loss with a ratio of one half still gives a null sequence. -/
+example : Filter.Tendsto (fun n : ℕ ↦ 3 * (1 + (n : ℝ)) ^ 2 * (1 / 2 : ℝ) ^ n)
+    Filter.atTop (𝓝 0) :=
+  polynomial_geometric_tendsto 3 2 (by norm_num) (by norm_num)
+
+/-- If the retained coordinate is constant, the jet identity is still exact. -/
+example {X V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    (H : X → V) (o : X) (P : V →ₗ[ℝ] V)
+    (h : ∀ v ∈ endpointSpan H (fun _ ↦ o), P v = v)
+    (hk : errorSpan H (fun _ ↦ o) ≤ LinearMap.ker P) (x : X) :
+    P (H x) = H o :=
+  projection_formula H (fun _ ↦ o) P h hk x
+
+end RankOne

@@ -10,5 +10,6 @@ public import SmoothDynamics.Dimension
 public import SmoothDynamics.Geometry
 public import SmoothDynamics.GraphEstimates
 public import SmoothDynamics.Hyperbolicity
+public import SmoothDynamics.RankOne
 
 /-! # Smooth dynamics in Lean 4 -/

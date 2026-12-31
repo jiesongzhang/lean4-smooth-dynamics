@@ -3,7 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 export LEAN_NUM_THREADS=1
-for file in SmoothDynamics/*.lean; do
+for file in SmoothDynamics/*.lean SmoothDynamics/RankOne/*.lean; do
     mod=${file%.lean}
     lake env leanchecker -v "${mod//\//.}"
 done
