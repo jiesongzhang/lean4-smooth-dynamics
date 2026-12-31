@@ -59,7 +59,7 @@ theorem fderiv_bound_at_scale (hh : 0 < h) (hK : 0 ≤ K) (hδ : 0 ≤ δ)
   have herror := hs.norm_image_sub_le_of_norm_fderiv_le' hf hder hx hy'
   rw [hdist] at herror
   have htri := norm_sub_norm_le (fderiv ℝ f x (y - x)) (f y - f x)
-  rw [norm_sub_rev] at htri
+  rw [norm_sub_rev (fderiv ℝ f x (y - x)) (f y - f x)] at htri
   have hvec : ‖fderiv ℝ f x (y - x)‖ ≤ δ + K * h * h := by
     linarith only [htri, herror, hosc y hdist]
   rw [hy, map_smul, norm_smul, Real.norm_of_nonneg hh.le, mul_comm] at hvec
@@ -147,7 +147,7 @@ theorem fderiv_small_model_bound {C m θ : ℝ} (hC : 0 ≤ C) (hK : 0 ≤ K)
     ‖fderiv ℝ f x‖ ≤ (C + K) * m ^ (θ / 2) := by
   let t := m ^ (θ / 2)
   have ht : 0 < t := Real.rpow_pos_of_pos hm _
-  have ht1 : t ≤ 1 := Real.rpow_le_one hm.le hm1 (half_nonneg hθ)
+  have ht1 : t ≤ 1 := Real.rpow_le_one hm.le hm1 (div_nonneg hθ (by norm_num))
   have hsub : closedBall x t ⊆ closedBall x 1 := closedBall_subset_closedBall ht1
   have hosc' : ∀ y, ‖y - x‖ = t → ‖f y - f x‖ ≤ C * m ^ θ := by
     intro y hy

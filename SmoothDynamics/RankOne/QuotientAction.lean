@@ -49,8 +49,10 @@ theorem fixed_of_noTorsion_baseChange [CharZero F] [IsAlgClosed F]
   have hz : (U - 1) w = 0 := by
     apply hinj
     rw [map_zero]
-    change ((∑ i ∈ Finset.range n, U ^ i) * (U - 1)) w = 0
-    rw [geom_sum_mul, LinearMap.sub_apply, one_apply_eq_self, hw, sub_self]
+    have he := LinearMap.congr_fun (geom_sum_mul U n) w
+    rw [mul_apply_eq_comp, LinearMap.sub_apply, LinearMap.sub_apply,
+      one_apply_eq_self, one_apply_eq_self, hw, sub_self] at he
+    exact he
   rw [LinearMap.sub_apply, one_apply_eq_self, sub_eq_zero] at hz
   change T.baseChange F ((1 : F) ⊗ₜ[k] v) = (1 : F) ⊗ₜ[k] v at hz
   rw [LinearMap.baseChange_tmul] at hz
@@ -112,7 +114,8 @@ def PreservesLieBracket (τ : Γ →* Module.End k L) : Prop :=
   ∀ (g : Γ) (x y : L), τ g ⁅x, y⁆ = ⁅τ g x, τ g y⁆
 
 /-- The multiplication rule and commutativity give equality of the two iterates. -/
-theorem commuting_apply (ρ : Γ →* Module.End k L) (g t : Γ) (x : L) :
+theorem commuting_apply {V : Type*} [AddCommGroup V] [Module k V]
+    (ρ : Γ →* Module.End k V) (g t : Γ) (x : V) :
     ρ g (ρ t x) = ρ t (ρ g x) := by
   change (ρ g * ρ t) x = (ρ t * ρ g) x
   rw [← map_mul, ← map_mul, mul_comm g t]

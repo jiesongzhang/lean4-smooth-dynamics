@@ -25,7 +25,7 @@ open scoped Topology
 
 namespace SmoothDynamics.RankOne
 
-variable {X V : Type*} [NormedAddCommGroup X] [NormedAddCommGroup V] [NormedSpace ℝ V]
+variable {X V : Type*} [NormedAddCommGroup X] [NormedAddCommGroup V]
 
 /-- Equation (2.2) with a polynomial radius loss. The exponent can be
 enlarged to an integer since the radius factor is at least one. -/
@@ -94,6 +94,8 @@ theorem PolynomialHolder.compare (h : PolynomialHolder H C θ d) {u v : ℕ → 
     hq h1 h.exponent_pos (fun n ↦ norm_nonneg _) (fun n ↦ norm_nonneg _) hdist hb
   simpa only [one_mul] using ht
 
+variable [NormedSpace ℝ V]
+
 /-- The wall argument, from growth of model orbits to (2.5).
 
 The endpoint bound uses the same degree in both time directions, as in
@@ -118,7 +120,6 @@ theorem wall_projection [FiniteDimensional ℝ V] (h : PolynomialHolder H C θ d
     rw [heq, hcomm]
     unfold endpointSpan
     exact Submodule.subset_span ⟨D n x, rfl⟩
-
   · intro x
     obtain ⟨M, _, hbound⟩ := hend x
     have hinv (n : ℕ) : ‖(D n).symm (π x)‖ ≤ M * (1 + (n : ℝ)) ^ e :=

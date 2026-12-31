@@ -37,15 +37,19 @@ run_cmd do
       `SmoothDynamics.Frame, `SmoothDynamics.RiemannianVolume, `SmoothDynamics.Submersion,
       `SmoothDynamics.WeightedPlaque,
       `SmoothDynamics.RankOne.Absorption,
+      `SmoothDynamics.RankOne.Blocks,
       `SmoothDynamics.RankOne.ChainRule,
       `SmoothDynamics.RankOne.Chart,
       `SmoothDynamics.RankOne.Displacement,
       `SmoothDynamics.RankOne.Endpoint,
       `SmoothDynamics.RankOne.Growth,
       `SmoothDynamics.RankOne.Interpolation,
+      `SmoothDynamics.RankOne.JetEmbedding,
       `SmoothDynamics.RankOne.JetLimit,
+      `SmoothDynamics.RankOne.JetRegularity,
       `SmoothDynamics.RankOne.Projection,
       `SmoothDynamics.RankOne.QuotientAction,
+      `SmoothDynamics.RankOne.Splitting,
       `SmoothDynamics.RankOne.Wall] do
     unless byModule.contains mod do throwError "No declarations audited for {mod}"
     logInfo m!"{mod}: {byModule.getD mod 0} declarations"
