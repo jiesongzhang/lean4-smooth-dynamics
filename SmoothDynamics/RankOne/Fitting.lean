@@ -78,16 +78,18 @@ theorem exists_fixed_of_unipotentOn [FiniteDimensional k V] {ρ : Γ →* Module
     obtain ⟨y, hy, hy0, hgy⟩ := fixed_of_power_zero (ρ g) U (hs g hg) n x hx hx0 hn
     have hyA : y ∈ A := by
       refine ⟨hy, ?_⟩
-      rw [LinearMap.mem_ker, LinearMap.sub_apply, one_apply_eq_self, hgy, sub_self]
+      change (ρ g - 1) y = 0
+      rw [LinearMap.sub_apply, one_apply_eq_self, hgy, sub_self]
     intro he
     rw [he] at hyA
     exact hy0 ((Submodule.mem_bot k).mp hyA)
   have ha (t : Γ) (ht : t ∈ K) (y : V) (hy : y ∈ A) : ρ t y ∈ A := by
     refine ⟨hs t ht y hy.1, ?_⟩
     have hgy : ρ g y = y := by
-      have h := hy.2
-      rwa [LinearMap.mem_ker, LinearMap.sub_apply, one_apply_eq_self, sub_eq_zero] at h
-    rw [LinearMap.mem_ker, LinearMap.sub_apply, one_apply_eq_self,
+      have h : (ρ g - 1) y = 0 := hy.2
+      rwa [LinearMap.sub_apply, one_apply_eq_self, sub_eq_zero] at h
+    change (ρ g - 1) (ρ t y) = 0
+    rw [LinearMap.sub_apply, one_apply_eq_self,
       commuting_apply ρ g t, hgy, sub_self]
   have hle : U ≤ A := by
     by_contra hn
@@ -95,8 +97,8 @@ theorem exists_fixed_of_unipotentOn [FiniteDimensional k V] {ρ : Γ →* Module
     have hd := Submodule.finrank_lt_finrank_of_lt hlt
     rw [hdim] at hd
     exact Nat.find_min hex hd ⟨A, hlt.le.trans hUW, hA, ha, rfl⟩
-  have h := (hle hx).2
-  rwa [LinearMap.mem_ker, LinearMap.sub_apply, one_apply_eq_self, sub_eq_zero] at h
+  have h : (ρ g - 1) x = 0 := (hle hx).2
+  rwa [LinearMap.sub_apply, one_apply_eq_self, sub_eq_zero] at h
 
 end FixedVectors
 
@@ -228,6 +230,7 @@ theorem fitting_eq_of_vertical_disjoint (hb : b ∈ K)
     have hs (g : Γ) (hg : g ∈ K) (x : L) (hx : x ∈ D ⊓ T) : ρ g x ∈ D ⊓ T := by
       refine ⟨?_, fittingKernel_invariant ρ b g x hx.2⟩
       have h : ρ g x - x ∈ D := sub_mem_displacementIdeal hg x
+      change ρ g x ∈ D
       simpa only [sub_add_cancel] using D.add_mem h hx.1
     obtain ⟨x, hx, hx0, hfix⟩ := exists_fixed_of_unipotentOn hne hs
       (fun g hg x hx => hu g hg x hx.2)

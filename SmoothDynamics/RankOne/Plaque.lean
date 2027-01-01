@@ -52,6 +52,7 @@ theorem smooth_of_jet_projection {J : E → V} {K : V → E} {R : E → E}
 def transportRetraction (h : X ≃ₜ E) (π : X → X) (z : E) : E :=
   h (π (h.symm z))
 
+omit [NormedSpace ℝ E] in
 /-- Pulling a retraction through a homeomorphism preserves idempotence. -/
 theorem transportRetraction_idempotent (h : X ≃ₜ E) {π : X → X}
     (hπ : ∀ x, π (π x) = π x) (z : E) :

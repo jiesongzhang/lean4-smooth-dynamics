@@ -34,21 +34,15 @@ namespace SmoothDynamics.RankOne
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] {f : E → F} {x : E} {h K δ : ℝ}
 
-/-- An oscillation bound on the sphere and a curvature bound throughout the
-closed ball control the operator norm of the derivative at the center. -/
-theorem fderiv_bound_at_scale (hh : 0 < h) (hK : 0 ≤ K) (hδ : 0 ≤ δ)
+/-- Bound the derivative using an increment estimate on a sphere and
+a modulus of continuity for the derivative throughout the ball. -/
+theorem fderiv_bound_of_variation (hh : 0 < h) (hK : 0 ≤ K) (hδ : 0 ≤ δ)
     (hf : ∀ y ∈ closedBall x h, DifferentiableAt ℝ f y)
-    (hf' : ∀ y ∈ closedBall x h, DifferentiableAt ℝ (fderiv ℝ f) y)
-    (hcurv : ∀ y ∈ closedBall x h, ‖fderiv ℝ (fderiv ℝ f) y‖ ≤ K)
+    (hder : ∀ z ∈ closedBall x h, ‖fderiv ℝ f z - fderiv ℝ f x‖ ≤ K * h)
     (hosc : ∀ y, ‖y - x‖ = h → ‖f y - f x‖ ≤ δ) :
     ‖fderiv ℝ f x‖ ≤ (δ + K * h * h) / h := by
   have hs := convex_closedBall x h
   have hx : x ∈ closedBall x h := mem_closedBall_self hh.le
-  have hder : ∀ z ∈ closedBall x h, ‖fderiv ℝ f z - fderiv ℝ f x‖ ≤ K * h := by
-    intro z hz
-    have hd : ‖z - x‖ ≤ h := by simpa only [mem_closedBall, dist_eq_norm] using hz
-    exact (hs.norm_image_sub_le_of_norm_fderiv_le hf' hcurv hx hz).trans
-      (mul_le_mul_of_nonneg_left hd hK)
   refine ContinuousLinearMap.opNorm_le_of_unit_norm (by positivity) ?_
   intro v hv
   let y := x + h • v
@@ -64,6 +58,23 @@ theorem fderiv_bound_at_scale (hh : 0 < h) (hK : 0 ≤ K) (hδ : 0 ≤ δ)
     linarith only [htri, herror, hosc y hdist]
   rw [hy, map_smul, norm_smul, Real.norm_of_nonneg hh.le, mul_comm] at hvec
   exact (le_div_iff₀ hh).mpr hvec
+
+/-- An oscillation bound on the sphere and a curvature bound throughout the
+closed ball control the operator norm of the derivative at the center. -/
+theorem fderiv_bound_at_scale (hh : 0 < h) (hK : 0 ≤ K) (hδ : 0 ≤ δ)
+    (hf : ∀ y ∈ closedBall x h, DifferentiableAt ℝ f y)
+    (hf' : ∀ y ∈ closedBall x h, DifferentiableAt ℝ (fderiv ℝ f) y)
+    (hcurv : ∀ y ∈ closedBall x h, ‖fderiv ℝ (fderiv ℝ f) y‖ ≤ K)
+    (hosc : ∀ y, ‖y - x‖ = h → ‖f y - f x‖ ≤ δ) :
+    ‖fderiv ℝ f x‖ ≤ (δ + K * h * h) / h := by
+  have hs := convex_closedBall x h
+  have hx : x ∈ closedBall x h := mem_closedBall_self hh.le
+  have hder : ∀ z ∈ closedBall x h, ‖fderiv ℝ f z - fderiv ℝ f x‖ ≤ K * h := by
+    intro z hz
+    have hd : ‖z - x‖ ≤ h := by simpa only [mem_closedBall, dist_eq_norm] using hz
+    exact (hs.norm_image_sub_le_of_norm_fderiv_le hf' hcurv hx hz).trans
+      (mul_le_mul_of_nonneg_left hd hK)
+  exact fderiv_bound_of_variation hh hK hδ hf hder hosc
 
 /-- The interpolation exponent `(1 - θ) / (2 - θ)` on a ball of
 radius at most one. The endpoint `θ = 0` allows a bound on increments. -/

@@ -226,4 +226,52 @@ theorem displacementIdeal_eq_of_finiteIndex [IsAlgClosed k] [CharZero k]
 
 end FiniteIndex
 
+section Rationality
+
+variable {k L Γ : Type*} [Field k] [Group Γ] [LieRing L] [LieAlgebra k L]
+
+/-- It suffices to check a bracket inclusion on spanning sets. -/
+theorem lie_mem_of_span {A B : Set L} {W : Submodule k L}
+    (h : ∀ x ∈ A, ∀ y ∈ B, ⁅x, y⁆ ∈ W) {x y : L}
+    (hx : x ∈ Submodule.span k A) (hy : y ∈ Submodule.span k B) : ⁅x, y⁆ ∈ W := by
+  induction hx using Submodule.span_induction with
+  | mem u hu =>
+    induction hy using Submodule.span_induction with
+    | mem v hv => exact h u hu v hv
+    | zero => rw [lie_zero]; exact W.zero_mem
+    | add v w _ _ hv hw => rw [lie_add]; exact W.add_mem hv hw
+    | smul a v _ hv => rw [lie_smul]; exact W.smul_mem a hv
+  | zero => rw [zero_lie]; exact W.zero_mem
+  | add u v _ _ hu hv => rw [add_lie]; exact W.add_mem hu hv
+  | smul a u _ hu => rw [smul_lie]; exact W.smul_mem a hu
+
+/-- The displacement ideal is spanned by its lattice vectors. The
+lattice need only be additive, span, and be stable under the bracket
+and the subgroup action. -/
+theorem span_displacement_lattice {ρ : Γ →* Module.End k L} {K : Subgroup Γ}
+    (S : AddSubgroup L) (hs : Submodule.span k (S : Set L) = ⊤)
+    (hb : ∀ x ∈ S, ∀ y ∈ S, ⁅x, y⁆ ∈ S)
+    (hm : ∀ g ∈ K, Set.MapsTo (ρ g) (S : Set L) S) :
+    Submodule.span k {x ∈ S | x ∈ displacementIdeal ρ K} =
+      (displacementIdeal ρ K).toSubmodule := by
+  let W := Submodule.span k {x ∈ S | x ∈ displacementIdeal ρ K}
+  have hall (x : L) : x ∈ Submodule.span k (S : Set L) := hs.symm ▸ Submodule.mem_top
+  have hbr (x y : L) (hy : y ∈ W) : ⁅x, y⁆ ∈ W :=
+    lie_mem_of_span (A := (S : Set L)) (B := {x ∈ S | x ∈ displacementIdeal ρ K}) (W := W)
+      (fun a ha b hb' ↦
+      Submodule.subset_span ⟨hb a ha b hb'.1, (displacementIdeal ρ K).lie_mem hb'.2⟩)
+        (hall x) hy
+  let I : LieIdeal k L := { W with lie_mem := fun {_ _} hy ↦ hbr _ _ hy }
+  refine le_antisymm (Submodule.span_le.mpr fun _ hx ↦ hx.2) ?_
+  suffices displacementIdeal ρ K ≤ I from this
+  apply displacementIdeal_le_iff.mpr
+  intro g hg x
+  have h : Submodule.span k (S : Set L) ≤ W.comap (ρ g - 1) := by
+    apply Submodule.span_le.mpr
+    intro y hy
+    exact Submodule.subset_span ⟨S.sub_mem (hm g hg hy) hy, sub_mem_displacementIdeal hg y⟩
+  exact h (hall x)
+
+end Rationality
+
 end SmoothDynamics.RankOne

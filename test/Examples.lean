@@ -209,4 +209,140 @@ example {X V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     P (H x) = H o :=
   projection_formula H (fun _ ↦ o) P h hk x
 
+/-- A neutral Jordan block can survive with its generalized vector.
+The quadratic graph determines the action on arbitrary off-graph vectors. -/
+example : ∃! P : JordanWall.V →ₗ[ℝ] JordanWall.V,
+    ∀ x, P (JordanWall.H x) = JordanWall.H (JordanWall.π x) := by
+  obtain ⟨P, _, hp⟩ := JordanWall.exists_projection
+  refine ⟨P, hp, fun Q hq ↦ ?_⟩
+  apply LinearMap.ext
+  rintro ⟨⟨u, z⟩, w⟩
+  exact (JordanWall.off_graph Q hq u w z).trans (JordanWall.off_graph P hp u w z).symm
+
+/-- A strict inequality is available even when the first trial order
+falls exactly on the spectral circle. -/
+example : ∃ d : ℕ, 1 < d ∧ (4 : ℝ) * (1 / 2 : ℝ) ^ d < 1 :=
+  exists_cut_order 4 (by norm_num) (by norm_num)
+
+/-- The first commutator in a Heisenberg triple gives a null line. -/
+example (p : Checks.Mat → ℝ) (h : Continuous p)
+    (hi : ∀ w : Checks.Mat, p ((1 + Checks.X) * w * (1 - Checks.X)) = p w) :
+    ∀ t : ℝ, p (t • Checks.Z) = p 0 :=
+  Checks.heisenberg_central h hi
+
+/-- The same inverse charts straighten both plaques and work for
+every order of convergence on every compact subdomain. -/
+example {X E : Type*} [MetricSpace X] [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E] [CompleteSpace E] {d : Set X} {v : X → E → E} {C : ℕ → ℝ}
+    (P : DensePlaques v d (ball 0 1) C) (hfix : ∀ x ∈ d, v x 0 = 0)
+    (hid : ∀ x ∈ d, ∀ z ∈ ball 0 1, v x (v x z) = v x z) :
+    ∃ (s : ℝ) (e : X → E → E), 0 < s ∧
+      (∀ i, ∀ y ∈ ball 0 s, v i (e i y) = e i (fderiv ℝ (v i) 0 y)) ∧
+      ∀ i k, ∀ K ⊆ ball (0 : E) s, IsCompact K →
+        TendstoUniformlyOn (fun x ↦ iteratedFDeriv ℝ k (e x))
+          (iteratedFDeriv ℝ k (e i)) (𝓝 i) K := by
+  obtain ⟨s, t, e, B, hs, ht, _, hD, h⟩ := P.uniform_children hfix hid
+  refine ⟨s, e, hs, fun i y hy ↦ ((h i).2.2 y hy).2.1, ?_⟩
+  intro i k K hK hc
+  exact hD.uniform_iteratedFDeriv_on_compact k i hc (hK.trans (ball_subset_ball ht.le))
+
+open scoped ContDiff Manifold
+
+/-- The compact manifold theorem supplies the separation scale. No
+expansivity or bi-Lipschitz bound on the marking is assumed. -/
+example {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    [I.Boundaryless] [MetricSpace M] [CompactSpace M] [ChartedSpace H M]
+    [IsManifold I ∞ M] [Bundle.RiemannianBundle (fun x : M ↦ TangentSpace I x)]
+    (g : M ≃ₘ⟮I, I⟯ M) (h : IsAnosov I g) :
+    ∃ ε > 0, ∀ p q : M, (∀ n : ℕ, dist (g^[n] p) (g^[n] q) < ε) →
+      (∀ n : ℕ, dist (g.symm^[n] p) (g.symm^[n] q) < ε) → p = q := by
+  obtain ⟨ε, he⟩ := h.expansive
+  exact ⟨ε, he.1, he.2⟩
+
+/-- The triangular return `T(y,w) = y + 2w` has fixed section `-y`.
+Here we recover it using the abstract fixed-section theorem. -/
+example : ∃ s : ℝ → ℝ, ContDiffAt ℝ ∞ s 0 ∧ ∀ᶠ y in 𝓝 0, s y = -y := by
+  let T := ContinuousLinearMap.fst ℝ ℝ ℝ + (2 : ℝ) • ContinuousLinearMap.snd ℝ ℝ ℝ
+  have h (v : ℝ) (he : fderiv ℝ T 0 (0, v) = v) : v = 0 := by
+    rw [T.hasFDerivAt.fderiv] at he
+    change (0 : ℝ) + 2 * v = v at he
+    linarith
+  obtain ⟨s, _, hs, hf, _⟩ := fixed_section T.contDiff.contDiffAt (map_zero T) h
+  refine ⟨s, hs, ?_⟩
+  filter_upwards [hf] with y hy
+  change y + 2 * s y = s y at hy
+  linarith
+
+/-- The scalar obstruction gives smoothness of an unknown real
+factor without requiring even a continuity assumption on it. -/
+example {a b : ℝ → ℝ → ℝ} {f : ℝ → ℝ} (ha : LocalSlices a (Ioo (-1) 1))
+    (hb : LocalSlices b (Ioo (-1) 1))
+    (hid : ∀ x ∈ Ioo (-1 : ℝ) 1, ∀ y ∈ Ioo (-1 : ℝ) 1, f x * f y = a x y - b y x) :
+    ContDiffAt ℝ ∞ f 0 :=
+  (real_smooth_of_two_copies isOpen_Ioo ha hb hid).contDiffAt
+    (isOpen_Ioo.mem_nhds ⟨by norm_num, by norm_num⟩)
+
 end RankOne
+
+open SmoothDynamics.RankOne Function Set Filter Topology Manifold
+open scoped ContDiff Manifold
+
+namespace PlaneTranslations
+
+local notation "Γ" => Multiplicative ℝ × Multiplicative ℝ
+private abbrev vertical : Subgroup Γ := (⊥ : Subgroup (Multiplicative ℝ)).prod ⊤
+
+noncomputable def action : Γ →* Equiv.Perm (ℝ × ℝ) where
+  toFun t := Equiv.addLeft (t.1.toAdd, t.2.toAdd)
+  map_one' := by ext x <;> simp
+  map_mul' s t := by ext x <;> simp [add_assoc]
+
+theorem maximal : IsMaximalFactor action vertical Prod.fst := by
+  refine ⟨isQuotientMap_fst, ?_, ?_⟩
+  · intro y
+    have h : (Prod.fst : ℝ × ℝ → ℝ) ⁻¹' {y} = range fun t : ℝ ↦ (y, t) := by
+      ext x
+      rcases x with ⟨u, v⟩
+      simp [eq_comm]
+    rw [h]
+    exact isPathConnected_range (continuous_const.prodMk continuous_id)
+  · rintro ⟨u, v⟩ ⟨w, z⟩
+    constructor
+    · intro h
+      refine h (fun x y ↦ x.1 = y.1) ⟨fun _ ↦ rfl, Eq.symm, Eq.trans⟩
+        (isClosed_eq (continuous_fst.fst) (continuous_snd.fst)) ?_
+      rintro ⟨⟨s, t⟩, hs, _⟩ x
+      change s = 1 at hs
+      simp [action, hs]
+    · intro h
+      change u = w at h
+      subst w
+      let t : vertical := ⟨(1, Multiplicative.ofAdd (z - v)), rfl, trivial⟩
+      have he : action t (u, v) = (u, z) := by simp [action, t]
+      rw [← he]
+      exact OrbitRelated.of_action _ t _
+
+/-- Recover the smooth horizontal action from the vertical fibers of
+the translation action on the plane. No transition maps are supplied. -/
+example : ∃ _ : ChartedSpace ℝ ℝ, IsManifold 𝓘(ℝ) ∞ ℝ ∧
+    IsSubmersion 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ) ∞ (Prod.fst : ℝ × ℝ → ℝ) ∧
+    ∃ b : (Γ ⧸ vertical) →* (ℝ ≃ₜ ℝ), (∀ t : Γ, ∀ x : ℝ, b t x = t.1.toAdd + x) ∧
+      ∀ t : Γ ⧸ vertical, ContMDiff 𝓘(ℝ) 𝓘(ℝ) ∞ (b t) := by
+  have ha (t : Γ) : ContMDiff 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, ℝ × ℝ) ∞ (action t) :=
+    contMDiff_iff_contDiff.mpr (contDiff_const.add contDiff_id)
+  have hp : ProductPatch 𝓘(ℝ, ℝ × ℝ) ℝ (Prod.fst : ℝ × ℝ → ℝ)
+      (OpenPartialHomeomorph.refl ℝ) := by
+    intro x _
+    refine IsSubmersionAtOfComplement.mk_of_charts (ContinuousLinearEquiv.refl ℝ (ℝ × ℝ))
+      (.refl _) (.refl _) (mem_univ _) (mem_univ _) ?_ ?_ (fun _ _ ↦ mem_univ _) ?_
+    · rw [← chartAt_self_eq (x := x)]
+      exact IsManifold.chart_mem_maximalAtlas _
+    · rw [← chartAt_self_eq (x := x.1)]
+      exact IsManifold.chart_mem_maximalAtlas _
+    · exact fun _ _ ↦ rfl
+  obtain ⟨a, hm, hs, b, ⟨hb, hsm⟩, _⟩ := maximal.smooth_base ha
+    (fun _ ↦ OpenPartialHomeomorph.refl ℝ) (fun _ ↦ mem_univ _) (fun _ ↦ hp)
+  exact ⟨a, hm, hs, b, fun t x ↦ hb t (x, 0), hsm⟩
+
+end PlaneTranslations

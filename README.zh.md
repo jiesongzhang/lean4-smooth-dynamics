@@ -15,6 +15,7 @@
 | [`SmoothDynamics.Conditioning`](SmoothDynamics/Conditioning.lean) | 条件测度、推前、柱集质量与过去分割 |
 | [`SmoothDynamics.Dimension`](SmoothDynamics/Dimension.lean) | 双速观测、熵、局部维数与横向估计 |
 | [`SmoothDynamics.GraphEstimates`](SmoothDynamics/GraphEstimates.lean) | 图测度、振荡、装填与加权覆盖估计 |
+| [`SmoothDynamics.RankOne`](SmoothDynamics/RankOne.lean) | 秩一因子、Anosov 元素与相对刚性。[已形式化的部分及所需假设](RankOne.md) |
 
 [遍历论扩展](SmoothDynamicsErgodic/README.md) 在 `test/` 下单独构建。
 不变图定理、Ledrappier–Young 公式等项目的入口和复现版本见[项目索引](extensions/README.md)。

@@ -21,7 +21,7 @@ Consider a family of twice differentiable functions with a common Hölder
 bound. We assume a composition equation with a contracting source map and
 uniform derivative estimates on the two outer maps. Once the coefficient of
 the highest derivative is at most one quarter, the derivatives of orders one
-and two are uniformly bounded. Interpolation takes place only on the image of
+and two have uniform bounds. Interpolation takes place only on the image of
 the contraction, where a fixed interior margin is available.
 
 This is the order-two case of Lemma 2.1 for maps to a real normed space.
@@ -174,7 +174,7 @@ private theorem composition_power_cost {a W M N q r γ : ℝ} (ha : 0 ≤ a) (hW
   have hhigh := mul_le_mul_of_nonneg_right hsmall ha
   have hp : 1 ≤ 1 + a := le_add_of_nonneg_right ha
   have hlow := mul_le_mul_of_nonneg_left
-    (Real.rpow_le_rpow_of_exponent_le hp (le_add_of_nonneg_right hγ))
+    (Real.rpow_le_rpow_of_exponent_le hp (show γ ≤ γ + γ from le_add_of_nonneg_right hγ))
     (mul_nonneg (mul_nonneg hM hW) hr)
   rw [Real.rpow_add (by positivity : 0 < 1 + a)] at hlow ⊢
   linarith only [hhigh, hlow]
@@ -219,7 +219,8 @@ theorem second_order_absorption {ι : Type*} (σ : ι → ι)
   have hub : ∀ j, ∀ x ∈ ball 0 1, ‖fderiv ℝ (fderiv ℝ (v j)) x‖ ≤ a j :=
     fun j x hx => (ha j).1 ⟨x, hx, rfl⟩
   have ha₀ : ∀ j, 0 ≤ a j :=
-    fun j => (norm_nonneg _).trans (hub j 0 (mem_ball_self zero_lt_one))
+    fun j => (norm_nonneg (fderiv ℝ (fderiv ℝ (v j)) 0)).trans
+      (hub j 0 (mem_ball_self zero_lt_one))
   let P := fun j => W * (1 + a j) ^ γ
   have hcomp : ∀ j, DerivativeBoundsOn (v j) (ball 0 1) (M * P (σ j) * q)
       ((N * (P (σ j)) ^ 2 + M * a (σ j)) * q ^ 2 + M * P (σ j) * r) := by

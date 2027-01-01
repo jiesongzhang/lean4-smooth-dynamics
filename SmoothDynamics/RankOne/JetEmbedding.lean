@@ -38,7 +38,7 @@ omit [NormedSpace ℝ E] in
 theorem IsJetLimit.map_zero (hJ : IsJetLimit f T u J) (hf : f 0 = 0) (hu : u 0 = 0) :
     J 0 = 0 := by
   have h (n : ℕ) : jetApprox f T u n 0 = 0 := by
-    rw [jetApprox, iterate_fixed hf n, hu, iterate_fixed (map_zero T.symm)]
+    rw [jetApprox, iterate_fixed hf n, hu, iterate_fixed (_root_.map_zero T.symm)]
   exact tendsto_nhds_unique (hJ 0) (tendsto_const_nhds.congr' (Eventually.of_forall
     fun n => (h n).symm))
 

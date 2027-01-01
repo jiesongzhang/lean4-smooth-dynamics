@@ -100,17 +100,16 @@ theorem jet_eventually_mapsTo {A : V ≃L[ℝ] V}
   obtain ⟨ε, hε, hball⟩ := Metric.mem_nhds_iff.mp hW
   have hlim := hA.mul_const R
   rw [zero_mul] at hlim
-  filter_upwards [hlim.eventually (gt_mem_nhds hε)] with n hn
-  intro v hv
-  apply hball
-  rw [Metric.mem_ball, dist_zero_right]
-  have he : (A ^ n) v = (A : V → V)^[n] v := by
-    clear hn hv
+  have he (n : ℕ) (v : V) : (A ^ n) v = (A : V → V)^[n] v := by
     induction n generalizing v with
     | zero => rfl
     | succ n ih =>
       rw [pow_succ, iterate_succ_apply]
       exact ih (A v)
+  filter_upwards [hlim.eventually (gt_mem_nhds hε)] with n hn
+  intro v hv
+  apply hball
+  rw [Metric.mem_ball, dist_zero_right]
   rw [← he]
   exact ((A ^ n).toContinuousLinearMap.le_opNorm_of_le (hR v hv)).trans_lt hn
 

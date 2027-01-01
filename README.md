@@ -15,6 +15,7 @@ Each topic re-exports the original modules. Existing single-module imports still
 | [`SmoothDynamics.Conditioning`](SmoothDynamics/Conditioning.lean) | Conditional measures, transport, cylinder masses and past partitions |
 | [`SmoothDynamics.Dimension`](SmoothDynamics/Dimension.lean) | Two observation speeds, entropy, local dimension and transverse estimates |
 | [`SmoothDynamics.GraphEstimates`](SmoothDynamics/GraphEstimates.lean) | Graph measures, oscillation, packing and weighted covering bounds |
+| [`SmoothDynamics.RankOne`](SmoothDynamics/RankOne.lean) | [Partial formalization](RankOne.md) of the results on rank-one factors, Anosov elements and relative rigidity |
 
 The [ergodic layer](SmoothDynamicsErgodic/README.md) builds separately from
 `test/`. For the invariant graph theorems, Ledrappier–Young formula and other
