@@ -28,14 +28,16 @@ namespace SmoothDynamics.RankOne.Coarse
 variable {X U W : Type*} [MetricSpace X] [NormedAddCommGroup U] [NormedSpace ℝ U]
     [NormedAddCommGroup W] [NormedSpace ℝ W] {e : X → W}
 
+omit [MetricSpace X] in
 private theorem move_iterate {F : X → X} {T : U ≃L[ℝ] U} {p : X → U → X}
     (hp : ∀ x z, F (p x z) = p (F x) (T z)) (x : X) (z : U) (n : ℕ) :
     F^[n] (p x z) = p (F^[n] x) ((T.toContinuousLinearMap ^ n) z) := by
   rw [clm_pow_iterate]
   induction n with
   | zero => rfl
-  | succ n ih => rw [iterate_succ_apply', ih, hp, iterate_succ_apply', iterate_succ_apply']; rfl
+  | succ n ih => rw [iterate_succ_apply', ih, hp, iterate_succ_apply', iterate_succ_apply']
 
+omit [MetricSpace X] in
 private theorem move_symm {F : Equiv.Perm X} {T : U ≃L[ℝ] U} {p : X → U → X}
     (hp : ∀ x z, F (p x z) = p (F x) (T z)) (x : X) (z : U) :
     F.symm (p x z) = p (F.symm x) (T.symm z) := by

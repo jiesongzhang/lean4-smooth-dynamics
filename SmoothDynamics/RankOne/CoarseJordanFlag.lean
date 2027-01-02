@@ -32,7 +32,7 @@ namespace RowPartition
 /-- The finite family of real idempotents written in the indexing
 convention of the slope retraction argument. -/
 noncomputable def flag (h : RowPartition A w v P) : LinearFlag Z N where
-  P i := if hi : i < N then (P ⟨i, hi⟩).toContinuousLinearMap else 0
+  P i := if hi : i < N then LinearMap.toContinuousLinearMap (P ⟨i, hi⟩) else 0
   cross := by
     intro i j hi hj hij z
     rw [dite_eq_left hi, dite_eq_left hj]
@@ -46,11 +46,10 @@ noncomputable def flag (h : RowPartition A w v P) : LinearFlag Z N where
     refine Eq.trans ?_ he
     apply Finset.sum_congr rfl
     intro i _
-    rw [dite_eq_left i.isLt]
-    rfl
+    rw [dite_eq_left i.isLt, LinearMap.coe_toContinuousLinearMap']
 
 theorem flag_projection (h : RowPartition A w v P) (i : Fin N) :
-    h.flag.P i.val = (P i).toContinuousLinearMap := by
+    h.flag.P i.val = LinearMap.toContinuousLinearMap (P i) := by
   simp [flag, i.isLt]
 
 theorem flag_nonzero (h : RowPartition A w v P) (i : Fin N) : h.flag.P i.val ≠ 0 := by

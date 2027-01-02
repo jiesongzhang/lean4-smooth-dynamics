@@ -47,21 +47,28 @@ theorem projection_fixed (x : LinearMap.range P) : P x.val = x.val := by
 
 variable [FiniteDimensional ℝ U]
 
+noncomputable def restrictEquiv (h : CentralProjection A P) (g : G) :
+    LinearMap.range P ≃L[ℝ] LinearMap.range P := by
+  let T := (A g).toLinearEquiv.toLinearMap.restrict
+    (p := LinearMap.range P) (q := LinearMap.range P) (h.mem_range g)
+  have hi : Injective T := by
+    intro x y he
+    exact Subtype.ext ((A g).injective (congrArg Subtype.val he))
+  exact (LinearEquiv.ofBijective T
+    ⟨hi, LinearMap.surjective_of_injective hi⟩).toContinuousLinearEquiv
+
 /-- Restrict every lattice element to the image of the same projection. -/
 noncomputable def restrictAction (h : CentralProjection A P) :
     G →* (LinearMap.range P ≃L[ℝ] LinearMap.range P) where
-  toFun g := by
-    let T := (A g).toLinearEquiv.toLinearMap.restrict
-      (p := LinearMap.range P) (q := LinearMap.range P) (h.mem_range g)
-    have hi : Injective T := by
-      intro x y he
-      exact Subtype.ext ((A g).injective (congrArg Subtype.val he))
-    exact (LinearEquiv.ofBijective T
-      ⟨hi, LinearMap.surjective_of_injective hi⟩).toContinuousLinearEquiv
-  map_one' := ContinuousLinearEquiv.ext fun x ↦ Subtype.ext
-    (congrArg (fun B : U ≃L[ℝ] U ↦ B x.val) (map_one A))
-  map_mul' g t := ContinuousLinearEquiv.ext fun x ↦ Subtype.ext
-    (congrArg (fun B : U ≃L[ℝ] U ↦ B x.val) (map_mul A g t))
+  toFun := h.restrictEquiv
+  map_one' := by
+    apply ContinuousLinearEquiv.ext
+    funext x
+    exact Subtype.ext (congrArg (fun B : U ≃L[ℝ] U ↦ B x.val) (map_one A))
+  map_mul' g t := by
+    apply ContinuousLinearEquiv.ext
+    funext x
+    exact Subtype.ext (congrArg (fun B : U ≃L[ℝ] U ↦ B x.val) (map_mul A g t))
 
 theorem restrictAction_apply (g : G) (x : LinearMap.range P) :
     (h.restrictAction g x).val = A g x.val := rfl

@@ -2,13 +2,16 @@
 
 [Manuscript v2](https://jiesongzhang.github.io/jzm/2701.0001v2/) · [Module index](Index.md) · [Examples](test/Examples.lean)
 
-**Partial formalization.** The regularity argument in §3.5 is proved in finite-dimensional coordinates. Theorems A and B still require geometric input beyond the hypotheses of the paper. The principal gaps are the original leaf parametrizations, the uniform comparison estimates for neutral plaques and the spanning property for the marked wall charts.
+**Partial formalization.** The regularity argument in §3.5 is proved in finite-dimensional coordinates. Theorems A and B still require geometric input beyond the hypotheses of the paper. The principal gaps are the local stable manifold input for both signs, the uniform comparison estimates for neutral plaques and the spanning property for the marked wall charts.
 
 ```lean
 import SmoothDynamics.RankOne
 open SmoothDynamics.RankOne
 
-#check Coarse.Original.anosov_iff_of_weights
+#check Coarse.Realization.anosov_iff_of_opposite_disks
+#check Coarse.Realization.anosov_iff_of_stable_atlases
+#check Coarse.exists_stable_summand
+#check Coarse.exists_projection_flag
 #check contDiffAt_of_plaques
 #check HomogeneousSpace.exists_power_smooth_of_estimates
 #check relative_rigidity
@@ -17,15 +20,26 @@ open SmoothDynamics.RankOne
 #check VerticalData.hyperbolic_deformation
 ```
 
-The sections refer to v2. The acting group is written multiplicatively in Lean.
+The sections refer to v2. The lattice is written additively for the smooth action. Its linear representation uses the multiplicative wrapper. The quotient in Lean is `G ⧸ Λ`. Inversion identifies it with the left quotient in the manuscript, and a right translation acts in Lean by left multiplication by the inverse.
 
 ## Theorem A
 
-**Anosov elements (§2).** [IsAnosov.expansive](SmoothDynamics/RankOne/AnosovExpansive.lean) proves expansivity on a compact smooth manifold without boundary, directly from the tangent splitting. [Coarse.Original.chamber_criterion](SmoothDynamics/RankOne/CoarseCriterion.lean) relates the Anosov property, expansivity, hyperbolicity of the model and nonvanishing of the coarse weights. `Coarse.Original.anosov_iff_model` specializes the criterion to a marked lattice quotient.
+**Anosov elements (§2).** [Coarse.Realization.anosov_iff_of_opposite_disks](SmoothDynamics/RankOne/CoarseOppositeCriterion.lean) starts with one Anosov element and local stable disks for its two signs. For every lattice element `b` it proves
 
-The [endpoint induction](SmoothDynamics/RankOne/CoarseFlag.lean) constructs successive retractions and complementary tangent projections from the original immersed leaf coordinates. [Coarse.Original.anosov_iff_of_weights](SmoothDynamics/RankOne/CoarseWeightCriterion.lean) specializes this argument to an action of the integer lattice. Expansivity makes each fixed-period set finite. [Rounding in the stabilizer](SmoothDynamics/RankOne/CoarseStabilizer.lean) produces wall elements at every periodic center. The [weight estimates](SmoothDynamics/RankOne/CoarseWeights.lean) yield polynomial bounds in both directions on the endpoint and exponential decay on the tail.
+```lean
+IsAnosov I (R.α b) ↔ ModelHyperbolic (realAction R.A (ofAdd b))
+```
 
-Inputs still include global parameters on the full summands, bi-Hölder markings, dense periodic centers and an expansive contracting element on each summand with a smooth ambient inverse extension. The [linear data](SmoothDynamics/RankOne/CoarseLattice.lean) include an ordered splitting, proportional weights within each block, polynomial growth bounds after factoring out the weights, and the identification of the tested weights with model eigenvalue moduli. Obtaining these data from the hypotheses of Theorem A remains open.
+The right side excludes complex eigenvalues of modulus one on the full linear model. No finite-index passage occurs. The [full atlas version](SmoothDynamics/RankOne/CoarseRealizationCriterion.lean) also accepts a finite family of starting directions whose tangent spaces form a direct sum.
+
+The proof derives the following inputs to the earlier [weight criterion](SmoothDynamics/RankOne/CoarseWeightCriterion.lean).
+
+* [Periodic centers](SmoothDynamics/RankOne/CoarsePeriodic.lean) are dense in every direction. The argument uses density of the rational hull and finiteness of the cosets with a fixed root order in a cocompact lattice. It works in arbitrary nilpotency class.
+* [Stable model coordinates](SmoothDynamics/RankOne/CoarsePeriodicModel.lean) cover exactly the points whose positive orbits approach the center orbit. The [intrinsic marking](SmoothDynamics/RankOne/CoarseIntrinsic.lean) is bi-Hölder on bounded disks. The proof uses [chord expansion](SmoothDynamics/RankOne/AnosovExpansive.lean), a compact maximum argument and the logarithmic group law.
+* [Extension of local plaques](SmoothDynamics/RankOne/CoarsePeriodicSmooth.lean) gives global immersed coordinates. [Opposite tangents](SmoothDynamics/RankOne/CoarseOpposite.lean) are transverse by an estimate on projected derivatives. A [common positive iterate](SmoothDynamics/RankOne/CoarseFullReturn.lean) contracts in the original parameters. A [smooth extension](SmoothDynamics/RankOne/CoarseExtension.lean) of the observed inverse supplies the ambient map.
+* The [stable summand](SmoothDynamics/RankOne/CoarseCharacterStable.lean) is an equivariant subspace and quotient of the original linear representation. [Real projections](SmoothDynamics/RankOne/CoarseJordanFlag.lean) group joint eigencharacters by positive proportionality of log moduli. [Generalized eigenvectors](SmoothDynamics/RankOne/CoarseJordanWeights.lean) give polynomial losses without a semisimplicity hypothesis. [Ordering the projections](SmoothDynamics/RankOne/CoarseOrderingData.lean) supplies the flag used by the [endpoint induction](SmoothDynamics/RankOne/CoarseFlag.lean).
+
+**Remaining hypotheses for A(i).** The [marked realization](SmoothDynamics/RankOne/CoarseRealization.lean) includes exponential coordinates, the inverse formula, smooth logarithmic multiplication and the equivariant model. Periodicity uses a nilpotent Lie algebra chart satisfying `ExponentialLaws` and `ProductCongruence`. The two charts may coincide. One also supplies a smooth injective immersion into a finite-dimensional space and [local stable disks](SmoothDynamics/RankOne/CoarsePeriodicGlobal.lean) in fixed parameter spaces of the correct total dimension. The disks must capture local stable orbits and have uniform smooth estimates. Their coordinate changes must extend to smooth bijections with injective derivatives and uniform upper and lower radial bounds, with upper factor below one. Deriving this data, including the fixed parameter spaces, from the stable manifold theorem and the bare Lie group hypotheses remains open.
 
 **Retractions and changes of origin (§§2–3, 5).** [exists_periodic_leaf_model](SmoothDynamics/RankOne/PeriodicLeaf.lean) constructs the finite-jet embedding of a globally attracting return in Euclidean coordinates with contracting derivative at the origin. The cutoff is the first omitted degree. [smooth_wall_on_manifold](SmoothDynamics/RankOne/ManifoldReturn.lean) uses the spectral bound on a parametrized stable leaf, the local Hölder bound and the model wall estimates. [neutral_quotient_chart](SmoothDynamics/RankOne/NeutralQuotient.lean) constructs a transverse coordinate on a reference plaque given the subgroup translations, spatial derivative bounds and a local section. The extension across a full preimage is treated below.
 
