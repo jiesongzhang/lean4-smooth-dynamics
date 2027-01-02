@@ -6,6 +6,7 @@ Authors: Smooth Dynamics contributors
 module
 
 public import SmoothDynamics.RankOne.CoarseCharacterBound
+public import SmoothDynamics.RankOne.CoarseCharacterProjection
 import Mathlib.Tactic.Choose
 
 /-!
@@ -42,7 +43,7 @@ theorem LatticeData.slope_character (R : LatticeData D k)
     (hq : ∀ m, Semiconj q (σ m) (R.A m))
     (i : Fin N) (hn : ∃ u, D.flag.P i.val (q u) ≠ 0) :
     ∃ χ : Multiplicative (Fin k → ℤ) →* ℂ,
-      (∀ m, ((σ m).baseChange ℂ).HasEigenvalue (χ m)) ∧
+      (∀ m, Module.End.HasEigenvalue ((σ m).baseChange ℂ) (χ m)) ∧
       ∀ φ ∈ R.W i, ∃ t : ℝ, 0 < t ∧ characterWeight χ = t • φ := by
   let r := (D.flag.P i.val).toLinearMap.comp q
   have hr (m) : Semiconj r (σ m) (R.A m) := by

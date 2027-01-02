@@ -85,7 +85,7 @@ theorem contracting_step (hg : IsAnosov I g) (he : ContMDiff I 𝓘(ℝ, W) ∞ 
   filter_upwards [hclose, hc', ball_mem_nhds (0 : J) one_pos] with u hcl hv hw
   rw [mem_ball, dist_zero_right] at hv hw
   have h₁ := hu x u hw.le 0 (by simp)
-  rw [comp_apply, comp_apply, P.zero, sub_zero, Real.rpow_one, ← dist_eq_norm] at h₁
+  simp only [comp_apply, P.zero, sub_zero, Real.rpow_one, ← dist_eq_norm] at h₁
   have h₂ := hl (g.toEquiv^[n] x) (c u) hv.le 0 (by simp)
   have act : g.toEquiv^[n] (p x u) = p (g.toEquiv^[n] x) (c u) := (h n).chart x u
   rw [comp_apply, comp_apply, P.zero, sub_zero, ← act, ← dist_eq_norm] at h₂

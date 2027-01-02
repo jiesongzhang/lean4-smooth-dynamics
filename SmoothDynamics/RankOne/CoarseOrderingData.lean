@@ -42,18 +42,18 @@ theorem rowCharacter_negative
   let T := A (ofAdd a)
   have he (x : Z) : f (T x) = χ (ofAdd a) * f x :=
     congrArg (fun u : Z →L[ℝ] ℂ ↦ u x) (hχ (ofAdd a))
-  have hi (n : ℕ) : f ((T ^ 1)^[n] z) = χ (ofAdd a) ^ n * f z := by
-    rw [pow_one]
+  have hi (n : ℕ) : f (T^[n] z) = χ (ofAdd a) ^ n * f z := by
     induction n with
     | zero => rw [iterate_zero_apply, pow_zero, one_mul]
     | succ n ih => rw [iterate_succ_apply', he, ih, pow_succ', mul_assoc]
-  obtain ⟨B, q, _, hq, hq', hB⟩ := model_decay ha (m := 1) one_pos
+  obtain ⟨B, q, _, hq, hq', hB⟩ := model_decay ha Nat.one_pos
+  rw [pow_one] at hB
   have ht : Tendsto (fun n : ℕ ↦ ‖f‖ * (B * q ^ n * ‖z‖)) atTop (𝓝 0) := by
     simpa only [mul_zero, zero_mul] using
       (((tendsto_pow_atTop_nhds_zero_of_lt_one hq.le hq').const_mul B).mul_const ‖z‖).const_mul ‖f‖
   obtain ⟨n, hn⟩ := (ht.eventually (gt_mem_nhds (norm_pos_iff.mpr hz))).exists
-  have hs : ‖(T ^ 1)^[n] z‖ ≤ B * q ^ n * ‖z‖ := by
-    simpa only [iterate_fixed (map_zero (A (ofAdd a) ^ 1)) n, sub_zero] using hB n z 0
+  have hs : ‖T^[n] z‖ ≤ B * q ^ n * ‖z‖ := by
+    simpa only [iterate_fixed (map_zero (A (ofAdd a))) n, sub_zero] using hB n z 0
   have hu := (f.le_opNorm _).trans (mul_le_mul_of_nonneg_left hs (norm_nonneg _))
   rw [hi, norm_mul, norm_pow] at hu
   by_contra! h

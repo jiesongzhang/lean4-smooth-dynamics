@@ -8,6 +8,7 @@ module
 public import SmoothDynamics.RankOne.CoarseOrderingCriterion
 public import SmoothDynamics.RankOne.CoarseJordanFlag
 public import SmoothDynamics.RankOne.CoarseExtension
+public import SmoothDynamics.RankOne.CoarseSummand
 public import Mathlib.Dynamics.PeriodicPts.Defs
 import Mathlib.Tactic.Choose
 
@@ -32,16 +33,6 @@ section One
 
 variable {M : Type*} {J : Type u} [MetricSpace M] [NormedAddCommGroup J]
     [NormedSpace ℝ J]
-
-/-- The original full leaf coordinates with the lattice action. -/
-structure Summand (p : M → J → M) (Z : Type*) [NormedAddCommGroup Z] [NormedSpace ℝ Z]
-    (k : ℕ) [AddAction (Fin k → ℤ) M] where
-  marking : Marking M Z J
-  A : Multiplicative (Fin k → ℤ) →* (Z ≃L[ℝ] Z)
-  a : Fin k → ℤ
-  stable : gelfandRadius (A (ofAdd a)).toContinuousLinearMap < 1
-  acts : ∀ m, Acts marking p (fun x ↦ m +ᵥ x) (A (ofAdd m))
-  contracts : ∀ x, ‖fderiv ℝ (marking.change (fun y ↦ a +ᵥ y) (A (ofAdd a)) x) 0‖ < 1
 
 variable {k : ℕ} {Z E H : Type*} {W : Type u} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]

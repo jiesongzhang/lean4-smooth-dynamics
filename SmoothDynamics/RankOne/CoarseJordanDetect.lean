@@ -56,8 +56,12 @@ theorem CentralProjection.detect (h : CentralProjection A P) (hn : P ≠ 0) :
   let V : Submodule ℂ (Z →L[ℝ] ℂ) :=
     { carrier := {u | ∀ z, u (P z) = u z}
       zero_mem' := fun _ ↦ rfl
-      add_mem' := fun _ _ hu hv z ↦ congrArg₂ (· + ·) (hu z) (hv z)
-      smul_mem' := fun c _ hu z ↦ congrArg (c • ·) (hu z) }
+      add_mem' := by
+        intro u v hu hv z
+        exact congrArg₂ (· + ·) (hu z) (hv z)
+      smul_mem' := by
+        intro c u hu z
+        exact congrArg (c • ·) (hu z) }
   have hv : V ≠ ⊥ := by
     obtain ⟨x, hx⟩ : ∃ x, P x ≠ 0 := by
       by_contra! he

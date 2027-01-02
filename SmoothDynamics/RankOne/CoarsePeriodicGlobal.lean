@@ -76,8 +76,8 @@ theorem small_along (F : X ≃ₜ X) (R : ℝ) (hr : 0 < r) :
     induction n with
     | zero => simp [along]
     | succ n ih =>
-      rw [along, comp_apply, pow_succ', mul_assoc]
-      exact (hc _ _).trans (mul_le_mul_of_nonneg_left ih ha.le)
+      rw [pow_succ', mul_assoc]
+      exact (hc (F^[n] x) (along F c n x z)).trans (mul_le_mul_of_nonneg_left ih ha.le)
   have ht : Tendsto (fun n : ℕ ↦ a ^ n * R) atTop (𝓝 0) := by
     simpa only [zero_mul] using (tendsto_pow_atTop_nhds_zero_of_lt_one ha.le ha').mul_const R
   filter_upwards [ht.eventually (gt_mem_nhds hr)] with n hn x z hz
@@ -97,8 +97,8 @@ private theorem propagate (x : X) (z : E) (y : X) (n : ℕ) (hn : ‖along F c n
   suffices ‖along F c k x z‖ < r ∧ F^[k] y = p (F^[k] x) (along F c k x z) from this.2
   induction hk with
   | refl => exact ⟨hn, he⟩
-  | step k _ ih =>
-    refine ⟨S.step.preserves ih.1 _, ?_⟩
+  | @step k _ ih =>
+    refine ⟨S.step.preserves ih.1 (F^[k] x), ?_⟩
     rw [iterate_succ_apply', ih.2, S.cov _ _ ih.1, iterate_succ_apply']
     rfl
 
@@ -117,6 +117,7 @@ theorem exists_extension : ∃ P : X → E → X, ∀ x z (n : ℕ), ‖along F 
   obtain ⟨k, hk, hk'⟩ := ((hP x z).and (S.propagate x z y n hn hy)).exists
   rwa [F.injective.iterate k (hk.trans hk'.symm)]
 
+omit [NormedAddCommGroup E] in
 private theorem shifted (F : X ≃ₜ X) (c : X → E → E) (n : ℕ) (x : X) (z : E) :
     along F c (n + 1) x z = along F c n (F x) (c x z) := by
   induction n with
@@ -156,8 +157,11 @@ theorem joint_extension : Continuous (uncurry P) := by
     filter_upwards [ha.norm.continuousAt.eventually (gt_mem_nhds h)] with a ha'
     exact expression hP _ _ _ ha'
   apply ContinuousAt.congr _ he.symm
+  let f := fun a : X × E ↦ (F^[n] a.1, along F c n a.1 a.2)
+  have hf : Continuous f := ((F.continuous.iterate n).comp continuous_fst).prodMk ha
+  have hp : ContinuousAt (uncurry p) (f (x, z)) := S.joint (F^[n] x) _ h
   exact (F.symm.continuous.iterate n).continuousAt.comp
-    ((S.joint _ _ h).comp (((F.continuous.iterate n).comp continuous_fst).prodMk ha).continuousAt)
+    (hp.comp (x := (x, z)) (f := f) hf.continuousAt)
 
 include S hP in
 /-- The local orbit test extends to a stable atlas covering the whole

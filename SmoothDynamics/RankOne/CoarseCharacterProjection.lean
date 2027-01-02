@@ -31,7 +31,7 @@ variable {U Z : Type*} [NormedAddCommGroup U] [NormedSpace ℝ U]
 of the complexification. -/
 theorem eigenvalue_of_covector [FiniteDimensional ℝ U] (B : Module.End ℝ U)
     {μ : ℂ} {f : U →ₗ[ℝ] ℂ} (hf : f ≠ 0) (he : f.comp B = μ • f) :
-    (B.baseChange ℂ).HasEigenvalue μ := by
+    Module.End.HasEigenvalue (B.baseChange ℂ) μ := by
   have hl : (f.liftBaseChange ℂ).comp (B.baseChange ℂ) = μ • f.liftBaseChange ℂ := by
     rw [← LinearMap.liftBaseChange_comp, he]
     exact map_smul (LinearMap.liftBaseChangeEquiv ℂ) μ f
@@ -49,7 +49,8 @@ theorem eigenvalue_of_covector [FiniteDimensional ℝ U] (B : Module.End ℝ U)
 
 variable {G : Type*} [CommGroup G]
 
-private noncomputable def onCovectors (σ : G →* Module.End ℝ U) : G →* Module.End ℂ (U →ₗ[ℝ] ℂ) where
+private noncomputable def onCovectors (σ : G →* Module.End ℝ U) :
+    G →* Module.End ℂ (U →ₗ[ℝ] ℂ) where
   toFun g :=
     { toFun := fun f ↦ f.comp (σ g)
       map_add' := fun _ _ ↦ rfl
@@ -74,7 +75,7 @@ The equivariant map need only be nonzero. -/
 theorem character_of_projection [FiniteDimensional ℝ U]
     (σ : G →* Module.End ℝ U) (A : G →* (Z ≃L[ℝ] Z)) (r : U →ₗ[ℝ] Z)
     (hr : ∀ m, Semiconj r (σ m) (A m)) (hn : ∃ u, r u ≠ 0) :
-    ∃ χ : G →* ℂ, (∀ m, ((σ m).baseChange ℂ).HasEigenvalue (χ m)) ∧
+    ∃ χ : G →* ℂ, (∀ m, Module.End.HasEigenvalue ((σ m).baseChange ℂ) (χ m)) ∧
       ∃ (l : Z →ₗ[ℝ] ℂ) (u : U), l (r u) ≠ 0 ∧ ∀ m, l (A m (r u)) = χ m * l (r u) := by
   let T : (U →ₗ[ℝ] ℂ) ≃ₗ[ℂ] ((ℂ ⊗[ℝ] U) →ₗ[ℂ] ℂ) := LinearMap.liftBaseChangeEquiv ℂ
   let : FiniteDimensional ℂ (U →ₗ[ℝ] ℂ) :=

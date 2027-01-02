@@ -117,7 +117,7 @@ theorem disk_holder {a b : X → U → ℝ} (ha : Continuous (uncurry a))
     ∀ᶠ θ : ℝ in 𝓝[>] 0, ∃ L : ℝ, 0 < L ∧ ∀ x z, ‖z‖ ≤ δ → a x z ≤ L * b x z ^ θ := by
   let := FiniteDimensional.proper ℝ U
   let S := closedBall (0 : U) δ
-  letI : CompactSpace S := isCompact_iff_compactSpace.mp (isCompact_closedBall _ _)
+  let : CompactSpace S := isCompact_iff_compactSpace.mp (isCompact_closedBall _ _)
   let R : X × S → X × U := fun p ↦ (p.1, p.2.val)
   have hR : Continuous R := continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd)
   obtain ⟨r, hr, hs⟩ := Metric.mem_nhds_iff.mp hd

@@ -5,7 +5,9 @@ Authors: Smooth Dynamics contributors
 -/
 module
 
+public import SmoothDynamics.RankOne.CoarseCharacterProjection
 public import SmoothDynamics.RankOne.CoarseCharacterRestriction
+public import SmoothDynamics.RankOne.CoarseJordanDetect
 public import SmoothDynamics.RankOne.CoarseJordanRadius
 
 /-!
@@ -25,6 +27,34 @@ namespace SmoothDynamics.RankOne.Coarse
 variable {k : ℕ} {U : Type*} [NormedAddCommGroup U] [NormedSpace ℝ U]
     [FiniteDimensional ℝ U] {A : Multiplicative (Fin k → ℤ) →* (U ≃L[ℝ] U)}
     {a : Fin k → ℤ}
+
+/-- The lifted row is fixed by the projection on the full space. -/
+theorem CentralProjection.lift_row {P : Module.End ℝ U} (h : CentralProjection A P) {χ}
+    (hχ : χ ∈ charactersIn (rowAction h.restrictAction) ⊤) :
+    ∃ f : U →L[ℝ] ℂ, f ≠ 0 ∧ Eigenrow A χ f ∧ ∀ x, f (P x) = f x := by
+  obtain ⟨l, _, hl, he⟩ := hχ
+  let f := l.comp P.rangeRestrict.toContinuousLinearMap
+  refine ⟨f, ?_, ?_, ?_⟩
+  · intro hz
+    apply hl
+    refine ContinuousLinearMap.ext fun x ↦ ?_
+    obtain ⟨u, rfl⟩ := P.surjective_rangeRestrict x
+    exact congrArg (fun v : U →L[ℝ] ℂ ↦ v u) hz
+  · intro g x
+    change l (P.rangeRestrict (A g x)) = χ g * l (P.rangeRestrict x)
+    rw [h.restrictAction_projection g x]
+    exact eigenrow_iff.mpr he g _
+  · intro x
+    apply congrArg l
+    exact Subtype.ext (LinearMap.congr_fun h.idem.eq x)
+
+/-- Unit eigenvalues on the real model can be tested by complex rows. -/
+theorem row_hyperbolic (ha : ModelHyperbolic (realAction A (ofAdd a)))
+    {χ} (hχ : χ ∈ charactersIn (rowAction A) ⊤) : ‖χ (ofAdd a)‖ ≠ 1 := by
+  obtain ⟨f, _, hf, he⟩ := hχ
+  have hn : f.toLinearMap ≠ 0 := fun h ↦ hf (ContinuousLinearMap.ext (LinearMap.congr_fun h))
+  refine ha _ (eigenvalue_of_covector _ hn ?_)
+  exact LinearMap.ext (eigenrow_iff.mpr he (ofAdd a))
 
 /-- A simultaneous real splitting into the contracting and expanding
 parts of a single hyperbolic model element. -/

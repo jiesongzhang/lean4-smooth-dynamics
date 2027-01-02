@@ -5,7 +5,7 @@ Authors: Smooth Dynamics contributors
 -/
 module
 
-public import SmoothDynamics.RankOne.CoarseCharacterProjection
+public import SmoothDynamics.RankOne.CoarseCharacters
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring

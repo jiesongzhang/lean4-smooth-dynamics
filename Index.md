@@ -58,6 +58,7 @@ Each module below can be imported separately as `SmoothDynamics.RankOne.<Module>
 | [CoarseForward](SmoothDynamics/RankOne/CoarseForward.lean) | Exponential contraction of forward-close pairs |
 | [CoarseFrame](SmoothDynamics/RankOne/CoarseFrame.lean) | Choosing bounded parameters for a continuous family of projections |
 | [CoarseFull](SmoothDynamics/RankOne/CoarseFull.lean) | A uniform full atlas from pointwise direct sums |
+| [CoarseFullReturn](SmoothDynamics/RankOne/CoarseFullReturn.lean) | The lattice element used for absorption |
 | [CoarseGerm](SmoothDynamics/RankOne/CoarseGerm.lean) | Uniform germs in a stable coordinate space |
 | [CoarseHolder](SmoothDynamics/RankOne/CoarseHolder.lean) | Hölder control in the original stable coordinates |
 | [CoarseImmersed](SmoothDynamics/RankOne/CoarseImmersed.lean) | Smooth chart changes from smooth actions and immersed full leaves |
@@ -80,6 +81,7 @@ Each module below can be imported separately as `SmoothDynamics.RankOne.<Module>
 | [CoarseLeafHolder](SmoothDynamics/RankOne/CoarseLeafHolder.lean) | From a topological leaf correspondence to a bi-Hölder marking |
 | [CoarseLift](SmoothDynamics/RankOne/CoarseLift.lean) | Lifting smooth families through immersions |
 | [CoarseLinear](SmoothDynamics/RankOne/CoarseLinear.lean) | Linear slope decomposition and its topological transport |
+| [CoarseLocalCriterion](SmoothDynamics/RankOne/CoarseLocalCriterion.lean) | A chamber criterion from local stable disks |
 | [CoarseMarked](SmoothDynamics/RankOne/CoarseMarked.lean) | A contracting step seen in model logarithm coordinates |
 | [CoarseMarking](SmoothDynamics/RankOne/CoarseMarking.lean) | A bi-Hölder model marking in the full plaque coordinates |
 | [CoarseModelChamber](SmoothDynamics/RankOne/CoarseModelChamber.lean) | The chamber criterion from full marked charts and linear estimates |
@@ -98,9 +100,12 @@ Each module below can be imported separately as `SmoothDynamics.RankOne.<Module>
 | [CoarsePeriodicModel](SmoothDynamics/RankOne/CoarsePeriodicModel.lean) | Constructing the stable chart of the marked model |
 | [CoarsePeriodicProduct](SmoothDynamics/RankOne/CoarsePeriodicProduct.lean) | Comparing chords using the logarithmic product |
 | [CoarsePeriodicRoots](SmoothDynamics/RankOne/CoarsePeriodicRoots.lean) | Roots of a subgroup in a nilpotent group |
+| [CoarsePeriodicSmooth](SmoothDynamics/RankOne/CoarsePeriodicSmooth.lean) | Smoothness of the extended stable charts |
 | [CoarsePowers](SmoothDynamics/RankOne/CoarsePowers.lean) | Smoothness and contraction of full returns at periodic centers |
 | [CoarseRate](SmoothDynamics/RankOne/CoarseRate.lean) | Signed model bounds from a common full marking |
 | [CoarseRay](SmoothDynamics/RankOne/CoarseRay.lean) | Contracting rays from model estimates in the original coordinates |
+| [CoarseRealization](SmoothDynamics/RankOne/CoarseRealization.lean) | A marked lattice realization |
+| [CoarseRealizationCriterion](SmoothDynamics/RankOne/CoarseRealizationCriterion.lean) | A spectral test from full stable atlases |
 | [CoarseRegular](SmoothDynamics/RankOne/CoarseRegular.lean) | Restriction of full plaques to smooth slope charts |
 | [CoarseReturnStep](SmoothDynamics/RankOne/CoarseReturnStep.lean) | Choosing the contracting step on an original leaf |
 | [CoarseScale](SmoothDynamics/RankOne/CoarseScale.lean) | Uniform unit disks after a sufficiently small dilation |
@@ -110,6 +115,7 @@ Each module below can be imported separately as `SmoothDynamics.RankOne.<Module>
 | [CoarseSpectral](SmoothDynamics/RankOne/CoarseSpectral.lean) | Endpoint deletion from periodic wall returns |
 | [CoarseStabilizer](SmoothDynamics/RankOne/CoarseStabilizer.lean) | Rounding wall directions in a periodic stabilizer |
 | [CoarseStep](SmoothDynamics/RankOne/CoarseStep.lean) | Strengthening a single contraction along a family of plaques |
+| [CoarseSummand](SmoothDynamics/RankOne/CoarseSummand.lean) | A full contracting summand of the original lattice |
 | [CoarseTail](SmoothDynamics/RankOne/CoarseTail.lean) | The parent model space and its transported parametrization |
 | [CoarseWallSequence](SmoothDynamics/RankOne/CoarseWallSequence.lean) | Periodic wall extensions from marked full returns |
 | [CoarseWeightCriterion](SmoothDynamics/RankOne/CoarseWeightCriterion.lean) | Testing an element from weights of the original action |

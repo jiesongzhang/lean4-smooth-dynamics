@@ -57,6 +57,7 @@ public import SmoothDynamics.RankOne.CoarseFlag
 public import SmoothDynamics.RankOne.CoarseForward
 public import SmoothDynamics.RankOne.CoarseFrame
 public import SmoothDynamics.RankOne.CoarseFull
+public import SmoothDynamics.RankOne.CoarseFullReturn
 public import SmoothDynamics.RankOne.CoarseGerm
 public import SmoothDynamics.RankOne.CoarseHolder
 public import SmoothDynamics.RankOne.CoarseImmersed
@@ -79,6 +80,7 @@ public import SmoothDynamics.RankOne.CoarseLeaf
 public import SmoothDynamics.RankOne.CoarseLeafHolder
 public import SmoothDynamics.RankOne.CoarseLift
 public import SmoothDynamics.RankOne.CoarseLinear
+public import SmoothDynamics.RankOne.CoarseLocalCriterion
 public import SmoothDynamics.RankOne.CoarseMarked
 public import SmoothDynamics.RankOne.CoarseMarking
 public import SmoothDynamics.RankOne.CoarseModelChamber
@@ -97,9 +99,12 @@ public import SmoothDynamics.RankOne.CoarsePeriodicLeaves
 public import SmoothDynamics.RankOne.CoarsePeriodicModel
 public import SmoothDynamics.RankOne.CoarsePeriodicProduct
 public import SmoothDynamics.RankOne.CoarsePeriodicRoots
+public import SmoothDynamics.RankOne.CoarsePeriodicSmooth
 public import SmoothDynamics.RankOne.CoarsePowers
 public import SmoothDynamics.RankOne.CoarseRate
 public import SmoothDynamics.RankOne.CoarseRay
+public import SmoothDynamics.RankOne.CoarseRealization
+public import SmoothDynamics.RankOne.CoarseRealizationCriterion
 public import SmoothDynamics.RankOne.CoarseRegular
 public import SmoothDynamics.RankOne.CoarseReturnStep
 public import SmoothDynamics.RankOne.CoarseScale
@@ -109,6 +114,7 @@ public import SmoothDynamics.RankOne.CoarseSlopes
 public import SmoothDynamics.RankOne.CoarseSpectral
 public import SmoothDynamics.RankOne.CoarseStabilizer
 public import SmoothDynamics.RankOne.CoarseStep
+public import SmoothDynamics.RankOne.CoarseSummand
 public import SmoothDynamics.RankOne.CoarseTail
 public import SmoothDynamics.RankOne.CoarseWallSequence
 public import SmoothDynamics.RankOne.CoarseWeightCriterion
