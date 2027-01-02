@@ -21,12 +21,6 @@ open scoped ContDiff
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [ProperSpace E]
   {f : Frame E} {ρ δ : ℝ}
 
-def RegularOval (O : Oval E) : Prop :=
-  ∃ F : E → ℝ, Positive F ∧ F 0 < 1 ∧ O.body = domain F ∧
-    (∀ x, x ∈ frontier O.body ↔ F x = 1) ∧
-    (∀ x ∈ frontier O.body, gradient F x ≠ 0) ∧
-    (∀ x ∈ frontier O.body, O.normal x = dir (gradient F x))
-
 theorem complete (plane : Full f) (hr : 0 < ρ) (hs : ρ ≤ 1/1024)
     (hδ : 0 < δ) (hδ' : δ ≤ 1/64)
     {L R : ℝ → ℝ} (hl : Arc (collar hδ) L) (hr' : Arc (collar hδ) (-R))

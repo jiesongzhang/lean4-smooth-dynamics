@@ -20,6 +20,8 @@ public import Billiards.Directions
 public import Billiards.DiskPatches
 public import Billiards.Dyadic
 public import Billiards.Effective
+public import Billiards.EffectiveGluing
+public import Billiards.EffectiveWeights
 public import Billiards.Embedding
 public import Billiards.Encoding
 public import Billiards.Entropy
@@ -41,6 +43,7 @@ public import Billiards.EntropyFlow
 public import Billiards.EntropyGraphs
 public import Billiards.EntropyGrowth
 public import Billiards.EntropyHeight
+public import Billiards.EntropyHits
 public import Billiards.EntropyImpact
 public import Billiards.EntropyInvariance
 public import Billiards.EntropyInverse
@@ -58,6 +61,7 @@ public import Billiards.EntropyPieces
 public import Billiards.EntropyPlane
 public import Billiards.EntropyPolygon
 public import Billiards.EntropyPortions
+public import Billiards.EntropyProjection
 public import Billiards.EntropyReflection
 public import Billiards.EntropyRoof
 public import Billiards.EntropyScale
@@ -113,9 +117,13 @@ public import Billiards.OpticsComplexSlope
 public import Billiards.OpticsCurvature
 public import Billiards.OpticsField
 public import Billiards.OpticsGevrey
+public import Billiards.OpticsGevreyBeams
 public import Billiards.OpticsGevreyDensity
 public import Billiards.OpticsGevreyFlat
+public import Billiards.OpticsGevreyInsertion
 public import Billiards.OpticsGevreyKernel
+public import Billiards.OpticsGevreyPatch
+public import Billiards.OpticsGevreyStrip
 public import Billiards.OpticsGevreySum
 public import Billiards.OpticsGevreyTransition
 public import Billiards.OpticsGevreyWeight
@@ -139,6 +147,7 @@ public import Billiards.OpticsTheorem
 public import Billiards.OpticsUniform
 public import Billiards.OpticsVariation
 public import Billiards.OpticsZeroReference
+public import Billiards.Oracle
 public import Billiards.Oval
 public import Billiards.Packing
 public import Billiards.Paired
@@ -148,10 +157,15 @@ public import Billiards.Perturbation
 public import Billiards.PhysicalTable
 public import Billiards.Precision
 public import Billiards.Radial
+public import Billiards.RealNames
 public import Billiards.Realization
 public import Billiards.Restart
+public import Billiards.RestartAnalyticBoundary
+public import Billiards.RestartAnalyticBuild
 public import Billiards.RestartAnalyticDiscrete
 public import Billiards.RestartAnalyticGrazing
+public import Billiards.RestartAnalyticHits
+public import Billiards.RestartAnalyticImplicit
 public import Billiards.RestartAnalyticRay
 public import Billiards.RestartAnalyticSection
 public import Billiards.RestartAnalyticTapes
@@ -193,6 +207,7 @@ public import Billiards.RestartUniversal
 public import Billiards.RestartWords
 public import Billiards.Restriction
 public import Billiards.Rounding
+public import Billiards.Serialization
 public import Billiards.Signed
 public import Billiards.Simulation
 public import Billiards.SmoothMax

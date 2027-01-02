@@ -103,6 +103,7 @@ theorem limits (n : ℕ) :
     have he : Tendsto (fun k => ⟪B.p (n+1) (G.x k), O.normal G.top⟫_ℝ) atTop
         (𝓝 ⟪G.top, O.normal G.top⟫_ℝ) := by
       refine h.congr' (Eventually.of_forall fun k => ?_)
+      dsimp only
       rw [B.step _ _ (G.inside k), inner_add_left, real_inner_smul_left]
     have hp := converge_to_support G.contact
       (fun k => O.boundary_inside (B.wall n _ (G.inside k))) he

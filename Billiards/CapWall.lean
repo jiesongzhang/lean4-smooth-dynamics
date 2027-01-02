@@ -25,7 +25,7 @@ theorem root_deriv (h : 0 < ρ^2-x^2) :
 
 theorem cap_deriv (h : 0 < ρ^2-x^2) :
     HasDerivAt (cap ρ) (x / Real.sqrt (ρ^2-x^2)) x := by
-  simpa only [neg_div,neg_neg] using (root_deriv h).const_sub (-1)
+  simpa only [cap,neg_div,neg_neg] using (root_deriv h).const_sub (-1)
 
 theorem cap_second (h : 0 < ρ^2-x^2) : 0 < deriv (deriv (cap ρ)) x := by
   have hx := Real.sqrt_pos.mpr h
@@ -33,7 +33,9 @@ theorem cap_second (h : 0 < ρ^2-x^2) : 0 < deriv (deriv (cap ρ)) x := by
     have hn : ∀ᶠ t in 𝓝 x, 0 < ρ^2-t^2 :=
       (isOpen_lt continuous_const (by fun_prop : Continuous (fun t : ℝ ↦ ρ^2-t^2))).mem_nhds h
     exact hn.mono fun _ ht ↦ (cap_deriv ht).deriv
-  rw [he.deriv_eq,((hasDerivAt_id' x).div (root_deriv h) hx.ne').deriv]
+  rw [he.deriv_eq]
+  change 0 < deriv ((fun t : ℝ ↦ t) / (fun t : ℝ ↦ Real.sqrt (ρ^2-t^2))) x
+  rw [((hasDerivAt_id' x).div (root_deriv h) hx.ne').deriv]
   apply div_pos _ (by positivity)
   have h₁ : x * (-x / Real.sqrt (ρ^2-x^2)) ≤ 0 := by
     rw [← mul_div_assoc,mul_neg]

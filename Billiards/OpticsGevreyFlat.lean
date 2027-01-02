@@ -29,7 +29,7 @@ theorem factor_pos (p : ℕ) : 0 < factor p := rootCost_pos (coeff_pos _) _
 theorem germ_decay {x : ℝ} (hx : 0 < x) (p : ℕ) :
     Real.exp (-(damping*Real.exp x⁻¹)) ≤ Real.exp (-(coeff p * ((x^2)⁻¹)^p)) := by
   rw [Real.exp_le_exp,neg_le_neg_iff,coeff,div_mul_eq_mul_div,mul_div_assoc]
-  have hs : ((x^2)⁻¹)^p = (x⁻¹)^(2*p) := by rw [pow_mul,inv_pow]
+  have hs : ((x^2)⁻¹)^p = (x⁻¹)^(2*p) := by rw [pow_mul,← inv_pow x 2]
   rw [hs]
   exact mul_le_mul_of_nonneg_left (Real.pow_div_factorial_le_exp (x⁻¹) (by positivity) (2*p)) damping_pos.le
 
@@ -43,8 +43,8 @@ theorem germ_jet {x : ℝ} (hx : 0 < x) (hu : x ≤ 1) {p : ℕ} (hp : 1 ≤ p)
     _ = (j.factorial:ℝ)*8^j * (((x^2)⁻¹)^(j+m) *
         Real.exp (-(damping*Real.exp x⁻¹))) := by
       rw [div_pow,div_div_eq_mul_div,pow_add]
-      field_simp
-      <;> ring
+      rw [inv_pow (x^2) j]
+      ring
     _ ≤ _ := by
       apply mul_le_mul_of_nonneg_left _ (by positivity)
       exact (mul_le_mul_of_nonneg_left (germ_decay hx p) (by positivity)).trans h
@@ -67,8 +67,8 @@ theorem quadratic_derivative {f : ℝ → ℝ} (hf : f 0 = 0) {M : ℝ}
   rw [hasDerivAt_iff_tendsto]
   simp only [sub_zero,hf,smul_zero]
   have ht : Tendsto (fun x : ℝ => M*‖x‖) (𝓝 0) (𝓝 0) := by
-    simpa using ((continuous_const.mul continuous_norm : Continuous
-      (fun x : ℝ => M*‖x‖)).tendsto 0)
+    have hh : Continuous (fun x : ℝ => M*‖x‖) := continuous_const.mul continuous_norm
+    simpa only [norm_zero,mul_zero] using hh.tendsto 0
   refine squeeze_zero' (Eventually.of_forall fun _ => by positivity) ?_ ht
   filter_upwards [gt_mem_nhds (zero_lt_one : (0:ℝ) < 1)] with x hx
   by_cases hz : x = 0
@@ -98,7 +98,7 @@ theorem germ_smooth : ContDiff ℝ ∞ germ := by
     | zero => simpa using germ_off_zero hx
     | succ m ih =>
       rw [iteratedDeriv_succ]
-      exact ih.deriv'
+      exact (ih le_top).deriv'
   exact hs.differentiableAt (by simp)
 
 theorem germ_weight {p : ℕ} (hp : 1 ≤ p) {x : ℝ} (hx : x ≤ 1) (j : ℕ) :

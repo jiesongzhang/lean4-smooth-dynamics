@@ -75,7 +75,7 @@ theorem pole_impact (j : ℕ) :
   have h := (pole_normal arcs hr j).1
   have k := (pole_normal arcs hr (j+1)).1
   have ne : (pole e ρ j).1 ≠ (pole e ρ (j+1)).1 :=
-    dist_pos.mp ((pole_distance hr j).symm ▸ hp)
+    dist_pos.mp (by rw [pole_distance hr]; exact hp)
   have ha : (pole e ρ j).1 + diameterTime ρ • (pole e ρ j).2 = (pole e ρ (j+1)).1 := by
     rw [← pole_displacement]
     abel

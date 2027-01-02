@@ -1,6 +1,6 @@
 module
 
-public import Billiards.Completion
+public import Billiards.EntropyPlane
 public import Billiards.Radial
 
 /-! # Smooth simple closed parametrization of the boundary -/

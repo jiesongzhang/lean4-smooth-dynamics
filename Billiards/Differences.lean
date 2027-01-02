@@ -54,7 +54,7 @@ theorem mean {h : ℝ} (hh : 0 < h) {f : ℝ → ℝ} (hf : ContDiff ℝ ∞ f) 
     change forward h (diff h f) k x = _
     rw [he,deriv_diff h hf,diff,hdz,iteratedDeriv_succ]
     field_simp
-    <;> ring
+    ring
 
 theorem lip {f : ℝ → ℝ} (hf : ContDiff ℝ ∞ f) {B : ℝ}
     (hB : ∀ t, ‖deriv f t‖ ≤ B) (x y : ℝ) :
@@ -70,7 +70,7 @@ theorem bias {h : ℝ} (hh : 0 < h) {f : ℝ → ℝ} (hf : ContDiff ℝ ∞ f)
   rw [he]
   have hk : ContDiff ℝ ∞ (iteratedDeriv k f) := by rw [iteratedDeriv_eq_iterate]; exact hf.iterate_deriv k
   simp only [iteratedDeriv_succ] at hB
-  refine (lip hk hB x y).trans (mul_le_mul_of_nonneg_left _ ((norm_nonneg _).trans (hB x)))
+  refine (lip hk hB x y).trans (mul_le_mul_of_nonneg_left ?_ ((norm_nonneg _).trans (hB x)))
   rw [Real.norm_eq_abs,abs_of_nonneg (sub_nonneg.mpr hy.1)]
   linarith [hy.2]
 

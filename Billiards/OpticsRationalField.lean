@@ -123,6 +123,8 @@ theorem limit_error (n : ℕ) :
   have hv := slope_error (p.lower_forward hr ((normals_solve p.B.rightHalf hr).bound 0)) hb
     (-velocity T r n (endChord x y) 0)
   rw [Frame.refField,f.field_in _ h,Prod.norm_def,Real.norm_eq_abs,Real.norm_eq_abs]
-  exact max_le (hl.trans (by linarith)) (hv.trans (by linarith))
+  exact max_le (hl.trans ((mul_le_mul_of_nonneg_left hu (by norm_num : (0:ℝ) ≤ 2)).trans_eq
+    (by ring))) (hv.trans ((mul_le_mul_of_nonneg_left hw (by norm_num : (0:ℝ) ≤ 2)).trans_eq
+    (by ring)))
 
 end Billiards.Optics.Rational

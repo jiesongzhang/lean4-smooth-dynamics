@@ -115,4 +115,11 @@ def oval (h : Positive F) (hc : IsCompact (domain F)) (h₀ : F 0 < 1) : Entropy
   support _ hp _ hq := h.normal_ineq hp hq
 
 end Positive
+
+def RegularOval (O : Entropy.Oval E) : Prop :=
+  ∃ F : E → ℝ, Positive F ∧ F 0 < 1 ∧ O.body = domain F ∧
+    (∀ x, x ∈ frontier O.body ↔ F x = 1) ∧
+    (∀ x ∈ frontier O.body, gradient F x ≠ 0) ∧
+    (∀ x ∈ frontier O.body, O.normal x = dir (gradient F x))
+
 end Billiards.Rounding

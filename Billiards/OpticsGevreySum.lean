@@ -32,16 +32,18 @@ theorem loss {r : ℝ} (hr : 0 < r) {l : ℕ} (hl : 1/(2:ℝ)^l ≤ r)
   have ht : (r^j)⁻¹ ≤ 2^(j*l) := by
     rw [← inv_pow,Nat.mul_comm,pow_mul]
     exact pow_le_pow_left₀ (by positivity) hu j
-  exact (div_le_div₀ ht (by positivity)
-    (pow_le_pow_right₀ (by norm_num : (1:ℝ) ≤ 2) (by omega : depth l ≤ 2*(M+depth l)))
-    (by positivity)).trans (saving hp j l)
+  refine (div_le_div_of_nonneg_right ht
+    (by positivity : 0 ≤ (2:ℝ)^(2*(M+depth l)))).trans ?_
+  exact (div_le_div_of_nonneg_left (by positivity) (by positivity)
+    (pow_le_pow_right₀ (by norm_num : (1:ℝ) ≤ 2) (by omega : depth l ≤ 2*(M+depth l)))).trans
+    (saving hp j l)
 
 theorem improved {r : ℝ} (hr : 0 < r) {l : ℕ} (hl : 1/(2:ℝ)^l ≤ r)
     {p : ℕ} (hp : 1 ≤ p) (j M : ℕ) {C s : ℝ} (hC : 1 ≤ C) :
     weight C s j * r * (r^j)⁻¹ / 2^(2*(M+depth l)) ≤
       weight (C*gain p) (s+(p:ℝ)⁻¹) j * r := by
   have hm := loss hr hl hp j M
-  have he := pow_le_pow_right₀ (gain_ge p) (Nat.le_succ j)
+  have he := pow_le_pow_right₀ (gain_ge p) (by omega : j ≤ j+1)
   have hf := mul_le_mul_of_nonneg_right he
     (by positivity : 0 ≤ (j.factorial:ℝ) ^ (p:ℝ)⁻¹)
   rw [mul_div_assoc]

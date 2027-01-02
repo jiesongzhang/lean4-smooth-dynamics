@@ -87,7 +87,7 @@ theorem quotient_comp (hm : Computable m) (hx : Computable x) (hy : Computable y
 def tabulate (g : ℕ → Number) (n : ℕ) : List Number := (List.range n).map g
 
 theorem entry {n i : ℕ} (g : ℕ → Number) (h : i < n) : (tabulate g n).getI i = g i := by
-  simp [tabulate,List.getI_eq_getElem?_getD,List.getElem?_eq_getElem,h]
+  simp [tabulate,List.getI_eq_getElem?_getD,h]
 
 theorem tabulate_comp {g : X → ℕ → Number} (hg : Computable₂ g) (hm : Computable m) :
     Computable (fun z ↦ tabulate (g z) (m z)) := by
@@ -100,6 +100,5 @@ theorem tabulate_comp {g : X → ℕ → Number} (hg : Computable₂ g) (hm : Co
   | zero => rfl
   | succ n ih =>
     simp only [ih,tabulate,List.range_succ,List.map_append,List.map_singleton]
-    rfl
 
 end Billiards.Effective
