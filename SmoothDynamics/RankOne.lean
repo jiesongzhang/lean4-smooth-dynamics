@@ -50,6 +50,8 @@ public import SmoothDynamics.RankOne.CoarseDelete
 public import SmoothDynamics.RankOne.CoarseDirection
 public import SmoothDynamics.RankOne.CoarseDisk
 public import SmoothDynamics.RankOne.CoarseDiskDerivative
+public import SmoothDynamics.RankOne.CoarseDiskDimension
+public import SmoothDynamics.RankOne.CoarseDiskPair
 public import SmoothDynamics.RankOne.CoarseDiskTest
 public import SmoothDynamics.RankOne.CoarseDisplacement
 public import SmoothDynamics.RankOne.CoarseElements
@@ -88,7 +90,9 @@ public import SmoothDynamics.RankOne.CoarseMarked
 public import SmoothDynamics.RankOne.CoarseMarking
 public import SmoothDynamics.RankOne.CoarseModelChamber
 public import SmoothDynamics.RankOne.CoarseModulus
+public import SmoothDynamics.RankOne.CoarseOpenAxes
 public import SmoothDynamics.RankOne.CoarseOpenDerivative
+public import SmoothDynamics.RankOne.CoarseOpenProduct
 public import SmoothDynamics.RankOne.CoarseOpposite
 public import SmoothDynamics.RankOne.CoarseOppositeCriterion
 public import SmoothDynamics.RankOne.CoarseOrbitModulus

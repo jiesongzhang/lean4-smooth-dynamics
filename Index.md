@@ -51,6 +51,8 @@ Each module below can be imported separately as `SmoothDynamics.RankOne.<Module>
 | [CoarseDirection](SmoothDynamics/RankOne/CoarseDirection.lean) | One full direction and its signed model estimates |
 | [CoarseDisk](SmoothDynamics/RankOne/CoarseDisk.lean) | Choosing a common disk and changing its scale |
 | [CoarseDiskDerivative](SmoothDynamics/RankOne/CoarseDiskDerivative.lean) | Derivative of the product of opposite plaques at its center |
+| [CoarseDiskDimension](SmoothDynamics/RankOne/CoarseDiskDimension.lean) | Dimension from a locally open product of plaques |
+| [CoarseDiskPair](SmoothDynamics/RankOne/CoarseDiskPair.lean) | Dimension of a pair of opposite stable atlases |
 | [CoarseDiskTest](SmoothDynamics/RankOne/CoarseDiskTest.lean) | One ambient test for local stable disks |
 | [CoarseDisplacement](SmoothDynamics/RankOne/CoarseDisplacement.lean) | Small displacements of a marked action |
 | [CoarseElements](SmoothDynamics/RankOne/CoarseElements.lean) | The original, test and wall elements on a full summand |
@@ -89,7 +91,9 @@ Each module below can be imported separately as `SmoothDynamics.RankOne.<Module>
 | [CoarseMarking](SmoothDynamics/RankOne/CoarseMarking.lean) | A bi-Hölder model marking in the full plaque coordinates |
 | [CoarseModelChamber](SmoothDynamics/RankOne/CoarseModelChamber.lean) | The chamber criterion from full marked charts and linear estimates |
 | [CoarseModulus](SmoothDynamics/RankOne/CoarseModulus.lean) | Hölder regularity of the marking |
+| [CoarseOpenAxes](SmoothDynamics/RankOne/CoarseOpenAxes.lean) | Openness from the restrictions to the two axes |
 | [CoarseOpenDerivative](SmoothDynamics/RankOne/CoarseOpenDerivative.lean) | An injective derivative at a point of openness |
+| [CoarseOpenProduct](SmoothDynamics/RankOne/CoarseOpenProduct.lean) | Open local products of opposite stable atlases |
 | [CoarseOpposite](SmoothDynamics/RankOne/CoarseOpposite.lean) | Complementary tangents for opposite stable atlases |
 | [CoarseOppositeCriterion](SmoothDynamics/RankOne/CoarseOppositeCriterion.lean) | The two signs of one Anosov element |
 | [CoarseOrbitModulus](SmoothDynamics/RankOne/CoarseOrbitModulus.lean) | Ambient Hölder estimates along exponential displacements |
