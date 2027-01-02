@@ -46,9 +46,9 @@ theorem placements (hδ : 0 < δ) :
     unfold Beam.lower at ha
     unfold Beam.upper at hb
     constructor <;> linarith [I.pos]
-  exact ⟨⟨(P.beams T).src_sep,by linarith,fun i ↦ (inner _ (P.beams_fit T i).1).1,
+  exact ⟨⟨fun ⦃_ _⦄ e ↦ (P.beams T).src_sep e,by linarith,fun i ↦ (inner _ (P.beams_fit T i).1).1,
     fun i ↦ (inner _ (P.beams_fit T i).1).2, fun i ↦ (widths P T i).trans_le (min_le_left _ _)⟩,
-    ⟨(P.beams T).dst_sep,by linarith,fun i ↦ (inner _ (P.beams_fit T i).2).1,
+    ⟨fun ⦃_ _⦄ e ↦ (P.beams T).dst_sep e,by linarith,fun i ↦ (inner _ (P.beams_fit T i).2).1,
     fun i ↦ (inner _ (P.beams_fit T i).2).2,fun i ↦ (widths P T i).trans_le (min_le_right _ _)⟩⟩
 
 theorem finite_level [Finite Q] [Finite A] (N : ℕ) :

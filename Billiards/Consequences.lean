@@ -68,8 +68,8 @@ theorem uniform_reduction (hδ : 0 < δ) :
         (∀ F, (∀ d, value d ∈ Ioo (-δ) δ → (F d ↔ Reaches φ W d)) → ¬ ComputablePred F) ∧
         (∀ F, (∀ d, value d ∈ Ioo (-δ) δ → (F d ↔ Periodic φ d)) → ¬ ComputablePred F) := by
   obtain ⟨V⟩ := exists_input
-  letI := V.machine.finiteQ
-  letI := V.machine.finiteA
+  let _ := V.machine.finiteQ
+  let _ := V.machine.finiteA
   obtain ⟨P⟩ := chooseParameters (Q := V.machine.Q) V.machine.blank hδ
   refine ⟨Address V.machine.Q V.machine.A, countable_addresses, pairs V P, detector V P,
     fun x ↦ reduction V P x.2 x.1, P.beams_fit _, window_open _, detector_dyadic V P,

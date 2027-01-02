@@ -24,8 +24,8 @@ theorem mixed_second {r : ℝ} (hr : 0 < r) {f g : ℝ → ℝ}
         weight r (f x - g x) * (deriv (deriv f) x - deriv (deriv g) x)) := by
   have ha (t : ℝ) := (hf.differentiable (by simp) t).hasDerivAt
   have hb (t : ℝ) := (hg.differentiable (by simp) t).hasDerivAt
-  have hc (t : ℝ) := (hf.deriv'.differentiable (by simp) t).hasDerivAt
-  have hd (t : ℝ) := (hg.deriv'.differentiable (by simp) t).hasDerivAt
+  have hc (t : ℝ) := ((show ContDiff ℝ ∞ (deriv f) from hf.deriv').differentiable (by simp) t).hasDerivAt
+  have hd (t : ℝ) := ((show ContDiff ℝ ∞ (deriv g) from hg.deriv').differentiable (by simp) t).hasDerivAt
   have e : deriv (fun t ↦ smoothMax r (f t) (g t)) =
       fun t ↦ deriv g t + weight r (f t - g t) * (deriv f t - deriv g t) := by
     funext t
@@ -41,7 +41,7 @@ theorem mixed_pos {r : ℝ} (hr : 0 < r) {f g : ℝ → ℝ}
     0 < deriv (deriv (fun t ↦ smoothMax r (f t) (g t))) x := by
   rw [mixed_second hr hf hg]
   have hw := weight_range r (f x - g x)
-  have hm : 0 ≤ deriv (weight r) (f x - g x) := (weight_mono hr).deriv_nonneg _
+  have hm : 0 ≤ deriv (weight r) (f x - g x) := (weight_mono hr).deriv_nonneg
   have he := mul_nonneg hm (sq_nonneg (deriv f x - deriv g x))
   rcases hw.1.eq_or_lt with e|e
   · rw [← e]; linarith
@@ -64,7 +64,7 @@ theorem graph_second {g : ℝ → ℝ} (hg : ContDiff ℝ ∞ g) (a b c d x : �
     ((hd t).add (hv t)).exp
   have eq := funext fun t ↦ (he t).deriv
   rw [eq]
-  have hh := (hg.deriv'.differentiable (by simp) (u x)).hasDerivAt.comp x (hu x)
+  have hh := ((show ContDiff ℝ ∞ (deriv g) from hg.deriv').differentiable (by simp) (u x)).hasDerivAt.comp x (hu x)
   exact ((he x).mul ((hh.mul_const b).add_const d)).deriv.trans (by unfold u; ring)
 
 theorem graph_pos {g : ℝ → ℝ} (hg : ContDiff ℝ ∞ g) (h : ∀ y, 0 < deriv (deriv g) y)

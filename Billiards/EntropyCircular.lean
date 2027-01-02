@@ -113,7 +113,7 @@ theorem radial (hr : 0 < ρ) (i : ℤ) (hn : ‖n‖ = 1)
       exact hit
     exact hc.eventually (lt_mem_nhds h0)
   have nz : ∀ᶠ t in 𝓝 (0:ℝ), 0 < ‖u t‖ :=
-    hu.norm.eventually (lt_mem_nhds (by rw [hu0, hn]; norm_num))
+    hu.norm.eventually (lt_mem_nhds (by change 0 < ‖u 0‖; rw [hu0, hn]; norm_num))
   have both : ∀ᶠ t in 𝓝[>] (0:ℝ),
       Real.sqrt 3 / 2 < ⟪a, dir (u t)⟫_ℝ ∧ 0 < ‖u t‖ :=
     (inside.and nz).filter_mono nhdsWithin_le_nhds

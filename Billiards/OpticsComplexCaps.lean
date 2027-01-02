@@ -38,11 +38,11 @@ theorem plane_spans : Planar plane := by
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 theorem proj_H (f : Frame E) : proj f f.H = (1,0) := by
-  simp [proj, f.orth, real_inner_self_eq_norm_sq, f.h_unit]
+  simp [proj, f.orth, f.h_unit]
 
 theorem proj_V (f : Frame E) : proj f f.V = (0,1) := by
   have h : ⟪f.V,f.H⟫_ℝ = 0 := by rw [real_inner_comm, f.orth]
-  simp [proj, h, real_inner_self_eq_norm_sq, f.v_unit]
+  simp [proj, h, f.v_unit]
 
 def diagonalChord : Point := (1,1)
 def diameter : Point := (0,2)
@@ -99,10 +99,16 @@ theorem slot_dist (p q : Inputs) (k : Kind) :
     ‖(slot p k).base - (slot q k).base‖ ≤ ‖p-q‖ := by
   cases k
   · change ‖(p.1-q.1,diameter-diameter)‖ ≤ _
-    rw [Prod.norm_def, Prod.norm_def, sub_self, norm_zero, max_eq_left (norm_nonneg _)]
+    rw [Prod.norm_def, sub_self]
+    change max ‖p.1-q.1‖ ‖(0:Point)‖ ≤ ‖p-q‖
+    rw [norm_zero,max_eq_left (norm_nonneg _)]
+    rw [Prod.norm_def (p-q)]
     exact le_max_left _ _
   · change ‖(-diameter- -diameter,p.2-q.2)‖ ≤ _
-    rw [Prod.norm_def, Prod.norm_def, sub_self, norm_zero, max_eq_right (norm_nonneg _)]
+    rw [Prod.norm_def, sub_self]
+    change max ‖(0:Point)‖ ‖p.2-q.2‖ ≤ ‖p-q‖
+    rw [norm_zero,max_eq_right (norm_nonneg _)]
+    rw [Prod.norm_def (p-q)]
     exact le_max_right _ _
   · simp [slot]
   · simp [slot]

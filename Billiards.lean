@@ -2,6 +2,7 @@ module
 
 public import Billiards.Body
 public import Billiards.Branches
+public import Billiards.Clamp
 public import Billiards.Clock
 public import Billiards.Consequences
 public import Billiards.Convex
@@ -20,18 +21,22 @@ public import Billiards.EntropyBudget
 public import Billiards.EntropyChord
 public import Billiards.EntropyCircular
 public import Billiards.EntropyCount
+public import Billiards.EntropyEnumeration
 public import Billiards.EntropyEuclidean
 public import Billiards.EntropyFlights
 public import Billiards.EntropyFlow
+public import Billiards.EntropyGraphs
 public import Billiards.EntropyGrowth
 public import Billiards.EntropyHeight
 public import Billiards.EntropyInvariance
+public import Billiards.EntropyMatching
 public import Billiards.EntropyMirrors
 public import Billiards.EntropyOptics
 public import Billiards.EntropyOrbit
 public import Billiards.EntropyOval
 public import Billiards.EntropyPhase
 public import Billiards.EntropyPieces
+public import Billiards.EntropyPolygon
 public import Billiards.EntropyPortions
 public import Billiards.EntropyReflection
 public import Billiards.EntropyRoof
@@ -44,9 +49,11 @@ public import Billiards.EntropyTangent
 public import Billiards.EntropyTape
 public import Billiards.EntropyTiming
 public import Billiards.EntropyUnique
+public import Billiards.Extension
 public import Billiards.Gluing
 public import Billiards.Intervals
 public import Billiards.Leibniz
+public import Billiards.Level
 public import Billiards.LineCurvature
 public import Billiards.Modulus
 public import Billiards.Optics
@@ -58,12 +65,17 @@ public import Billiards.OpticsCompare
 public import Billiards.OpticsComplexAgree
 public import Billiards.OpticsComplexCaps
 public import Billiards.OpticsComplexChain
+public import Billiards.OpticsComplexEval
+public import Billiards.OpticsComplexField
 public import Billiards.OpticsComplexLayout
 public import Billiards.OpticsComplexLimit
 public import Billiards.OpticsComplexMap
 public import Billiards.OpticsComplexODE
 public import Billiards.OpticsComplexParam
+public import Billiards.OpticsComplexPicard
+public import Billiards.OpticsComplexReal
 public import Billiards.OpticsComplexRow
+public import Billiards.OpticsComplexSlope
 public import Billiards.OpticsField
 public import Billiards.OpticsHolomorphic
 public import Billiards.OpticsLocal
@@ -89,8 +101,13 @@ public import Billiards.RestartDouble
 public import Billiards.RestartEffective
 public import Billiards.RestartEscape
 public import Billiards.RestartFinite
+public import Billiards.RestartFlowChords
+public import Billiards.RestartFlowConstant
+public import Billiards.RestartFlowEnergy
 public import Billiards.RestartFlowMotion
 public import Billiards.RestartFlowPolygon
+public import Billiards.RestartFlowRun
+public import Billiards.RestartFlowStrip
 public import Billiards.RestartHistory
 public import Billiards.RestartInput
 public import Billiards.RestartInterpreter
@@ -106,7 +123,19 @@ public import Billiards.RestartWords
 public import Billiards.Restriction
 public import Billiards.Rounding
 public import Billiards.Simulation
+public import Billiards.SmoothMax
 public import Billiards.Support
 public import Billiards.Surface
 public import Billiards.Tail
 public import Billiards.Universal
+public import Billiards.Walls
+
+/- Check the transitive dependencies of the principal results at build time. -/
+#print axioms Billiards.Restart.exists_primitive_universal
+#print axioms Billiards.Coding.symbolic_realization
+#print axioms Billiards.UniversalReduction.uniform_reduction
+#print axioms Billiards.Optics.Frame.local_beams
+#print axioms Billiards.Optics.paired_holomorphic_estimate
+#print axioms Billiards.Gluing.Side.modulus
+#print axioms Billiards.Gluing.smooth_insertion
+#print axioms Billiards.Support.Regular.strict

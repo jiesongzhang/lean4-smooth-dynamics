@@ -181,13 +181,13 @@ def normals (S : Plan) (ρ : ℂ) : ℤ → Point := by
 
 theorem normals_solve (hr : Valid S ρ) : Solves S ρ (normals S ρ) := by
   classical
-  rw [normals, dif_pos hr]
+  rw [normals, dite_eq_left hr]
   exact (Classical.choose_spec (exists_solution S hr)).1
 
 theorem normals_error (hr : Valid S ρ) (k : ℕ) (i : ℤ) :
     ‖approx S ρ k i - normals S ρ i‖ ≤ err k := by
   classical
-  rw [normals, dif_pos hr]
+  rw [normals, dite_eq_left hr]
   exact (Classical.choose_spec (exists_solution S hr)).2.1 k i
 
 end Billiards.Optics.CRow

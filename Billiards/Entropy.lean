@@ -1,6 +1,8 @@
 module
 
 public import Billiards.EntropyOptics
+public import Billiards.EntropyEnumeration
+public import Billiards.EntropyMatching
 public import Billiards.EntropyFlow
 public import Billiards.EntropyEuclidean
 public import Billiards.EntropyBeams
@@ -17,10 +19,11 @@ The quantitative conclusion uses the Euclidean product distance of the paper.
 The theorem concerns the closure of the actual collision set and includes
 windows starting arbitrarily far into a single long return.
 
-The hypotheses identify the map and the optical rays, give bounded Lipschitz
-side graphs, and assert continuity of the collision map on the coded closure.
-The compactness, end-fragment estimates and entropy conclusions are proved
-below from these geometric properties.
+The abstract counting argument first isolates continuity on the coded
+closure and the optical estimates. The oval theorems at the end then
+derive these inputs from containment of the four arcs and the served
+beam equations. For the suspension we prove a finite-cover estimate
+directly, using time bins at sparsely sampled collision indices.
 -/
 
 @[expose] public section
@@ -131,6 +134,45 @@ theorem continuous_time {Y : Type*} [MetricSpace Y] {φ : Flow ℝ Y}
   have hc := (S.realization hF).compact
   exact sectionLaw.suspension cont hc ((S.data hF).invariant_both hc cont)
     (S.flight_bounds hF cont) ⟨_, subset_closure ((S.data hF).entry_mem c)⟩ (S.records hF cont)
+
+/-- The entropy theorem for an actual oval. Its geometric hypotheses
+are containment of the four arcs and the local optical beam equations. -/
+theorem oval_entropy {O : Oval E} (H : Installed S.sides O) (routing : S.Routing)
+    (c : Config Q A) :
+    let K := closure S.visited
+    IsCompact K ∧ O.collision '' K = K ∧
+    (∀ ε : ℝ, 0 < ε → ∃ C : ℝ, 0 ≤ C ∧ ∀ n : ℕ, 0 < n →
+      Real.log (sepNumber O.collision K ε n : ℝ) ≤ C * (n : ℝ) ^ (1 / 3 : ℝ)) ∧
+    Dynamics.coverEntropy O.collision K = 0 := by
+  have he := S.entropy (routing.mirrors H).traces (routing.mirrors H).continuous c
+  rwa [coded_eq H routing] at he
+
+omit [Fintype Q] [Fintype A] in
+theorem regular_set {O : Oval E} (H : Installed S.sides O) (routing : S.Routing)
+    (c : Config Q A) :
+    let K := closure S.visited
+    ContinuousOn O.collision K ∧
+    (∀ z ∈ K, (1:ℝ)/2 ≤ flightTime O.collision z ∧ flightTime O.collision z ≤ 4) ∧
+    ∃ η : ℝ, 0 < η ∧ ∀ z ∈ K, inner ℝ z.2 (O.normal z.1) ≤ -η := by
+  have h := routing.mirrors H
+  have sub := h.subset_phases
+  have hc := h.continuous
+  have hb := S.flight_bounds h.traces hc
+  rw [coded_eq H routing] at sub hc hb
+  have hm : S.ray c 0 ∈ closure S.visited :=
+    subset_closure ⟨c, 0, (weight_pos _).trans_le (S.length_bound c).1, rfl⟩
+  obtain ⟨η, hη, low⟩ := O.uniform_transverse ⟨_, sub hm⟩
+  exact ⟨hc, hb, η, hη, fun z hz => low z (sub hz)⟩
+
+/-- The flow need only agree at successive collisions, which occur after
+the time given by the unit-speed chord. -/
+theorem oval_flow_entropy {O : Oval E} (H : Installed S.sides O) (routing : S.Routing)
+    {Y : Type*} [MetricSpace Y] {φ : Flow ℝ Y} {s : E × E → Y}
+    (sectionLaw : FlowSection φ s O.collision (closure S.visited)) (c : Config Q A) :
+    let Ω := swept φ s O.collision (closure S.visited)
+    IsCompact Ω ∧ IsInvariant φ Ω ∧ Dynamics.coverEntropy (φ 1) Ω = 0 := by
+  rw [← coded_eq H routing] at sectionLaw ⊢
+  exact S.continuous_time (routing.mirrors H).traces (routing.mirrors H).continuous sectionLaw c
 
 end BeamChain
 end Billiards.Entropy
