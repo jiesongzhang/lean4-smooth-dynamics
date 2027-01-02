@@ -14,7 +14,7 @@ real return time is needed by the program which sums the legs.
 @[expose] public section
 noncomputable section
 namespace Billiards.Entropy
-open Coding Restart Optics Flow
+open Coding Restart Optics Billiards.Flow
 
 variable {X A Q : Type} [Primcodable X] {k j : X → ℤ} {δ : ℝ} {blank : A} {T : Table Q A}
 
@@ -26,7 +26,6 @@ theorem clock_program (a b M : ℕ) (h : Computable (fun x ↦ idx (k x)))
   have hm : Computable (fun x ↦ max (idx (k x)) (idx (j x))) := by
     apply (add.comp h (Primrec.nat_sub.to_comp.comp h' h)).of_eq
     intro x
-    change idx (k x) + (idx (j x) - idx (k x)) = max (idx (k x)) (idx (j x))
     omega
   have hs : Computable (fun x ↦ scale a b (k x) (j x)) :=
     add.comp (add.comp (Computable.const a)

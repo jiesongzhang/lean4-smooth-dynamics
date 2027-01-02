@@ -49,6 +49,7 @@ public import Billiards.EntropyDiscrete
 public import Billiards.EntropyDynamical
 public import Billiards.EntropyEnumeration
 public import Billiards.EntropyEuclidean
+public import Billiards.EntropyFieldNames
 public import Billiards.EntropyFlights
 public import Billiards.EntropyFlow
 public import Billiards.EntropyGraphs
@@ -133,6 +134,7 @@ public import Billiards.OpticsComplexReal
 public import Billiards.OpticsComplexRow
 public import Billiards.OpticsComplexSlope
 public import Billiards.OpticsCurvature
+public import Billiards.OpticsEuler
 public import Billiards.OpticsField
 public import Billiards.OpticsGevrey
 public import Billiards.OpticsGevreyBeams
@@ -249,6 +251,7 @@ public import Billiards.RestartInput
 public import Billiards.RestartInterpreter
 public import Billiards.RestartLocal
 public import Billiards.RestartMemory
+public import Billiards.RestartMesh
 public import Billiards.RestartPartial
 public import Billiards.RestartPost
 public import Billiards.RestartScan
