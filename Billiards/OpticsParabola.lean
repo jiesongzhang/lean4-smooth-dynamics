@@ -58,7 +58,8 @@ theorem left_derivative (y : ℝ) :
 theorem right_derivative (z : ℝ) :
     HasDerivAt rightGraph ((-z-1)/focus) z := by
   have h := ((left_derivative (-z)).comp z (hasDerivAt_id' z).neg).neg
-  simpa [rightGraph, Function.comp_def] using h
+  simp only [mul_neg, mul_one, neg_neg] at h
+  exact h
 
 theorem left_curvature (y : ℝ) : HasDerivAt (deriv leftGraph) (1/focus) y := by
   have h : deriv leftGraph = fun x => (x-1)/focus :=
@@ -70,7 +71,7 @@ theorem right_curvature (z : ℝ) : HasDerivAt (deriv rightGraph) (-1/focus) z :
   have h : deriv rightGraph = fun x => (-x-1)/focus :=
     funext fun x => (right_derivative x).deriv
   rw [h]
-  simpa only [div_eq_mul_inv] using (((hasDerivAt_id' z).neg.sub_const 1).mul_const focus⁻¹)
+  simpa only [div_eq_mul_inv, Pi.neg_apply] using (((hasDerivAt_id' z).neg.sub_const 1).mul_const focus⁻¹)
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 

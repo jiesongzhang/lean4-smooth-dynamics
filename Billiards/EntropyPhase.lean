@@ -59,7 +59,8 @@ theorem phase_stability (hr : |ρ| ≤ (1:ℝ)/1024)
   constructor
   · rw [dist_eq_norm]
     exact (est ↑(i-1)).1.trans (by linarith)
-  · simp only [dist_neg_neg, dist_eq_norm]
+  · dsimp only
+    rw [dist_neg_neg, dist_eq_norm]
     exact (est ↑(i-1)).2.2
 
 /-- The two limiting phases. With zero-based collision indexing, 1 is
@@ -67,7 +68,6 @@ the first upper-cap impact. -/
 def pole (e : Axis E) (ρ : ℝ) (j : ℕ) : E × E :=
   ((1+ρ) • (e.alt ((j:ℤ)-1)).vec, -(e.alt ((j:ℤ)-1)).vec)
 
-omit [InnerProductSpace ℝ E] in
 theorem pole_mod (e : Axis E) (ρ : ℝ) (j : ℕ) (h : 0 < j) :
     pole e ρ (j % 2) = ((1+ρ) • (e.alt (↑(j-1))).vec, -(e.alt (↑(j-1))).vec) := by
   have h' : ((↑(j % 2) : ℤ) - 1) % 2 = (↑(j - 1) : ℤ) % 2 := by omega
@@ -84,7 +84,8 @@ theorem phase_middle (hr : |ρ| ≤ (1:ℝ)/1024)
   constructor
   · rw [dist_eq_norm]
     exact a.1.trans (by linarith)
-  · simp only [dist_neg_neg, dist_eq_norm]
+  · dsimp only
+    rw [dist_neg_neg, dist_eq_norm]
     exact a.2.trans (by linarith)
 
 theorem phase_bounded (hr : |ρ| ≤ (1:ℝ)/1024)

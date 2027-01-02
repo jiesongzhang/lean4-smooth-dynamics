@@ -91,7 +91,7 @@ theorem invariant : Set.MapsTo F D.coded D.coded := by
   rintro x ⟨c, i, hi, rfl⟩
   rw [← Function.iterate_succ_apply' F]
   by_cases h : i + 1 = D.duration c
-  · rw [h, D.next]
+  · rw [show i.succ = D.duration c from h, D.next]
     exact D.entry_mem _
   · exact ⟨c, i+1, by omega, rfl⟩
 

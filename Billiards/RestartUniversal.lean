@@ -117,6 +117,15 @@ theorem periodic_not_computable (n : ℕ) :
   intro h
   exact ComputablePred.halting_problem n (h.of_eq (fun p => (U.periodic p n).symm))
 
+/-- Every partial recursive function has a single program, fixed for all
+arguments, whose domain is tested by either of the two orbit properties. -/
+theorem realizes_domain {g : ℕ →. ℕ} (hg : Nat.Partrec g) :
+    ∃ p : Program, ∀ n : ℕ,
+      ((g n).Dom ↔ ∃ j : ℕ, (U.table.step^[j] (U.start p n)).state = U.mark) ∧
+      ((g n).Dom ↔ ∃ j : ℕ, 0 < j ∧ U.table.step^[j] (U.start p n) = U.start p n) := by
+  obtain ⟨p, rfl⟩ := Nat.Partrec.Code.exists_code.mp hg
+  exact ⟨p, fun n => ⟨U.reaches p n, U.periodic p n⟩⟩
+
 end Universal
 
 end Billiards.Restart

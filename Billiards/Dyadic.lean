@@ -94,7 +94,8 @@ theorem inputCode_correct (r : Binary) {a : ℕ} (ha : D.base = 2^a)
   have hslt : (Binary.mk 1 (2 * (idx c.head+1))).val =
       (1/4:ℝ) ^ (idx c.head + 1) := by
     simp only [Binary.val,pow_mul]
-    norm_num [inv_pow,one_div]
+    norm_num
+    rw [one_div,inv_pow]
   simp only [inputCode, Binary.val_add, Binary.val_mul, Binary.val_nat, hslt,
     prefixCode_correct D _ ha, height, Beam.point, slot, tape_finite D blank hblank _ L hs]
   push_cast

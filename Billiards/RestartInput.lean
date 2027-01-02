@@ -73,18 +73,21 @@ theorem input_eq (p : Program) (n : ℕ) :
     List.reverse_nil, List.nil_append, List.singleton_append, List.map_cons, List.tail_cons]
   rfl
 
-theorem input_prim (n : ℕ) : Primrec (fun p : Program => input p n) := by
-  have he : Primrec (fun p : Program => encode (p, n)) :=
-    Primrec.encode.comp (Primrec.pair Primrec.id (Primrec.const n))
+theorem input_prim :
+    Primrec (fun x : Program × ℕ => input x.1 x.2) := by
+  have he : Primrec (fun x : Program × ℕ => encode (x.1, x.2)) := Primrec.encode
   have h := Primrec.list_cons.comp (Primrec.const (onMain true Γ'.cons))
     (Primrec.list_map (Primrec.list_reverse.comp (trNat_prim.comp he))
       ((Primrec.dom_finite (onMain false)).comp₂ Primrec₂.right))
-  exact h.of_eq (fun p => (input_eq p n).symm)
+  exact h.of_eq (fun x => (input_eq x.1 x.2).symm)
 
 def bound (p : Program) (n : ℕ) : ℕ := (input p n).length + 2
 
+theorem bound_pair_prim : Primrec (fun x : Program × ℕ => bound x.1 x.2) :=
+  Primrec.nat_add.comp (Primrec.list_length.comp input_prim) (Primrec.const 2)
+
 theorem bound_prim (n : ℕ) : Primrec (fun p : Program => bound p n) :=
-  Primrec.nat_add.comp (Primrec.list_length.comp (input_prim n)) (Primrec.const 2)
+  bound_pair_prim.comp (Primrec.pair Primrec.id (Primrec.const n))
 
 theorem work_nat (l : List Alphabet) (j : ℕ) : Post.work l (j : ℤ) = l.getI j := by
   change (Tape.mk' (ListBlank.mk []) (ListBlank.mk l)).nth (j : ℤ) = _
@@ -107,13 +110,13 @@ theorem work_outside (p : Program) (n : ℕ) (k : ℤ) (hk : bound p n < k.natAb
     rw [work_nat, List.getI_eq_getElem?_getD, List.getElem?_eq_none (by omega)]
     rfl
 
-theorem work_prim (n : ℕ) :
-    Primrec (fun x : Program × ℕ => Post.work (input x.1 n) (Coding.cell x.2)) := by
-  have h : Primrec (fun x : Program × ℕ =>
-      if x.2 % 2 = 0 then (input x.1 n).getI (x.2 / 2) else default) :=
+theorem work_prim :
+    Primrec (fun x : (Program × ℕ) × ℕ => Post.work (input x.1.1 x.1.2) (Coding.cell x.2)) := by
+  have h : Primrec (fun x : (Program × ℕ) × ℕ =>
+      if x.2 % 2 = 0 then (input x.1.1 x.1.2).getI (x.2 / 2) else default) :=
     Primrec.ite
       (Primrec.eq.comp (Primrec.nat_mod.comp Primrec.snd (Primrec.const 2)) (Primrec.const 0))
-      (Primrec.list_getI.comp ((input_prim n).comp Primrec.fst)
+      (Primrec.list_getI.comp (input_prim.comp Primrec.fst)
         (Primrec.nat_div.comp Primrec.snd (Primrec.const 2)))
       (Primrec.const _)
   refine h.of_eq ?_
@@ -125,18 +128,24 @@ theorem work_prim (n : ℕ) :
 
 /-- Symbol lookups include the marker at absolute cell 2. All output
 numerations are allowed and the proof is independent of the state set. -/
-theorem symbol_prim (n : ℕ) (F : Alphabet → Bool → ℕ) :
-    Primrec (fun x : Program × ℕ =>
-      F (Post.work (input x.1 n) (Coding.cell x.2)) (decide (Coding.cell x.2 = 2))) := by
-  have hm : Primrec (fun x : Program × ℕ => decide (x.2 = 4)) :=
+theorem symbol_pair_prim (F : Alphabet → Bool → ℕ) :
+    Primrec (fun x : (Program × ℕ) × ℕ =>
+      F (Post.work (input x.1.1 x.1.2) (Coding.cell x.2)) (decide (Coding.cell x.2 = 2))) := by
+  have hm : Primrec (fun x : (Program × ℕ) × ℕ => decide (x.2 = 4)) :=
     Primrec.eq.decide.comp Primrec.snd (Primrec.const 4)
   have h := (Primrec.dom_finite (fun z : Alphabet × Bool => F z.1 z.2)).comp
-    ((work_prim n).pair hm)
+    (work_prim.pair hm)
   refine h.of_eq ?_
   intro x
   have he : Coding.cell x.2 = 2 ↔ x.2 = 4 := by
     unfold Coding.cell
     split <;> omega
   simp only [decide_eq_decide.mpr he]
+
+theorem symbol_prim (n : ℕ) (F : Alphabet → Bool → ℕ) :
+    Primrec (fun x : Program × ℕ =>
+      F (Post.work (input x.1 n) (Coding.cell x.2)) (decide (Coding.cell x.2 = 2))) :=
+  (symbol_pair_prim F).comp
+    (Primrec.pair (Primrec.pair Primrec.fst (Primrec.const n)) Primrec.snd)
 
 end Billiards.Restart.Compiler

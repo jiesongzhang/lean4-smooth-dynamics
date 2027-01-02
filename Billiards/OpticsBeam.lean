@@ -144,3 +144,45 @@ theorem slopes_lipschitz (q : Ports f) :
   · linarith [f.slope_lipschitz (p.u_forward hr d) (q.u_forward hr d) (q.u_unit hr d).le]
   · linarith [f.slope_lipschitz (p.w_forward hr d) (q.w_forward hr d) (q.w_unit hr d).le]
 
+theorem u_eq :
+    p.u hr d = dir (f.vertical.impact ρ (p.chain hr d) 0 - p.A.pt) := by
+  unfold u Endpoint.ray
+  congr 1
+  simp [Axis.impact, chord]
+  abel
+
+theorem w_eq (hd : d%2 = 1) :
+    p.w hr d = dir (p.B.pt - f.vertical.impact ρ (p.chain hr d) d) := by
+  rw [dir_flip p.B.pt, w, Endpoint.ray]
+  congr 2
+  simp [Axis.impact, f.vertical.alt_odd hd, chord]
+  abel
+
+theorem slopes_decay (hd : d%2 = 1) :
+    |(p.slopes hr d).1 - f.slope (p.A.uLimit hr)| +
+    |(p.slopes hr d).2 - f.slope (p.B.wLimit hr)| ≤ ((1:ℝ)/2)^(d+1) := by
+  have hx := p.solved hr d
+  have h₁ := p.A.first_velocity p.B hr hx
+  have h₂ := p.A.last_velocity p.B hd hr hx
+  rw [← p.u_eq hr d] at h₁
+  rw [← p.w_eq hr d hd] at h₂
+  have hu : 0 ≤ ⟪p.A.uLimit hr,f.H⟫_ℝ :=
+    p.upper_forward hr ((normals_solve p.A.leftHalf hr).bound 0)
+  have hw : 0 ≤ ⟪p.B.wLimit hr,f.H⟫_ℝ :=
+    p.lower_forward hr ((normals_solve p.B.rightHalf hr).bound 0)
+  have hn : ‖p.B.wLimit hr‖ ≤ 1 := by
+    rw [Endpoint.wLimit, norm_neg]
+    exact norm_dir_le _
+  have hl := f.slope_lipschitz (p.u_forward hr d) hu (norm_dir_le _)
+  have hq := f.slope_lipschitz (p.w_forward hr d) hw hn
+  unfold tail at h₁ h₂
+  rw [pow_succ]
+  change |f.slope (p.u hr d) - f.slope (p.A.uLimit hr)| +
+    |f.slope (p.w hr d) - f.slope (p.B.wLimit hr)| ≤ _
+  linarith [show 0 ≤ ((1:ℝ)/2)^d by positivity]
+
+end Ports
+
+end Frame
+
+end Billiards.Optics

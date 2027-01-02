@@ -23,7 +23,7 @@ abbrev Program := Nat.Partrec.Code
 /-- Numerical graph of the universal evaluator. The definition is precisely
 the one used in Mathlib's definition of partial recursiveness. -/
 def run (n : ℕ) : Part ℕ :=
-  Part.bind (decode (α := Program × ℕ) n) fun a =>
+  Part.bind (Part.ofOption (decode (α := Program × ℕ) n)) fun a =>
     (Nat.Partrec.Code.eval a.1 a.2).map encode
 
 theorem run_partrec : Partrec run :=
@@ -32,8 +32,7 @@ theorem run_partrec : Partrec run :=
 theorem run_code (c : Program) (n : ℕ) :
     (run (encode (c, n))).Dom ↔ (Nat.Partrec.Code.eval c n).Dom := by
   unfold run
-  rw [encodek]
-  rfl
+  rw [encodek, Part.coe_some, Part.bind_some] <;> rfl
 
 theorem exists_evaluator :
     ∃ c : ToPartrec.Code, ∀ p : Program, ∀ n : ℕ,
