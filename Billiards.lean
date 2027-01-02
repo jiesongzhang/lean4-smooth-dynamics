@@ -280,6 +280,7 @@ public import Billiards.Tail
 public import Billiards.Undecidability
 public import Billiards.Universal
 public import Billiards.VectorNames
+public import Billiards.VertexClock
 public import Billiards.WallSamples
 public import Billiards.Walls
 
@@ -330,3 +331,5 @@ public import Billiards.Walls
 #print axioms Billiards.Optics.Rational.limit_program
 #print axioms Billiards.Optics.Rational.computable_pair
 #print axioms Billiards.Optics.Rational.computable_reference
+#print axioms Billiards.Optics.Rational.optical_time
+#print axioms Billiards.Optics.Rational.window_time
