@@ -84,7 +84,7 @@ theorem joint_primary_induction [Finite ι] (Y : Submodule K E)
       (∀ i, x ∈ (ρ (g i)).maxGenEigenspace (χ (g i))) → x ∈ Y) :
     V ≤ Y := by
   classical
-  letI := Fintype.ofFinite ι
+  let := Fintype.ofFinite ι
   refine primary_induction ρ g V hV Finset.univ Y fun x hx he ↦ ?_
   by_cases hzero : x = 0
   · rw [hzero]

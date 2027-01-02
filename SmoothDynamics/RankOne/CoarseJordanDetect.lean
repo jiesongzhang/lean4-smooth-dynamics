@@ -51,7 +51,7 @@ variable [FiniteDimensional ℝ Z] {P : Module.End ℝ Z}
 theorem CentralProjection.detect (h : CentralProjection A P) (hn : P ≠ 0) :
     ∃ (χ : Multiplicative (Fin k → ℤ) →* ℂ) (f : Z →L[ℝ] ℂ),
       f ≠ 0 ∧ Eigenrow A χ f ∧ ∀ z, f (P z) = f z := by
-  letI : FiniteDimensional ℂ (Z →L[ℝ] ℂ) :=
+  let : FiniteDimensional ℂ (Z →L[ℝ] ℂ) :=
     Module.Finite.of_restrictScalars_finite ℝ ℂ _
   let V : Submodule ℂ (Z →L[ℝ] ℂ) :=
     { carrier := {u | ∀ z, u (P z) = u z}

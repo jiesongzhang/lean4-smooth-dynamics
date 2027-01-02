@@ -68,12 +68,12 @@ private theorem row_finiteDimensional : FiniteDimensional ℂ (Z →L[ℝ] ℂ) 
 theorem projectionWeights_finite (L : LinearFlag Z N)
     (A : Multiplicative (Fin k → ℤ) →* (Z ≃L[ℝ] Z)) (i : Fin N) :
     (projectionWeights L A i).Finite := by
-  letI : FiniteDimensional ℂ (Z →L[ℝ] ℂ) := row_finiteDimensional
+  let : FiniteDimensional ℂ (Z →L[ℝ] ℂ) := row_finiteDimensional
   exact (charactersIn_finite (rowAction A) (projectionRows L i)).image _
 
 theorem projectionWeights_nonempty (hp : ∀ m, L.Preserved (A (ofAdd m)))
     {i : Fin N} (hn : L.P i.val ≠ 0) : (projectionWeights L A i).Nonempty := by
-  letI : FiniteDimensional ℂ (Z →L[ℝ] ℂ) := row_finiteDimensional
+  let : FiniteDimensional ℂ (Z →L[ℝ] ℂ) := row_finiteDimensional
   obtain ⟨χ, u, hu, hu₀, hχ⟩ := exists_character_in_submodule (rowAction A)
     (projectionRows_ne_bot hn) (projectionRows_invariant hp i)
   exact ⟨characterWeight χ, χ, ⟨u, hu, hu₀, hχ⟩, rfl⟩
@@ -82,7 +82,7 @@ theorem projectionWeights_nonempty (hp : ∀ m, L.Preserved (A (ofAdd m)))
 each projection, including its nilpotent components. -/
 theorem JordanCoordinates.of_preserved (hp : ∀ m, L.Preserved (A (ofAdd m)))
     (hn : ∀ i : Fin N, L.P i.val ≠ 0) : JordanCoordinates L A (projectionWeights L A) := by
-  letI : FiniteDimensional ℂ (Z →L[ℝ] ℂ) := row_finiteDimensional
+  let : FiniteDimensional ℂ (Z →L[ℝ] ℂ) := row_finiteDimensional
   refine JordanCoordinates.of_rows (projectionWeights_finite L A)
     (fun i ↦ projectionWeights_nonempty hp (hn i)) fun i ↦ ?_
   let g (j : Fin k) := ofAdd (Pi.single j 1 : Fin k → ℤ)

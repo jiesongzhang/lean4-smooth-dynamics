@@ -151,9 +151,9 @@ theorem marking_of_conjugacy (he : ContMDiff I 𝓘(ℝ, W) ∞ e) (hje : Inject
   obtain ⟨θ, ⟨hθ, hθ', _⟩, ⟨A, hA, ha⟩, B, hB, hb⟩ :=
     ((small_exponents one_pos).and (h₁.and h₂)).exists
   refine ⟨⟨κ, hz, hc, hc', θ, hθ, hθ', ?_, ?_⟩, rfl⟩
-  · refine hp.lift_holder hq hc hθ hA (fun x u v ↦ ?_)
+  · refine hp.lift_holder (κ := fun x ↦ κ x) hq hc hθ hA (fun x u v ↦ ?_)
     simpa only [hk, dist_eq_norm, comp_apply] using ha (q x u) (q x v)
-  · refine hq.lift_holder hp hc' hθ hB (fun x u v ↦ ?_)
+  · refine hq.lift_holder (κ := fun x ↦ (κ x).symm) hp hc' hθ hB (fun x u v ↦ ?_)
     have hx (w : J) : m.symm (p x w) = q x ((κ x).symm w) := by
       apply m.injective
       rw [m.apply_symm_apply, hk, Homeomorph.apply_symm_apply]

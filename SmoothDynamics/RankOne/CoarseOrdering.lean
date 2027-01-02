@@ -54,7 +54,7 @@ theorem avoid_kernels {s : Set (E →L[ℝ] ℝ)} (hs : s.Finite)
 
 /-- Two negative weights have the same normalization precisely when
 they differ by a positive factor. -/
-private theorem proportional_of_normalized {a : E} {φ ψ : E →L[ℝ] ℝ}
+theorem proportional_of_normalized {a : E} {φ ψ : E →L[ℝ] ℝ}
     (hφ : φ a < 0) (hψ : ψ a < 0)
     (h : (-(φ a))⁻¹ • φ = (-(ψ a))⁻¹ • ψ) :
     ∃ t : ℝ, 0 < t ∧ ψ = t • φ := by

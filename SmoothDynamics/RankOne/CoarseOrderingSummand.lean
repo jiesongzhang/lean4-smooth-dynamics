@@ -6,6 +6,7 @@ Authors: Smooth Dynamics contributors
 module
 
 public import SmoothDynamics.RankOne.CoarseOrderingCriterion
+public import SmoothDynamics.RankOne.CoarseJordanFlag
 public import SmoothDynamics.RankOne.CoarseExtension
 public import Mathlib.Dynamics.PeriodicPts.Defs
 import Mathlib.Tactic.Choose
@@ -118,7 +119,6 @@ variable {k : ℕ} {M E H : Type*} {W : Type u} [NormedAddCommGroup E] [NormedSp
     {U : Type*} [NormedAddCommGroup U] [NormedSpace ℝ U] [FiniteDimensional ℝ U]
     [∀ i, FiniteDimensional ℝ (Z i)]
 
-
 /-- Assemble all full summands once, then test any lattice element.
 The representation on each summand need only be a quotient of the
 original real model. -/
@@ -135,17 +135,12 @@ theorem Original.anosov_iff_of_summands
     {Y : Type*} [TopologicalSpace Y] [Group Y] (Γ : Subgroup Y) [DiscreteTopology Γ]
     (m : (Y ⧸ Γ) ≃ₜ M) (expY : U ≃ₜ Y) (h₀ : expY 0 = 1) {ρ : Y → Y}
     (hn : Semiconj expY (σ (ofAdd b)) ρ)
-    (hm : ∀ y, m (QuotientGroup.mk (ρ y)) = α b (m (QuotientGroup.mk y)))
-    (hflags : ∀ i, ∃ (n : ℕ) (L : LinearFlag (Z i) n),
-      (∀ j : Fin n, L.P j.val ≠ 0) ∧ (∀ t, L.Preserved ((S i).A (ofAdd t))) ∧
-      (∀ j, ∀ φ ∈ projectionWeights L (S i).A j, ∀ ψ ∈ projectionWeights L (S i).A j,
-        ∃ t : ℝ, 0 < t ∧ ψ = t • φ) ∧
-      ∀ j l, j ≠ l → ∀ φ ∈ projectionWeights L (S i).A j,
-        ∀ ψ ∈ projectionWeights L (S i).A l, ∀ t : ℝ, 0 < t → ψ ≠ t • φ) :
+    (hm : ∀ y, m (QuotientGroup.mk (ρ y)) = α b (m (QuotientGroup.mk y))) :
     IsAnosov I (α b) ↔ ModelHyperbolic (σ (ofAdd b)) := by
   have hpack (i) : ∃ (n : ℕ) (D : Generator I e (p i) (Z i) n) (R : UnorderedData D k),
       R.A = (S i).A := by
-    obtain ⟨n, L, hne, hp, hc, hsep⟩ := hflags i
+    obtain ⟨n, L, hne, hp, _, hc, hsep⟩ :=
+      exists_projection_flag (S i).A (S i).a (S i).stable
     exact ⟨n, (S i).pack α hα (ha i) (hd i) O.observe hj O.immersion L hne hp hc hsep⟩
   choose n D R hA using hpack
   refine O.anosov_iff_of_unordered x₀ D R σ q ?_ hs b (hα b) Γ m expY h₀ hn hm

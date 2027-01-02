@@ -31,7 +31,7 @@ noncomputable def reorder (L : LinearFlag Z N) (τ : Equiv.Perm (Fin N)) : Linea
   P i := if hi : i < N then L.P (τ ⟨i, hi⟩).val else L.P i
   cross := by
     intro i j hi hj hij z
-    rw [dif_pos hi, dif_pos hj]
+    rw [dite_eq_left hi, dite_eq_left hj]
     exact L.cross _ _ (τ ⟨i, hi⟩).isLt (τ ⟨j, hj⟩).isLt
       (fun he ↦ hij (congrArg Fin.val (τ.injective (Fin.ext he)))) z
   total := by
@@ -41,7 +41,7 @@ noncomputable def reorder (L : LinearFlag Z N) (τ : Equiv.Perm (Fin N)) : Linea
       ((Fin.sum_univ_eq_sum_range (fun i ↦ L.P i z) N).trans (L.total z)))
     apply Finset.sum_congr rfl
     intro i _
-    rw [dif_pos i.isLt]
+    rw [dite_eq_left i.isLt]
 
 theorem reorder_P (L : LinearFlag Z N) (τ : Equiv.Perm (Fin N)) (i : Fin N) :
     (L.reorder τ).P i.val = L.P (τ i).val := by

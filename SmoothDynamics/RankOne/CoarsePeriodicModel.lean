@@ -114,7 +114,8 @@ theorem StableAtlas.of_action (hc : Continuous (fun z : G × X ↦ R.act z.1 z.2
     apply U.injective.iterate n
     apply hW' (F^[n] x) hz hw'
     change R.act (U^[n] (i z)) (F^[n] x) = R.act (U^[n] (i w)) (F^[n] x)
-    rw [← hpow, ← hpow, hw]
+    rw [← hpow, ← hpow]
+    exact congrArg (F^[n]) hw
   · intro r _ ε hε
     have ha : ∀ᶠ a : G in 𝓝 1, ∀ x ∈ (univ : Set X), dist x (R.act a x) < ε := by
       apply isCompact_univ.eventually_forall_of_forall_eventually
@@ -168,9 +169,9 @@ theorem StableAtlas.of_marking (Λ : Subgroup G) [DiscreteTopology Λ]
   have hc : Continuous (fun z : G × X ↦ (markedTranslations Λ m).act z.1 z.2) :=
     m.continuous.comp (continuous_fst.inv.smul (m.symm.continuous.comp continuous_snd))
   refine StableAtlas.of_action _ (marked_orbit_local Λ m) U (marked_orbit_action Λ m U h)
-    hc hF hU (e.isEmbedding.comp hi) (by rw [comp_apply, h₀, he]) ?_ hs ?_
+    hc hF hU (e.isEmbedding.comp hi) (by rw [h₀, he]) ?_ hs ?_
   · intro z
-    rw [comp_apply, comp_apply, hiA z, hA (i z)]
+    exact (congrArg e (hiA z)).trans (hA (i z))
   intro g hg
   obtain ⟨v, rfl⟩ := e.surjective g
   have ht : Tendsto (fun n ↦ A^[n] v) atTop (𝓝 0) := by

@@ -49,7 +49,7 @@ theorem eigenvalue_of_covector [FiniteDimensional ℝ U] (B : Module.End ℝ U)
 
 variable {G : Type*} [CommGroup G]
 
-private def onCovectors (σ : G →* Module.End ℝ U) : G →* Module.End ℂ (U →ₗ[ℝ] ℂ) where
+private noncomputable def onCovectors (σ : G →* Module.End ℝ U) : G →* Module.End ℂ (U →ₗ[ℝ] ℂ) where
   toFun g :=
     { toFun := fun f ↦ f.comp (σ g)
       map_add' := fun _ _ ↦ rfl
@@ -77,7 +77,7 @@ theorem character_of_projection [FiniteDimensional ℝ U]
     ∃ χ : G →* ℂ, (∀ m, ((σ m).baseChange ℂ).HasEigenvalue (χ m)) ∧
       ∃ (l : Z →ₗ[ℝ] ℂ) (u : U), l (r u) ≠ 0 ∧ ∀ m, l (A m (r u)) = χ m * l (r u) := by
   let T : (U →ₗ[ℝ] ℂ) ≃ₗ[ℂ] ((ℂ ⊗[ℝ] U) →ₗ[ℂ] ℂ) := LinearMap.liftBaseChangeEquiv ℂ
-  letI : FiniteDimensional ℂ (U →ₗ[ℝ] ℂ) :=
+  let : FiniteDimensional ℂ (U →ₗ[ℝ] ℂ) :=
     FiniteDimensional.of_injective T.toLinearMap T.injective
   let Q : (Z →ₗ[ℝ] ℂ) →ₗ[ℂ] (U →ₗ[ℝ] ℂ) :=
     { toFun := fun l ↦ l.comp r

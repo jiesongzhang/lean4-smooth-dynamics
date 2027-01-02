@@ -93,8 +93,9 @@ private theorem kernel_projection [FiniteDimensional ℝ Z] (T : Module.End ℝ 
         (∀ z, f (T z) = c * f z) → ∀ z, f (P z) = 0 := by
   let n := Module.finrank ℝ Z
   have hd : IsCompl (LinearMap.ker (T ^ n)) (LinearMap.range (T ^ n)) := by
-    simpa only [fittingImage, fittingKernel, add_sub_cancel_right] using
-      (fitting_isCompl (T + 1)).symm
+    have h := (fitting_isCompl (T + 1)).symm
+    rw [fittingImage, fittingKernel, add_sub_cancel_right] at h
+    exact h
   let P := (LinearMap.ker (T ^ n)).projection _ hd
   refine ⟨P, Submodule.isIdempotentElem_projection hd, fun B hc ↦
     commute_projection (hc.pow_right n) hd, ?_, ?_⟩
