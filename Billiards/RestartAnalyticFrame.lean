@@ -36,7 +36,7 @@ theorem onWindow {y : ℝ} (hy : y ∈ Set.Ioo (-δ) δ) :
 theorem normal_launch (f : Frame E) (δ : ℝ) :
     (windowSection f δ).transverse (-f.H) := by
   change ⟪-f.H,f.H⟫_ℝ ≠ 0
-  simp [inner_neg_left, real_inner_self_eq_norm_sq, f.h_unit]
+  simp [inner_neg_left, f.h_unit]
 
 def windowSegment (full : Full f) (hδ : 0 < δ)
     (inside : ∀ y ∈ Set.Ioo (-δ) δ, f.coord (1/2) y ∈ interior O.body) :

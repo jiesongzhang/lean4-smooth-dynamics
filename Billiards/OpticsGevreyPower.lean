@@ -67,7 +67,7 @@ theorem power_jets {S : Set ℝ} (hs : IsCompact S) (ht : ∀ x ∈ S, 0 < x)
       refine (norm_sub_le _ _).trans ?_
       rw [Real.norm_natCast,Real.norm_eq_abs]
       linarith
-    rw [← inv_mul_cancel_left₀ (ht x hx).ne' (iteratedDeriv (n+1+1) (power a) x),
+    rw [← inv_mul_cancel_left₀ (ht x hx).ne' (iteratedDeriv (n+1) (power a) x),
       he,norm_mul,norm_mul,Nat.factorial_succ,Nat.cast_mul,Nat.cast_add,Nat.cast_one]
     exact (mul_le_mul ((hM x hx).trans hm)
       (mul_le_mul hp ih (norm_nonneg _) (by positivity)) (by positivity)

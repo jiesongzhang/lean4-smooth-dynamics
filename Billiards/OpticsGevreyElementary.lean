@@ -58,9 +58,12 @@ theorem id_global : Global (fun x => x) := by
     rw [iteratedDeriv_zero]
     exact (hD x hx).trans (le_max_left _ _)
   | succ n =>
-    have hh : deriv (fun x : ℝ => x) = fun _ => (1:ℝ) := funext fun x => (hasDerivAt_id' x).deriv
+    have hh : deriv (id : ℝ → ℝ) = fun _ => (1:ℝ) := funext fun x => (hasDerivAt_id' x).deriv
     rw [iteratedDeriv_succ',hh]
-    cases n <;> simp [iteratedDeriv_succ']
+    rw [iteratedDeriv_const]
+    split
+    · rw [norm_one]; exact le_max_right _ _
+    · rw [norm_zero]; exact zero_le_one.trans (le_max_right _ _)
 
 theorem Jets.div_const (h : Jets S f) (c : ℝ) : Jets S (fun x => f x/c) := by
   simpa only [div_eq_mul_inv] using h.mul (const_jets _ c⁻¹)

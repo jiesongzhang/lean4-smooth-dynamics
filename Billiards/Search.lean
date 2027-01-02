@@ -34,7 +34,7 @@ theorem Names.tests {f : X → ℝ} (hf : Names f) :
   let v (z : X × ℕ) : Number := (0,1,z.2)
   have hv : Computable v := (Computable.const 0).pair
     ((Computable.const 1).pair Computable.snd)
-  let t (z : X × ℕ) := isPositive (add (P z) (v z))
+  let t (z : X × ℕ) := isPositive (Effective.add (P z) (v z))
   have ht (x : X) (m : ℕ) : t (x,m) = true ↔ step m < real (P (x,m)) := by
     unfold t
     rw [isPositive_iff,real_add]
@@ -47,7 +47,8 @@ theorem Names.tests {f : X → ℝ} (hf : Names f) :
     linarith [(ht x m).mp hm]
   · intro x hx
     have h₀ : Tendsto step atTop (𝓝 0) := by
-      simpa only [step,inv_pow] using
+      unfold step
+      simpa only [inv_pow] using
         (tendsto_pow_atTop_nhds_zero_of_lt_one
           (show (0:ℝ) ≤ 2⁻¹ by norm_num) (by norm_num))
     filter_upwards [h₀.eventually (gt_mem_nhds (half_pos hx))] with m hm
@@ -70,7 +71,8 @@ theorem find_true {t : X → ℕ → Bool} (ht : Computable₂ t) (h : ∀ x, �
   have hg (x : X) : g x ∈ f x := Part.get_mem (hd x)
   refine ⟨g,hf.of_eq_tot hg,fun x ↦ ?_⟩
   have hs := Nat.rfind_spec (p := p x) (hg x)
-  simpa [p,eq_comm] using hs
+  obtain ⟨_,ha⟩ := hs
+  exact ha
 
 theorem choose_positive {u v : X × ℕ → ℝ} (hu : Names u) (hv : Names v)
     (h : ∀ x : X, ∃ k : ℕ, 0 < u (x,k) ∧ 0 < v (x,k)) :

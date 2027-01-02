@@ -26,10 +26,12 @@ theorem not_analytic (full : Full f) (i : I) : ¬ AnalyticBoundary O := by
     linarith
   let L := windowSegment full hδ F.sectionInside
   have unit : ∀ v ∈ ({-f.H} : Set E), ‖v‖ = 1 := by
-    rintro v (rfl : v = -f.H)
+    intro v hv
+    rw [Set.mem_singleton_iff.mp hv]
     rw [norm_neg, f.h_unit]
   have trans : ∀ v ∈ ({-f.H} : Set E), L.S.transverse v := by
-    rintro v (rfl : v = -f.H)
+    intro v hv
+    rw [Set.mem_singleton_iff.mp hv]
     exact normal_launch f δ
   have isolated := isolated_return L h.regular (Set.finite_singleton (-f.H)) unit trans
     (F.window_return i 0 hx)

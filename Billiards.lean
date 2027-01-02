@@ -1,6 +1,9 @@
 module
 
+public import Billiards.Angle
+public import Billiards.AngleBudget
 public import Billiards.Body
+public import Billiards.BoundaryNames
 public import Billiards.Brackets
 public import Billiards.Branches
 public import Billiards.CapWall
@@ -182,6 +185,7 @@ public import Billiards.PeriodicWeights
 public import Billiards.Perturbation
 public import Billiards.PhysicalTable
 public import Billiards.Precision
+public import Billiards.Products
 public import Billiards.Quantitative
 public import Billiards.Radial
 public import Billiards.RayTest
@@ -283,3 +287,8 @@ public import Billiards.Walls
 #print axioms Billiards.Entropy.BeamChain.canonical_suspension
 #print axioms Billiards.Effective.from_samples
 #print axioms Billiards.Flow.Family.computable_time
+#print axioms Billiards.rules_and_entropy
+#print axioms Billiards.Entropy.same_table_dynamics
+#print axioms Billiards.finite_input_dynamics
+#print axioms Billiards.Gluing.OnDisks.effective
+#print axioms Billiards.Polar.smooth_radius

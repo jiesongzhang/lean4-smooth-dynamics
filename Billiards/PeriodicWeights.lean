@@ -34,7 +34,10 @@ theorem of_period (g : ℝ → ℝ) {T : ℝ} (hT : 0 < T)
     funext y
     exact (hp.int_mul z).sub_eq y
   have hh := he k _ hz
-  rw [← iteratedDeriv_comp_sub_const (f := g) (s := z*T), h'] at hh
+  have eq : iteratedDeriv k (fun t ↦ g (t-z*T)) x = iteratedDeriv k g (x-z*T) := by
+    rw [iteratedDeriv_comp_sub_const (f := g) (s := z*T)]
+  rw [h'] at eq
+  rw [← eq] at hh
   exact hh
 
 theorem periodic_evaluation {g : ℝ → ℝ} {T : ℝ} (hT : 0 < T)

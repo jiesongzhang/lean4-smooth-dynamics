@@ -63,7 +63,7 @@ theorem analytic_outward (hg : AnalyticAt ℝ G p) (hne : vector G p ≠ 0) :
   have hc : AnalyticAt ℝ (fun q => ‖vector G q‖) p := by
     apply ((sqrt_analytic hp).comp (f := fun q => ⟪vector G q,vector G q⟫_ℝ) hb).congr
     exact Eventually.of_forall fun q => by
-      simp [Function.comp_apply, real_inner_self_eq_norm_sq]
+      simp [Function.comp_apply]
   exact (hc.inv (norm_ne_zero_iff.mpr hne)).smul ha
 
 theorem vector_eq {c : ℝ} {n : E} (h : fderiv ℝ G p = c • innerSL ℝ n) :

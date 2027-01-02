@@ -37,7 +37,8 @@ theorem continuous_coords : Continuous L.coords :=
 theorem coords_injOn : Set.InjOn L.coords (launches O L.S V) := by
   intro p hp q hq he
   have h : L.coord p.1 = L.coord q.1 := congrArg Prod.fst he
-  refine Prod.ext ?_ (congrArg Prod.snd he)
+  have hvel := congrArg Prod.snd he
+  refine Prod.ext ?_ hvel
   exact (L.point_coord _ hp.1).symm.trans
     ((congrArg (fun x => L.a + x • L.b) h).trans (L.point_coord _ hq.1))
 
@@ -63,6 +64,7 @@ theorem coords_maps : Set.MapsTo L.coords (launches O L.S V)
     change Secant O (L.a + L.coord p.1 • L.b) v.val
     exact ⟨0, by rw [zero_smul, add_zero, L.point_coord _ hp.1]; exact L.inside _ hp.1⟩
   refine ⟨v, rfl, Rays.accepted_of_launch h L.inside (trans _ v.property) ?_⟩
+  change ((L.bundle reg unit v).p 0 (L.coord p.1), p.2) ∈ launches O L.S V
   rw [e]
   exact hp
 

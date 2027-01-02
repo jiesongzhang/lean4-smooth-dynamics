@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Each process replays one source module, with its imports as the starting environment.
+# Replay each source module with its imports as the starting environment.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 export LEAN_NUM_THREADS=1
@@ -10,12 +10,18 @@ done
 
 # Keep the audit separate from the pre-existing SmoothDynamics checks.
 lake env lean -DwarningAsError=true test/BilliardsAudit.lean
-# Set up the search path only once. Each process exits before the next
-# file is replayed, so the memory bound is independent of the file count.
-lake env bash -euo pipefail -c '
-  for file in Billiards/*.lean; do
+# Lean 4.36 checks all the oleans with this prefix. Bound the worker
+# pool, then verify that no source was skipped in the replay.
+report=$(mktemp)
+trap 'rm -f "$report"' EXIT
+LEAN_NUM_THREADS=2 lake env leanchecker -v Billiards | tee "$report"
+count=0
+for file in Billiards/*.lean; do
     mod=${file%.lean}
-    leanchecker -v "${mod//\//.}"
-  done
-  echo "Billiards kernel replay completed."
-'
+    if ! grep -Fxq "replaying ${mod//\//.}" "$report"; then
+        echo "Missing kernel replay for $file" >&2
+        exit 1
+    fi
+    count=$((count + 1))
+done
+echo "Billiards kernel replay completed for $count source modules."

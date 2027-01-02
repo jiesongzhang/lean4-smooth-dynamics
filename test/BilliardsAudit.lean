@@ -26,7 +26,11 @@ run_cmd do
   for mod in env.header.moduleNames do
     unless (`Billiards).isPrefixOf mod && mod != `Billiards do continue
     if byModule.contains mod then files := files + 1
-  unless byModule.contains `Billiards.Consequences &&
+  unless byModule.contains `Billiards.Main &&
+         byModule.contains `Billiards.Joined &&
+         byModule.contains `Billiards.EntropyDynamical &&
+         byModule.contains `Billiards.Geometric &&
+         byModule.contains `Billiards.Consequences &&
          byModule.contains `Billiards.Gluing &&
          byModule.contains `Billiards.RestartEffective do
     throwError "The audit did not find the principal billiard modules"
