@@ -82,7 +82,7 @@ theorem character_proportional {a : Fin k → ℝ} (ha : ∀ ψ ∈ W i, ψ a < 
     apply h.character_le hne hl
     intro ψ hψ
     obtain ⟨t, _, rfl⟩ := hp ψ hψ
-    rw [ContinuousLinearMap.smul_apply, hv, smul_zero]
+    rw [smul_apply, hv, smul_zero]
   have he (v) (hv : φ v = 0) : characterWeight χ v = 0 := by
     have hneg := hz (-v) (by rw [map_neg, hv, neg_zero])
     rw [map_neg] at hneg
@@ -92,7 +92,7 @@ theorem character_proportional {a : Fin k → ℝ} (ha : ∀ ψ ∈ W i, ψ a < 
   have hs := he (v - (φ v / φ a) • a) (by
     rw [map_sub, map_smul, smul_eq_mul, div_mul_cancel₀ _ (ha φ hφ).ne, sub_self])
   rw [map_sub, map_smul, smul_eq_mul, sub_eq_zero] at hs
-  rw [hs, ContinuousLinearMap.smul_apply, smul_eq_mul]
+  rw [hs, smul_apply, smul_eq_mul]
   ring
 
 end WeightBound

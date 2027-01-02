@@ -39,7 +39,7 @@ theorem uniform_orbit_injective :
     obtain ⟨K, hK, h₀, hi⟩ := (ho x).isLocallyInjective 1
     have hm : ∀ᶠ p : G × G in 𝓝 (1, 1), p.1 * p.2 ∈ K :=
       (continuous_fst.mul continuous_snd).continuousAt.eventually
-        (hK.mem_nhds (by simpa only [one_mul] using h₀))
+        (hK.mem_nhds (by change (1 : G) * 1 ∈ K; rwa [one_mul]))
     rw [nhds_prod_eq] at hm
     obtain ⟨U, hU, V, hV, hUV⟩ := Filter.mem_prod_iff.mp hm
     have hy : (fun g ↦ R.act g x) '' U ∈ 𝓝 x := by
@@ -62,7 +62,7 @@ theorem uniform_orbit_lift {W : Set G} (hw : W ∈ 𝓝 (1 : G)) :
     ∃ δ > (0 : ℝ), ∀ x y : X, dist x y < δ → ∃ g ∈ W, R.act g x = y := by
   have hm : ∀ᶠ p : G × G in 𝓝 (1, 1), p.1⁻¹ * p.2 ∈ W :=
     (continuous_fst.inv.mul continuous_snd).continuousAt.eventually
-      (by simpa only [inv_one, one_mul] using hw)
+      (by change W ∈ 𝓝 ((1 : G)⁻¹ * 1); rwa [inv_one, one_mul])
   rw [nhds_prod_eq] at hm
   obtain ⟨U, hU, V, hV, hUV⟩ := Filter.mem_prod_iff.mp hm
   let B := fun x ↦ (fun g ↦ R.act g x) '' (U ∩ V)
@@ -105,7 +105,9 @@ theorem lift_asymptotic_pairs {a b : ℕ → X}
   filter_upwards [he, hsmall (S ∩ W) (inter_mem hs hW)] with n hn hn'
   obtain ⟨g, hg, hg'⟩ := hn'
   have hdn : d n = g := hi (a n) hn.1 hg.2 (hn.2.trans hg'.symm)
-  exact hdn.symm ▸ hg.1
+  change d n ∈ S
+  rw [hdn]
+  exact hg.1
 
 variable {F : X → X} (U : G ≃* G)
     (hm : ∀ g x, F (R.act g x) = R.act (U g) (F x))

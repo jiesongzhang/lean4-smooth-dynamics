@@ -87,7 +87,7 @@ theorem exists_slope_order {N : ℕ} (W : Fin N → Set (E →L[ℝ] ℝ)) (a : 
     by_contra hij
     apply hw _ (mem_range_self (f := F) ⟨(i, j), hij⟩)
     change (u i - u j) w = 0
-    rw [ContinuousLinearMap.sub_apply]
+    rw [sub_apply]
     exact sub_eq_zero.mpr he
   let τ := Tuple.sortDesc r
   refine ⟨τ, w, r ∘ τ, ?_, ?_⟩
@@ -100,7 +100,7 @@ theorem exists_slope_order {N : ℕ} (W : Fin N → Set (E →L[ℝ] ℝ)) (a : 
       rw [mul_right_comm, inv_mul_cancel₀ (neg_ne_zero.mpr (ha _ _ (hf (τ i))).ne), one_mul]
     rw [mul_neg] at he
     obtain ⟨t, _, rfl⟩ := hp (τ i) _ (hf (τ i)) φ hφ
-    simp only [Function.comp_apply, ContinuousLinearMap.smul_apply, smul_eq_mul]
+    simp only [Function.comp_apply, smul_apply, smul_eq_mul]
     rw [← he, mul_neg, mul_left_comm (r (τ i)) t, neg_add_cancel]
 
 end Avoid

@@ -83,7 +83,7 @@ private theorem jordan_invariant {g : Fin k → ℤ} {μ : ℂ} {d : ℕ}
   have hc : Commute (ρ (ofAdd g) - μ • 1) (ρ (ofAdd m)) := by
     change (ρ (ofAdd g) - μ • 1) * ρ (ofAdd m) = ρ (ofAdd m) * (ρ (ofAdd g) - μ • 1)
     rw [sub_mul, mul_sub, smul_mul_assoc, mul_smul_comm, one_mul, mul_one,
-      ← map_mul, ← map_mul, mul_comm (ofAdd g)]
+      ← map_mul ρ, ← map_mul ρ, mul_comm (ofAdd g)]
   rw [← mul_apply_eq_comp, (hc.pow_left d).eq, mul_apply_eq_comp, hx, map_zero]
 
 private def latticePart (s : Finset (Fin k)) (m : Fin k → ℤ) : Fin k → ℤ :=
@@ -93,7 +93,7 @@ private theorem latticePart_univ (m : Fin k → ℤ) : latticePart Finset.univ m
   ext i
   unfold latticePart
   rw [Finset.sum_apply, Finset.sum_eq_single_of_mem i (Finset.mem_univ i)]
-  · rw [Pi.smul_apply, Pi.single_eq_same, zsmul_eq_mul, mul_one]
+  · simp
   · intro j _ hji
     rw [Pi.smul_apply, Pi.single_eq_of_ne hji.symm, smul_zero]
 

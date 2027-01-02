@@ -35,7 +35,7 @@ noncomputable def rowAction (A : Multiplicative (Fin k → ℤ) →* (Z ≃L[ℝ
 
 /-- Logarithms of the moduli of the characters carried by the dual of a
 single projected summand. -/
-def projectionWeights (L : LinearFlag Z N)
+noncomputable def projectionWeights (L : LinearFlag Z N)
     (A : Multiplicative (Fin k → ℤ) →* (Z ≃L[ℝ] Z)) (i : Fin N) :
     Set ((Fin k → ℝ) →L[ℝ] ℝ) :=
   characterWeight '' charactersIn (rowAction A) (projectionRows L i)

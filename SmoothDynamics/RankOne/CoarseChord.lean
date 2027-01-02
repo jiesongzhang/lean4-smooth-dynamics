@@ -40,7 +40,7 @@ private theorem near_diagonal (hf : ∀ x, Differentiable ℝ (f x))
   have he : 0 < ε := by unfold ε; positivity
   have hs : ∀ᶠ p : X × J in 𝓝 (x, a), ‖D - fderiv ℝ (f p.1) p.2‖ < ε :=
     (continuous_const.sub hd).norm.continuousAt.eventually
-      (gt_mem_nhds (by simpa only [D, sub_self, norm_zero] using he))
+      (gt_mem_nhds (by simpa only [Pi.sub_apply, D, sub_self, norm_zero] using he))
   obtain ⟨U, hU, V, hV, h⟩ := mem_nhds_prod_iff.mp hs
   obtain ⟨r, hr, hsub⟩ := Metric.mem_nhds_iff.mp hV
   refine ⟨2 * K, by positivity, ?_⟩
@@ -53,7 +53,7 @@ private theorem near_diagonal (hf : ∀ x, Differentiable ℝ (f x))
     rw [(hg z).fderiv]
     exact (show ‖D - fderiv ℝ (f p.1) z‖ < ε from h (a := (p.1, z)) ⟨hp.1, hsub hz⟩).le
   have ht := (convex_ball a r).norm_image_sub_le_of_norm_fderiv_le
-    (fun z _ ↦ (hg z).differentiableAt) hb hp.2.1 hp.2.2
+    (fun z _ ↦ (hg z).differentiableAt) hb hp.2.2 hp.2.1
   dsimp only [g] at ht
   rw [sub_sub_sub_comm, ← map_sub] at ht
   have hu := (norm_le_norm_sub_add (D (p.2.1 - p.2.2))
@@ -82,7 +82,7 @@ theorem lower_chord [CompactSpace X] (hc : Continuous (uncurry f))
     by_cases h : u = v
     · subst v
       exact near_diagonal hf hd x u (hi x u)
-    have hp : 0 < b (x, u, v) := norm_pos_iff.mpr (sub_ne_zero.mpr (mt (hj x) h))
+    have hp : 0 < b (x, u, v) := norm_pos_iff.mpr (sub_ne_zero.mpr (fun hEq ↦ h (hj x hEq)))
     let C := a (x, u, v) / b (x, u, v) + 1
     have h' : a (x, u, v) < C * b (x, u, v) := (div_lt_iff₀ hp).mp (lt_add_one _)
     have hC : 0 < C := pos_of_mul_pos_left

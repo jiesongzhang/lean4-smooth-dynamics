@@ -102,7 +102,7 @@ theorem Original.anosov_iff_of_projections
   obtain ⟨_, _, _, hW⟩ := (R j.1).bound.estimate
   obtain ⟨φ, hφ, _⟩ := hW 0 j.2
   obtain ⟨t, ht, he⟩ := hr j φ hφ
-  rw [he, ContinuousLinearMap.smul_apply, smul_eq_mul]
+  rw [he, smul_apply, smul_eq_mul]
   intro hne
   have hφb : φ (latticePoint b) ≠ 0 := by
     intro hz

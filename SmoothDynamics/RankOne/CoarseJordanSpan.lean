@@ -79,11 +79,12 @@ theorem exists_character_of_primary {x : E} (hx : x ∈ V) (hzero : x ≠ 0)
 include hV in
 /-- To test a subspace inclusion, it suffices to check the joint primary
 vectors associated with characters that occur on the source subspace. -/
-theorem joint_primary_induction [Fintype ι] (Y : Submodule K E)
+theorem joint_primary_induction [Finite ι] (Y : Submodule K E)
     (h : ∀ χ ∈ charactersIn ρ V, ∀ x ∈ V,
       (∀ i, x ∈ (ρ (g i)).maxGenEigenspace (χ (g i))) → x ∈ Y) :
     V ≤ Y := by
   classical
+  letI := Fintype.ofFinite ι
   refine primary_induction ρ g V hV Finset.univ Y fun x hx he ↦ ?_
   by_cases hzero : x = 0
   · rw [hzero]

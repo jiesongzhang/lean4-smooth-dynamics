@@ -93,11 +93,12 @@ private theorem add_modulo (I : LieIdeal ℝ L) {x y : L} (h : ⁅x, y⁆ ∈ I)
     letI : H.Normal := subgroup_normal e D P I
     let q := QuotientGroup.mk' H
     q (e x) * q (e y) = q (e (x + y)) := by
-  intro H _ q
+  intro H q
+  have : H.Normal := subgroup_normal e D P I
   obtain ⟨w, hw, he⟩ := P I _ _ h
   obtain ⟨z, hz, hz'⟩ := D.add I (x + y) w hw
   have hq : q (e z) = 1 := (QuotientGroup.eq_one_iff _).mpr ⟨z, hz, rfl⟩
-  rw [← map_mul, he, ← hz', map_mul, hq, mul_one]
+  rw [← map_mul, he, hz', map_mul, hq, mul_one]
 
 include D P in
 /-- Nilpotence of the group follows from the exponential identities. -/
@@ -129,8 +130,10 @@ theorem nilpotent_of_exponential [LieModule.IsNilpotent L L] : Group.IsNilpotent
   refine Subgroup.nilpotent_iff_lowerCentralSeries.mpr ⟨N, eq_bot_iff.mpr ?_⟩
   intro g hg
   obtain ⟨x, hx, rfl⟩ := hs N hg
-  rw [hn, LieSubmodule.mem_bot] at hx
-  rw [hx, D.zero]
+  rw [hn] at hx
+  change x ∈ (⊥ : LieIdeal ℝ L) at hx
+  have hx0 : x = 0 := (LieSubmodule.mem_bot _).mp hx
+  rw [hx0, D.zero]
   exact Subgroup.one_mem _
 
 include D P in
@@ -210,7 +213,7 @@ theorem dense_rationalHull [Group.IsNilpotent G] : Dense (rationalHull Λ : Set 
         obtain ⟨w, hw, he⟩ := P J _ _ hb
         obtain ⟨z, hz, hz'⟩ := D.add J (t • u + t • v) w hw
         have hm := R.mul_mem (hu' t) (hv' t)
-        rw [he, ← hz'] at hm
+        rw [he, hz'] at hm
         rw [smul_add]
         exact (R.mul_mem_cancel_right (ih z hz)).mp hm
   intro g
@@ -239,7 +242,7 @@ theorem dense_periodic_of_marking [DiscreteTopology Λ]
     (finite_root_cosets Λ (injective_power_of_exponential e D P) hn).image m
   have hS : MapsTo F S S := by
     rintro _ ⟨_, ⟨y, hy, rfl⟩, rfl⟩
-    exact ⟨q (U y), ⟨U y, by rw [mem_setOf_eq, ← map_pow]; exact hU _ hy, rfl⟩, hm y⟩
+    exact ⟨q (U y), ⟨U y, by change U y ^ n ∈ Λ; rw [← map_pow]; exact hU _ hy, rfl⟩, hm y⟩
   let f : S → S := fun u ↦ ⟨F u, hS u.property⟩
   have hf : Injective f := fun _ _ he ↦ Subtype.ext (hF (congrArg Subtype.val he))
   have ht : Semiconj Subtype.val f F := fun _ ↦ rfl

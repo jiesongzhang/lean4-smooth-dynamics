@@ -59,6 +59,29 @@ theorem pullback_rate (hf : ContMDiff I I ∞ f) (hg : ContMDiff I I ∞ f.symm)
   exact hb
 
 
+/-- Every sufficiently long inverse iterate observed through an immersion dominates
+the chosen component, with arbitrarily large prescribed factor. -/
+theorem eventually_observed_pullback (hf : ContMDiff I I ∞ f) (hg : ContMDiff I I ∞ f.symm)
+    (hp : IntertwinesIterates f (tangentIterates I f) P)
+    (hc : ContractsField f (tangentIterates I f) P)
+    {e : M → W} (he : ContMDiff I 𝓘(ℝ, W) ∞ e) {D : ℝ}
+    (hb : ∀ y, ∀ v : TangentSpace I y, ‖v‖ ≤ D * ‖mfderiv I 𝓘(ℝ, W) e y v‖)
+    {K : ℝ} (hK : 0 ≤ K) :
+    ∀ᶠ n : ℕ in atTop, ∀ x (v : TangentSpace I x),
+      K * ‖P x v‖ ≤ ‖mfderiv I 𝓘(ℝ, W) (e ∘ f.symm^[n]) x v‖ := by
+  obtain ⟨A, q, ha, hq, hq', h⟩ := pullback_rate hf hg hp hc
+  have ht : Tendsto (fun n : ℕ ↦ K * (A * q ^ n) * D) atTop (𝓝 0) := by
+    simpa using (((tendsto_pow_atTop_nhds_zero_of_lt_one hq.le hq').const_mul A).const_mul
+      K).mul_const D
+  filter_upwards [ht.eventually_le_const one_pos] with n hn x v
+  rw [mfderiv_comp x (he.mdifferentiable (by simp) _)
+    ((hg.iterate n).mdifferentiable (by simp) x), ContinuousLinearMap.comp_apply]
+  refine (mul_le_mul_of_nonneg_left (h n x v) hK).trans ?_
+  rw [← mul_assoc]
+  refine (mul_le_mul_of_nonneg_left (hb _ _) (by positivity : 0 ≤ K * (A * q ^ n))).trans ?_
+  rw [← mul_assoc]
+  exact mul_le_of_le_one_left (norm_nonneg _) hn
+
 /-- A fixed inverse iterate observed through an immersion dominates
 the chosen component, with arbitrarily large prescribed factor. -/
 theorem observed_pullback (hf : ContMDiff I I ∞ f) (hg : ContMDiff I I ∞ f.symm)
@@ -69,18 +92,6 @@ theorem observed_pullback (hf : ContMDiff I I ∞ f) (hg : ContMDiff I I ∞ f.s
     {K : ℝ} (hK : 0 ≤ K) :
     ∃ n : ℕ, ∀ x (v : TangentSpace I x),
       K * ‖P x v‖ ≤ ‖mfderiv I 𝓘(ℝ, W) (e ∘ f.symm^[n]) x v‖ := by
-  obtain ⟨A, q, ha, hq, hq', h⟩ := pullback_rate hf hg hp hc
-  have ht : Tendsto (fun n : ℕ ↦ K * (A * q ^ n) * D) atTop (𝓝 0) := by
-    simpa using (((tendsto_pow_atTop_nhds_zero_of_lt_one hq.le hq').const_mul A).const_mul
-      K).mul_const D
-  obtain ⟨n, hn⟩ := (ht.eventually_le_const one_pos).exists
-  refine ⟨n, fun x v ↦ ?_⟩
-  rw [mfderiv_comp x (he.mdifferentiable (by simp) _)
-    ((hg.iterate n).mdifferentiable (by simp) x), ContinuousLinearMap.comp_apply]
-  refine (mul_le_mul_of_nonneg_left (h n x v) hK).trans ?_
-  rw [← mul_assoc]
-  refine (mul_le_mul_of_nonneg_left (hb _ _) (by positivity : 0 ≤ K * (A * q ^ n))).trans ?_
-  rw [← mul_assoc]
-  exact mul_le_of_le_one_left (norm_nonneg _) hn
+  exact (eventually_observed_pullback hf hg hp hc he hb hK).exists
 
 end SmoothDynamics.RankOne

@@ -8,6 +8,7 @@ module
 public import SmoothDynamics.RankOne.CoarseExtension
 public import SmoothDynamics.RankOne.AnosovExpansive
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
+import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 
@@ -22,8 +23,8 @@ of the difference of these quantities is impossible.
 
 @[expose] public section
 
-open Filter Function Set Topology Manifold Metric
-open scoped ContDiff Manifold
+open Bundle Filter Function Set Topology Manifold Metric
+open scoped Bundle ContDiff Manifold
 
 namespace SmoothDynamics.RankOne.Coarse
 
@@ -95,7 +96,7 @@ theorem lipschitz_observation [FiniteDimensional ℝ W]
   exact (convex_closedBall (0 : W) R).norm_image_sub_le_of_norm_fderiv_le
     (fun z _ ↦ hb.differentiable (by simp) z)
     (fun z hz ↦ (hC z hz).trans ((le_abs_self _).trans
-      (le_add_of_nonneg_right zero_le_one))) (hm x) (hm y)
+      (le_add_of_nonneg_right zero_le_one))) (hm y) (hm x)
 
 variable {M' E' H' V : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
     [FiniteDimensional ℝ E'] [TopologicalSpace H'] {I' : ModelWithCorners ℝ E' H'}
@@ -113,11 +114,11 @@ theorem holder_semiconj [FiniteDimensional ℝ W] (he : ContMDiff I 𝓘(ℝ, W)
     {h : M → M'} (hc : Continuous h) (hh : Semiconj h f.toEquiv g.toEquiv) :
     ∀ᶠ θ : ℝ in 𝓝[>] 0, ∃ L : ℝ, 0 < L ∧ ∀ x y,
       dist (d (h x)) (d (h y)) ≤ L * dist (e x) (e y) ^ θ := by
-  obtain ⟨n, m, δ, hδ, hl⟩ := hg.chord_doubling hd hd'
+  obtain ⟨n, δ, _, hδ, hl⟩ := hg.chord_doubling hd hd'
   have hf : ContMDiff I I ∞ f.toEquiv := f.contMDiff
   have hf' : ContMDiff I I ∞ f.toEquiv.symm := f.symm.contMDiff
   obtain ⟨A, hA, ha⟩ := lipschitz_observation he hj hi (he.comp (hf.iterate n))
-  obtain ⟨B, _, hb⟩ := lipschitz_observation he hj hi (he.comp (hf'.iterate m))
+  obtain ⟨B, _, hb⟩ := lipschitz_observation he hj hi (he.comp (hf'.iterate n))
   have hh' : Semiconj h f.toEquiv.symm g.toEquiv.symm := by
     intro x
     apply g.toEquiv.injective
@@ -137,11 +138,11 @@ theorem holder_semiconj [FiniteDimensional ℝ W] (he : ContMDiff I 𝓘(ℝ, W)
     obtain ⟨x, y⟩ := p
     have H := hl (h x) (h y) hp
     rw [← hh.iterate_right n x, ← hh.iterate_right n y,
-      ← hh'.iterate_right m x, ← hh'.iterate_right m y] at H
+      ← hh'.iterate_right n x, ← hh'.iterate_right n y] at H
     rcases le_max_iff.mp H with h₁ | h₂
     · exact ⟨(f.toEquiv^[n] x, f.toEquiv^[n] y), h₁, (ha x y).trans
         (mul_le_mul_of_nonneg_right (le_max_left _ _) dist_nonneg)⟩
-    · exact ⟨(f.toEquiv.symm^[m] x, f.toEquiv.symm^[m] y), h₂, (hb x y).trans
+    · exact ⟨(f.toEquiv.symm^[n] x, f.toEquiv.symm^[n] y), h₂, (hb x y).trans
         (mul_le_mul_of_nonneg_right (le_max_right _ _) dist_nonneg)⟩
   have h₁ : Continuous a := ((hd.continuous.comp hc).comp continuous_fst).dist
     ((hd.continuous.comp hc).comp continuous_snd)
