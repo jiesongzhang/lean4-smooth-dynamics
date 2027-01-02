@@ -148,6 +148,10 @@ from the harder question of computing the whole curve.
    assume a fixed rational radius, numerical window data and a named
    observation parameter in the open interval (−2, 2). In the finite
    case the depth may vary by primitive recursion.
+   [`Optics.Frame.Reference.evaluate`](Billiards/ReferenceClock.lean)
+   obtains the reference values at the two offsets using a single
+   diagonal beam with known initial point (−1, 1). Thus numerical
+   offsets and widths suffice for the whole normalized window.
 2. [The cutoff](Billiards/EffectiveCutoff.lean)
    is evaluated using reciprocal search, exponentiation and certified
    Riemann sums, including at its flat endpoints.
@@ -179,16 +183,21 @@ from the harder question of computing the whole curve.
    their identification with the beam endpoints and computable head
    indices before and after the transition. It only requires the depth
    to be computable, by treating it as an extra numerical input.
+   [`Entropy.BeamChain.clock_from_offsets`](Billiards/ReferenceClock.lean)
+   reduces the numerical endpoint input further to the two beam
+   offsets when the side points agree there with the reference graphs.
 
-**What remains.** The next step is to apply the numerical ODE results
-to the windows and graph solutions chosen by the geometric construction.
-One must still produce the uniformly indexed data for the individual
-masked corrections and the two side points on these specific branches.
-For the quadratic schedule the proof of effective parametrization must
-also use the appropriate smooth bounds. The simultaneous Gevrey
-estimates above use the longer schedule. Neither the existence of
-the smooth table nor local constancy of its clock settles these
-remaining obligations.
+**What remains.** The geometric construction chooses local solutions,
+patches them and closes the oval. Its existence theorems discard some
+data needed by the numerical arguments. One must retain the reference
+identities at the installed beam endpoints and supply the indexed
+beam offsets and head indices for that construction to obtain the
+clock without additional hypotheses. For the boundary one must supply
+uniform samples of the masked corrections and propagate the smooth
+bounds through the completion for the quadratic schedule. The
+simultaneous Gevrey estimates above use the longer schedule. The
+formalization does not yet provide a single witness carrying the full
+collection of geometric and computability conclusions in the paper.
 
 ## Reproduction
 

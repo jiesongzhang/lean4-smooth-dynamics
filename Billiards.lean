@@ -206,6 +206,7 @@ public import Billiards.Radial
 public import Billiards.RayTest
 public import Billiards.RealNames
 public import Billiards.Realization
+public import Billiards.ReferenceClock
 public import Billiards.Restart
 public import Billiards.RestartAnalytic
 public import Billiards.RestartAnalyticApplication
@@ -338,3 +339,6 @@ public import Billiards.Walls
 #print axioms Billiards.Optics.Rational.optical_time
 #print axioms Billiards.Optics.Rational.window_time
 #print axioms Billiards.Entropy.BeamChain.clock_from_endpoints
+#print axioms Billiards.Optics.Frame.Reference.evaluate
+#print axioms Billiards.Optics.Frame.Reference.numerical
+#print axioms Billiards.Entropy.BeamChain.clock_from_offsets
