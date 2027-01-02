@@ -173,7 +173,7 @@ private theorem entropy_log_bound {U : SetRel X X} [U.IsSymm]
   rw [ENNReal.log_pos_real (by positivity) (by simp), ENNReal.toReal_natCast] at h'
   exact h'
 
-private theorem choose_cube_length (B : ℕ) {r : ℝ} (hr : 0 < r) :
+theorem choose_cube_length (B : ℕ) {r : ℝ} (hr : 0 < r) :
     ∃ m : ℕ, 0 < m ∧ (m : ℝ) * Real.log B / (↑(m ^ 3 : ℕ) : ℝ) < r := by
   obtain ⟨m, hm⟩ := exists_nat_gt (max 1 (Real.log B / r))
   have hm₁ : (1 : ℝ) < m := (le_max_left _ _).trans_lt hm
@@ -187,10 +187,16 @@ private theorem choose_cube_length (B : ℕ) {r : ℝ} (hr : 0 < r) :
     _ = r * (m : ℝ) ^ 2 := by ring
     _ ≤ _ := mul_le_mul_of_nonneg_left (pow_le_pow_right₀ hm₁.le (by decide)) hr.le
 
+/-- A single sufficiently economical record length suffices for each
+resolution and each positive candidate entropy. -/
+def SmallRates (T : X → X) (S : Set X) : Prop :=
+  ∀ ε : ℝ, 0 < ε → ∀ r : ℝ, 0 < r →
+    ∃ n b : ℕ, 0 < n ∧ HasRecords T S ε n b ∧ Real.log (b : ℝ) / (n : ℝ) < r
+
 open UniformSpace in
 /-- Zero entropy in Mathlib's definition. Use one finite-time bound for each
 positive candidate lower bound, avoiding all interchange of limits. -/
-theorem CubeBound.zero_entropy (H : CubeBound T S)
+theorem SmallRates.zero_entropy (H : SmallRates T S)
     (hne : S.Nonempty) (hS : Set.MapsTo T S S) : coverEntropy T S = 0 := by
   apply le_antisymm _ (coverEntropy_nonneg T hne)
   unfold coverEntropy
@@ -199,16 +205,28 @@ theorem CubeBound.zero_entropy (H : CubeBound T S)
   obtain ⟨V, hV, hsymm, hsub⟩ := comp_symm_mem_uniformity_sets hU
   apply (coverEntropyEntourage_antitone T S hsub).trans
   obtain ⟨ε, hε, inside⟩ := Metric.mem_uniformity_dist.mp hV
-  obtain ⟨B, _, records⟩ := H ε hε
   by_contra! hpos
   obtain ⟨r, hr, hr'⟩ := EReal.exists_between_coe_real hpos
-  obtain ⟨m, hm, hsmall⟩ := choose_cube_length B (EReal.coe_pos.mp hr)
-  obtain ⟨s, hs, cover⟩ := (records m hm).cover hne inside
+  obtain ⟨n, b, hn, Hrec, small⟩ := H ε hε r (EReal.coe_pos.mp hr)
+  obtain ⟨s, hs, cover⟩ := Hrec.cover hne inside
   have hp : 0 < s.card := Finset.card_pos.mpr (cover.nonempty hne)
-  have hlog := entropy_log_bound hS hne (pow_pos hm 3) cover
+  have hlog := entropy_log_bound hS hne hn cover
   have hlt := EReal.coe_lt_coe_iff.mp (hr'.trans_le hlog)
-  exact (not_lt_of_ge
-    (div_le_div_of_nonneg_right (log_of_card_le_pow hp hs)
-      (by positivity : (0 : ℝ) ≤ ↑(m ^ 3 : ℕ)))) (hsmall.trans hlt)
+  have sle : Real.log (s.card : ℝ) ≤ Real.log (b : ℝ) :=
+    Real.log_le_log (by positivity) (by exact_mod_cast hs)
+  exact (not_lt_of_ge (div_le_div_of_nonneg_right sle (by positivity : (0 : ℝ) ≤ n)))
+    (small.trans hlt)
+
+theorem CubeBound.small_rates (H : CubeBound T S) : SmallRates T S := by
+  intro ε hε r hr
+  obtain ⟨B, _, records⟩ := H ε hε
+  obtain ⟨m, hm, small⟩ := choose_cube_length B hr
+  refine ⟨m^3, B^m, pow_pos hm 3, records m hm, ?_⟩
+  rw [Nat.cast_pow B m, Real.log_pow]
+  exact small
+
+theorem CubeBound.zero_entropy (H : CubeBound T S)
+    (hne : S.Nonempty) (hS : Set.MapsTo T S S) : coverEntropy T S = 0 :=
+  H.small_rates.zero_entropy hne hS
 
 end Billiards.Entropy

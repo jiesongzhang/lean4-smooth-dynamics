@@ -1,20 +1,25 @@
 module
 
 public import Billiards.EntropyOptics
+public import Billiards.EntropyEuclidean
+public import Billiards.EntropyBeams
+public import Billiards.EntropyInvariance
+public import Billiards.EntropyScale
+public import Billiards.EntropySuspension
 
 /-!
 # Entropy, §6
 
 For a collision map realizing the specified cap chains we derive the quantitative
 bound on every separated family and Mathlib's topological entropy equality.
-The metric is the maximum of the distances between positions and velocities.
+The quantitative conclusion uses the Euclidean product distance of the paper.
 The theorem concerns the closure of the actual collision set and includes
 windows starting arbitrarily far into a single long return.
 
 The hypotheses identify the map and the optical rays, give bounded Lipschitz
 side graphs, and assert continuity of the collision map on the coded closure.
 The compactness, end-fragment estimates and entropy conclusions are proved
-below, rather than being hypotheses of the main theorem.
+below from these geometric properties.
 -/
 
 @[expose] public section
@@ -69,4 +74,50 @@ theorem clock_entropy (a b M : ℕ) (entry : Config Q A → E × E)
   collision_entropy G alphabet label hρ sides
     (ReturnData.withClock_synchronized a b M entry next) cont c
 
+/-- The time-one map on the region swept out between all collision phases.
+The flight times and the suspended chart need only be continuous over the
+coded closure. -/
+theorem suspension_entropy {Y : Type*} [MetricSpace Y] {g : Y → Y}
+    (G : CapRealization D) (alphabet : Alphabet A) (label : Q ↪ ℕ)
+    {ρ : ℝ} (hρ : 0 < ρ) (sides : G.SideBound (height alphabet label ρ))
+    (sync : D.Synchronized) (cont : ContinuousOn F (closure D.coded))
+    (c : Config Q A) (R : RoofData F (closure D.coded) g) :
+    Dynamics.coverEntropy g R.region = 0 :=
+  R.zero_entropy G.compact ⟨D.entry c, subset_closure (D.entry_mem c)⟩
+    (G.record_bound alphabet label hρ sides sync cont)
+
+namespace BeamChain
+
+open Billiards.Optics
+
+variable {f : Frame E} {blank : A} {δ : ℝ}
+  (S : BeamChain T δ blank f) (hF : S.Traces F)
+
+theorem records (cont : ContinuousOn F (closure (S.data hF).coded)) :
+    CubeBound F (closure (S.data hF).coded) :=
+  (S.realization hF).record_bound S.P.alphabet S.P.label S.P.pos (S.side_bound hF)
+    (S.synchronized hF) cont
+
+/-- The compact collision set, its invariance, the quantitative estimate
+in the paper's metric, and the entropy conclusions for both maps. -/
+theorem entropy (cont : ContinuousOn F (closure (S.data hF).coded)) (c : Config Q A) :
+    let K := closure (S.data hF).coded
+    IsCompact K ∧ F '' K = K ∧
+    (∀ ε : ℝ, 0 < ε → ∃ C : ℝ, 0 ≤ C ∧ ∀ n : ℕ, 0 < n →
+      Real.log (sepNumber F K ε n : ℝ) ≤ C * (n : ℝ) ^ (1 / 3 : ℝ)) ∧
+    Dynamics.coverEntropy F K = 0 := by
+  have hc := (S.realization hF).compact
+  have bound := S.records hF cont
+  refine ⟨hc, (S.data hF).invariant_both hc cont, fun _ hε => bound.euclidean_log hε, ?_⟩
+  exact bound.zero_entropy ⟨_, subset_closure ((S.data hF).entry_mem c)⟩
+    ((S.data hF).invariant.closure_of_continuousOn cont)
+
+theorem flow_entropy {Y : Type*} [MetricSpace Y] {g : Y → Y}
+    (cont : ContinuousOn F (closure (S.data hF).coded)) (c : Config Q A)
+    (R : RoofData F (closure (S.data hF).coded) g) :
+    Dynamics.coverEntropy g R.region = 0 :=
+  R.zero_entropy (S.realization hF).compact ⟨_, subset_closure ((S.data hF).entry_mem c)⟩
+    (S.records hF cont)
+
+end BeamChain
 end Billiards.Entropy

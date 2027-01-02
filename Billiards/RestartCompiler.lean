@@ -32,7 +32,8 @@ theorem run_partrec : Partrec run :=
 theorem run_code (c : Program) (n : ℕ) :
     (run (encode (c, n))).Dom ↔ (Nat.Partrec.Code.eval c n).Dom := by
   unfold run
-  rw [encodek, Part.coe_some, Part.bind_some] <;> rfl
+  rw [encodek, Part.coe_some, Part.bind_some]
+  rfl
 
 theorem exists_evaluator :
     ∃ c : ToPartrec.Code, ∀ p : Program, ∀ n : ℕ,

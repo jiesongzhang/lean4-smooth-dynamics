@@ -70,7 +70,7 @@ theorem input_eq (p : Program) (n : ℕ) :
     input p n =
       onMain true Γ'.cons :: (trNat (encode (p, n))).reverse.map (onMain false) := by
   simp only [input, trList, TM2to1.trInit, List.reverse_append, List.reverse_cons,
-    List.reverse_nil, List.nil_append, List.singleton_append, List.map_cons, List.tail_cons]
+    List.reverse_nil, List.nil_append, List.singleton_append]
   rfl
 
 theorem input_prim :
@@ -85,9 +85,6 @@ def bound (p : Program) (n : ℕ) : ℕ := (input p n).length + 2
 
 theorem bound_pair_prim : Primrec (fun x : Program × ℕ => bound x.1 x.2) :=
   Primrec.nat_add.comp (Primrec.list_length.comp input_prim) (Primrec.const 2)
-
-theorem bound_prim (n : ℕ) : Primrec (fun p : Program => bound p n) :=
-  bound_pair_prim.comp (Primrec.pair Primrec.id (Primrec.const n))
 
 theorem work_nat (l : List Alphabet) (j : ℕ) : Post.work l (j : ℤ) = l.getI j := by
   change (Tape.mk' (ListBlank.mk []) (ListBlank.mk l)).nth (j : ℤ) = _
@@ -107,8 +104,7 @@ theorem work_outside (p : Program) (n : ℕ) (k : ℤ) (hk : bound p n < k.natAb
   | negSucc k => exact work_neg _ _ (by omega)
   | ofNat k =>
     change (input p n).length + 2 < k at hk
-    rw [work_nat, List.getI_eq_getElem?_getD, List.getElem?_eq_none (by omega)]
-    rfl
+    exact (work_nat _ k).trans (List.getI_eq_default _ (by omega))
 
 theorem work_prim :
     Primrec (fun x : (Program × ℕ) × ℕ => Post.work (input x.1.1 x.1.2) (Coding.cell x.2)) := by
@@ -141,11 +137,5 @@ theorem symbol_pair_prim (F : Alphabet → Bool → ℕ) :
     unfold Coding.cell
     split <;> omega
   simp only [decide_eq_decide.mpr he]
-
-theorem symbol_prim (n : ℕ) (F : Alphabet → Bool → ℕ) :
-    Primrec (fun x : Program × ℕ =>
-      F (Post.work (input x.1 n) (Coding.cell x.2)) (decide (Coding.cell x.2 = 2))) :=
-  (symbol_pair_prim F).comp
-    (Primrec.pair (Primrec.pair Primrec.fst (Primrec.const n)) Primrec.snd)
 
 end Billiards.Restart.Compiler

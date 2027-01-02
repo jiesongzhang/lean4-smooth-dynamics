@@ -73,7 +73,7 @@ theorem prefixCode_computable {n : X → ℕ} (hn : Computable n) :
   induction n x with
   | zero => rfl
   | succ i ih =>
-    simp only [Nat.rec, ih,prefixCode]
+    simp only [ih,prefixCode]
     rfl
 
 theorem input_computable (label : Q ↪ ℕ) (q : Q) (k : ℤ) (r : Binary)

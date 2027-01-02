@@ -68,10 +68,10 @@ theorem points_diff {x y u v : Pair} (h : box x y) (k : box u v) :
       (f.points u v k).B ≤ 2 * (‖x-u‖ + ‖y-v‖) := by
   change ‖f.coord x.1 y.1 - f.coord u.1 v.1‖ +
     ‖f.coord x.2 y.2 - f.coord u.2 v.2‖ ≤ _
-  have hp : |x.1 - u.1| ≤ ‖x-u‖ := pair_fst _
-  have hq : |x.2 - u.2| ≤ ‖x-u‖ := pair_snd _
-  have ha : |y.1 - v.1| ≤ ‖y-v‖ := pair_fst _
-  have hb : |y.2 - v.2| ≤ ‖y-v‖ := pair_snd _
+  have hp : |x.1 - u.1| ≤ ‖x-u‖ := pair_fst (x-u)
+  have hq : |x.2 - u.2| ≤ ‖x-u‖ := pair_snd (x-u)
+  have ha : |y.1 - v.1| ≤ ‖y-v‖ := pair_fst (y-v)
+  have hb : |y.2 - v.2| ≤ ‖y-v‖ := pair_snd (y-v)
   linarith [f.coord_bound x.1 y.1 u.1 v.1, f.coord_bound x.2 y.2 u.2 v.2]
 
 /-- Extension by zero is used only to define a total ODE field. -/

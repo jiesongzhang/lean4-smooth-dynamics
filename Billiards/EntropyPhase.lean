@@ -37,7 +37,7 @@ theorem phase_stability (hr : |ρ| ≤ (1:ℝ)/1024)
   have est := A.block_estimate A' B B' hr hx hy
   unfold phase
   by_cases start : i = 0
-  · rw [if_pos start, if_pos start, Prod.dist_eq, max_le_iff]
+  · rw [ite_eq_left start, ite_eq_left start, Prod.dist_eq, max_le_iff]
     constructor
     · rw [dist_eq_norm]
       have h : ‖A.pt - A'.pt‖ ≤ A.error A' B B' :=
@@ -45,9 +45,9 @@ theorem phase_stability (hr : |ρ| ≤ (1:ℝ)/1024)
       linarith
     · rw [dist_eq_norm]
       exact (est 0).2.1
-  rw [if_neg start, if_neg start]
+  rw [ite_eq_right start, ite_eq_right start]
   by_cases finish : i = d + 2
-  · rw [if_pos finish, if_pos finish, Prod.dist_eq, max_le_iff]
+  · rw [ite_eq_left finish, ite_eq_left finish, Prod.dist_eq, max_le_iff]
     constructor
     · rw [dist_eq_norm]
       have h : ‖B.pt - B'.pt‖ ≤ A.error A' B B' :=
@@ -55,7 +55,7 @@ theorem phase_stability (hr : |ρ| ≤ (1:ℝ)/1024)
       linarith
     · simp only [dist_self]
       positivity
-  rw [if_neg finish, if_neg finish, Prod.dist_eq, max_le_iff]
+  rw [ite_eq_right finish, ite_eq_right finish, Prod.dist_eq, max_le_iff]
   constructor
   · rw [dist_eq_norm]
     exact (est ↑(i-1)).1.trans (by linarith)
@@ -79,8 +79,8 @@ theorem phase_middle (hr : |ρ| ≤ (1:ℝ)/1024)
     dist (phase A B ρ d x v i) (pole e ρ (i % 2)) ≤ tail k := by
   have a := A.pole_estimate B hr hx (i - 1) k (by omega) (by omega)
   have ht : 0 ≤ tail k := by unfold tail; positivity
-  rw [pole_mod e ρ i (by omega), phase, if_neg (by omega : i ≠ 0),
-    if_neg (by omega : i ≠ d + 2), Prod.dist_eq, max_le_iff]
+  rw [pole_mod e ρ i (by omega), phase, ite_eq_right (by omega : i ≠ 0),
+    ite_eq_right (by omega : i ≠ d + 2), Prod.dist_eq, max_le_iff]
   constructor
   · rw [dist_eq_norm]
     exact a.1.trans (by linarith)

@@ -40,7 +40,7 @@ theorem chooseParameters [Finite A] [Finite Q] (blank : A) {δ : ℝ} (hδ : 0 <
   let b := 2 * Fintype.card A
   have hh : b < 2^b := Nat.lt_two_pow_self
   let D : Alphabet A := ⟨Fintype.card A,2^b,digits,by omega,hh.le⟩
-  let lab : Q ↪ ℕ := (Fintype.equivFin Q).toEmbedding.trans (Fin.valEmbedding _)
+  let lab : Q ↪ ℕ := (Fintype.equivFin Q).toEmbedding.trans Fin.valEmbedding
   let C := 4 * (Fintype.card Q : ℝ) + 2
   have hz : Tendsto (fun a : ℕ ↦ C * ((2:ℝ)^a)⁻¹) atTop (𝓝 0) := by
     have hp := tendsto_pow_atTop_nhds_zero_of_lt_one
@@ -50,7 +50,6 @@ theorem chooseParameters [Finite A] [Finite Q] (blank : A) {δ : ℝ} (hδ : 0 <
   refine ⟨⟨D,lab,a,b,rfl,?_,?_⟩⟩
   · change (Equiv.swap (e blank) z (e blank)).val = 0
     rw [Equiv.swap_apply_left]
-    rfl
   · intro q
     have hq : lab q + 1 ≤ Fintype.card Q := ((Fintype.equivFin Q) q).isLt
     have hq' : (lab q : ℝ) + 1 ≤ Fintype.card Q := by exact_mod_cast hq

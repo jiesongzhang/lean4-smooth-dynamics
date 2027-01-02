@@ -47,9 +47,11 @@ theorem exists_effective_universal :
         f (U.tape x.1 n (Coding.cell x.2)))) := by
   obtain ⟨U, B, hB, hfinite, hlookup⟩ := exists_primitive_universal
   refine ⟨U, fun p n => B (p, n), fun n => ⟨?_, fun p => hfinite p n, ?_⟩⟩
-  · exact (hB.comp (Primrec.pair Primrec.id (Primrec.const n))).to_comp
+  · have z : Primrec (fun p : Program => (p, n)) := Primrec.pair Primrec.id (Primrec.const n)
+    exact (hB.comp z).to_comp
   · intro f
-    exact ((hlookup f).comp
-      (Primrec.pair (Primrec.pair Primrec.fst (Primrec.const n)) Primrec.snd)).to_comp
+    have z : Primrec (fun x : Program × ℕ => ((x.1, n), x.2)) :=
+      Primrec.pair (Primrec.pair Primrec.fst (Primrec.const n)) Primrec.snd
+    exact ((hlookup f).comp z).to_comp
 
 end Billiards.Restart
