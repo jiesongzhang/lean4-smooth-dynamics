@@ -6,6 +6,7 @@ public import Billiards.Arithmetic
 public import Billiards.Body
 public import Billiards.BoundaryNames
 public import Billiards.Brackets
+public import Billiards.BranchNumerics
 public import Billiards.Branches
 public import Billiards.CapWall
 public import Billiards.Clamp
@@ -342,3 +343,5 @@ public import Billiards.Walls
 #print axioms Billiards.Optics.Frame.Reference.evaluate
 #print axioms Billiards.Optics.Frame.Reference.numerical
 #print axioms Billiards.Entropy.BeamChain.clock_from_offsets
+#print axioms Billiards.Entropy.BeamChain.matched_names
+#print axioms Billiards.Entropy.BeamChain.clock_from_tapes

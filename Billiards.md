@@ -186,13 +186,18 @@ from the harder question of computing the whole curve.
    [`Entropy.BeamChain.clock_from_offsets`](Billiards/ReferenceClock.lean)
    reduces the numerical endpoint input further to the two beam
    offsets when the side points agree there with the reference graphs.
+   [`Entropy.BeamChain.matched_names`](Billiards/BranchNumerics.lean)
+   computes offsets and widths from numerical access to the state,
+   head and tape before and after a transition. Both use the length of
+   the old prefix. The theorem `clock_from_tapes` combines these steps
+   for a discretely indexed family of configurations.
 
 **What remains.** The geometric construction chooses local solutions,
 patches them and closes the oval. Its existence theorems discard some
 data needed by the numerical arguments. One must retain the reference
-identities at the installed beam endpoints and supply the indexed
-beam offsets and head indices for that construction to obtain the
-clock without additional hypotheses. For the boundary one must supply
+identities at the installed beam endpoints, then connect the finite
+queries to the original tape oracle and its one-step update. The
+discrete family result above does not quantify over tape oracles. For the boundary one must supply
 uniform samples of the masked corrections and propagate the smooth
 bounds through the completion for the quadratic schedule. The
 simultaneous Gevrey estimates above use the longer schedule. The
