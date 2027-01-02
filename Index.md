@@ -86,6 +86,8 @@ Each module below can be imported separately as `SmoothDynamics.RankOne.<Module>
 | [CoarseMarking](SmoothDynamics/RankOne/CoarseMarking.lean) | A bi-Hölder model marking in the full plaque coordinates |
 | [CoarseModelChamber](SmoothDynamics/RankOne/CoarseModelChamber.lean) | The chamber criterion from full marked charts and linear estimates |
 | [CoarseModulus](SmoothDynamics/RankOne/CoarseModulus.lean) | Hölder regularity of the marking |
+| [CoarseOpposite](SmoothDynamics/RankOne/CoarseOpposite.lean) | Complementary tangents for opposite stable atlases |
+| [CoarseOppositeCriterion](SmoothDynamics/RankOne/CoarseOppositeCriterion.lean) | The two signs of one Anosov element |
 | [CoarseOrbitModulus](SmoothDynamics/RankOne/CoarseOrbitModulus.lean) | Ambient Hölder estimates along exponential displacements |
 | [CoarseOrdering](SmoothDynamics/RankOne/CoarseOrdering.lean) | Choosing and ordering the slopes |
 | [CoarseOrderingCriterion](SmoothDynamics/RankOne/CoarseOrderingCriterion.lean) | Anosov elements from unordered real summands |
@@ -117,6 +119,7 @@ Each module below can be imported separately as `SmoothDynamics.RankOne.<Module>
 | [CoarseStep](SmoothDynamics/RankOne/CoarseStep.lean) | Strengthening a single contraction along a family of plaques |
 | [CoarseSummand](SmoothDynamics/RankOne/CoarseSummand.lean) | A full contracting summand of the original lattice |
 | [CoarseTail](SmoothDynamics/RankOne/CoarseTail.lean) | The parent model space and its transported parametrization |
+| [CoarseTransversality](SmoothDynamics/RankOne/CoarseTransversality.lean) | Tangency to the stable subspace |
 | [CoarseWallSequence](SmoothDynamics/RankOne/CoarseWallSequence.lean) | Periodic wall extensions from marked full returns |
 | [CoarseWeightCriterion](SmoothDynamics/RankOne/CoarseWeightCriterion.lean) | Testing an element from weights of the original action |
 | [CoarseWeights](SmoothDynamics/RankOne/CoarseWeights.lean) | Operator estimates along approximations to a ray |

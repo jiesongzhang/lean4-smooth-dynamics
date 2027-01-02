@@ -6,6 +6,7 @@ Authors: Smooth Dynamics contributors
 module
 
 public import SmoothDynamics.RankOne.CoarseJordanCut
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
 
 /-!
 # Restriction to an invariant real projection
@@ -57,12 +58,10 @@ noncomputable def restrictAction (h : CentralProjection A P) :
       exact Subtype.ext ((A g).injective (congrArg Subtype.val he))
     exact (LinearEquiv.ofBijective T
       ⟨hi, LinearMap.surjective_of_injective hi⟩).toContinuousLinearEquiv
-  map_one' := by
-    refine ContinuousLinearEquiv.ext fun x ↦ Subtype.ext ?_
-    exact congrArg (fun B : U ≃L[ℝ] U ↦ B x.val) (map_one A)
-  map_mul' g t := by
-    refine ContinuousLinearEquiv.ext fun x ↦ Subtype.ext ?_
-    exact congrArg (fun B : U ≃L[ℝ] U ↦ B x.val) (map_mul A g t)
+  map_one' := ContinuousLinearEquiv.ext fun x ↦ Subtype.ext
+    (congrArg (fun B : U ≃L[ℝ] U ↦ B x.val) (map_one A))
+  map_mul' g t := ContinuousLinearEquiv.ext fun x ↦ Subtype.ext
+    (congrArg (fun B : U ≃L[ℝ] U ↦ B x.val) (map_mul A g t))
 
 theorem restrictAction_apply (g : G) (x : LinearMap.range P) :
     (h.restrictAction g x).val = A g x.val := rfl

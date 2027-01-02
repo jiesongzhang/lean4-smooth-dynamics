@@ -46,7 +46,6 @@ variable {k : ℕ} {M E H : Type*} {W : Type u} [NormedAddCommGroup E] [NormedSp
     [IsTopologicalAddGroup L] [ContinuousSMul ℝ L] [FiniteDimensional ℝ L]
     [LieModule.IsNilpotent L L]
 
-
 /-- The spectral equivalence from local data in the starting
 directions. Only the changes of coordinates need global extensions. -/
 theorem anosov_iff_of_local_disks (R : Realization I M k Λ U) (l : L ≃ₜ G)

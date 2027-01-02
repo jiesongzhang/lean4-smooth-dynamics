@@ -111,7 +111,7 @@ variable [CompactSpace X]
 /-- Restrict doubling to a compact product of the base with a parameter disk. -/
 theorem disk_holder {a b : X → U → ℝ} (ha : Continuous (uncurry a))
     (hb : Continuous (uncurry b)) (hb₀ : ∀ x z, 0 ≤ b x z)
-    {δ : ℝ} (hδ : 0 < δ) (hz : ∀ x z, ‖z‖ ≤ δ → b x z = 0 → z = 0)
+    {δ : ℝ} (hz : ∀ x z, ‖z‖ ≤ δ → b x z = 0 → z = 0)
     {C : ℝ} (hc : 0 < C)
     (hd : ∀ᶠ z in 𝓝 (0 : U), ∀ x, ∃ y w, ‖w‖ ≤ δ ∧ 2 * a x z ≤ a y w ∧ b y w ≤ C * b x z) :
     ∀ᶠ θ : ℝ in 𝓝[>] 0, ∃ L : ℝ, 0 < L ∧ ∀ x z, ‖z‖ ≤ δ → a x z ≤ L * b x z ^ θ := by

@@ -64,7 +64,7 @@ theorem holder_displacement (hg : IsAnosov I g) (he : ContMDiff I 𝓘(ℝ, W) �
   have ha : Continuous (uncurry (fun x z ↦ dist (e (p x z)) (e x))) :=
     (he.continuous.comp hc).dist (he.continuous.comp continuous_fst)
   apply disk_holder (b := fun _ : X ↦ fun z : U ↦ ‖z‖) ha continuous_snd.norm
-    (fun _ _ ↦ norm_nonneg _) hδ (fun _ _ _ h ↦ norm_eq_zero.mp h) hC
+    (fun _ _ ↦ norm_nonneg _) (δ := δ) (fun _ _ _ h ↦ norm_eq_zero.mp h) hC
   have hu : ∀ᶠ z in 𝓝 (0 : U), ∀ x ∈ (univ : Set X), dist (p x z) x < η := by
     apply isCompact_univ.eventually_forall_of_forall_eventually
     intro x _
@@ -140,7 +140,7 @@ theorem inverse_holder_displacement [FiniteDimensional ℝ W]
   choose K _ hK using fun i ↦ lipschitz_observation he hj hi (he.comp (hf i))
   obtain ⟨C, hC, H⟩ := uniform_escape A K ha
   apply disk_holder (a := fun _ : X ↦ fun z : U ↦ ‖z‖) continuous_snd.norm hd
-    (fun _ _ ↦ dist_nonneg) hδ hzero hC
+    (fun _ _ ↦ dist_nonneg) (δ := δ) hzero hC
   have hu : ∀ᶠ z in 𝓝 (0 : U), C * ‖z‖ < δ :=
     (continuous_const.mul continuous_id.norm).continuousAt.eventually
       (gt_mem_nhds (by simpa using hδ))

@@ -87,7 +87,11 @@ theorem exists_of_moduli (A : Multiplicative (Fin k → ℤ) →* (Z ≃L[ℝ] Z
   let v (i : Fin N) := (e i).val
   have hcuts (i : Fin N) :
       SeparatesRows A {χ ∈ S | w χ = v i} {χ ∈ S | w χ ≠ v i} := by
-    apply SeparatesRows.of_moduli (hs.subset fun _ h ↦ h.1) (hs.subset fun _ h ↦ h.1)
+    apply SeparatesRows.of_moduli
+    · apply hs.subset
+      exact fun _ h ↦ h.1
+    · apply hs.subset
+      exact fun _ h ↦ h.1
     intro χ hχ ψ hψ
     by_contra! h
     exact hψ.2 ((hw χ ψ h).trans hχ.2)

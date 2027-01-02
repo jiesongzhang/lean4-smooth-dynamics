@@ -68,9 +68,14 @@ theorem exists_stable_projection (ha : ModelHyperbolic (realAction A (ofAdd a)))
   let S := {χ ∈ W | ‖χ (ofAdd a)‖ < 1}
   let T := {χ ∈ W | 1 < ‖χ (ofAdd a)‖}
   have hf : W.Finite := charactersIn_finite _ _
-  have hcut : SeparatesRows A S T :=
-    SeparatesRows.of_moduli (hf.subset fun _ h ↦ h.1) (hf.subset fun _ h ↦ h.1)
-      fun _ hχ _ hψ ↦ ⟨ofAdd a, (hχ.2.trans hψ.2).ne'⟩
+  have hcut : SeparatesRows A S T := by
+    apply SeparatesRows.of_moduli
+    · apply hf.subset
+      exact fun _ h ↦ h.1
+    · apply hf.subset
+      exact fun _ h ↦ h.1
+    intro χ hχ ψ hψ
+    exact ⟨ofAdd a, (hχ.2.trans hψ.2).ne'⟩
   obtain ⟨P, hp, hs, ht⟩ := hcut
   refine ⟨P, hp, (radius_lt_one_iff_rows _ _).mpr ?_, (radius_lt_one_iff_rows _ _).mpr ?_⟩
   · intro χ hχ

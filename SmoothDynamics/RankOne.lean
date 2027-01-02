@@ -85,6 +85,8 @@ public import SmoothDynamics.RankOne.CoarseMarked
 public import SmoothDynamics.RankOne.CoarseMarking
 public import SmoothDynamics.RankOne.CoarseModelChamber
 public import SmoothDynamics.RankOne.CoarseModulus
+public import SmoothDynamics.RankOne.CoarseOpposite
+public import SmoothDynamics.RankOne.CoarseOppositeCriterion
 public import SmoothDynamics.RankOne.CoarseOrbitModulus
 public import SmoothDynamics.RankOne.CoarseOrdering
 public import SmoothDynamics.RankOne.CoarseOrderingCriterion
@@ -116,6 +118,7 @@ public import SmoothDynamics.RankOne.CoarseStabilizer
 public import SmoothDynamics.RankOne.CoarseStep
 public import SmoothDynamics.RankOne.CoarseSummand
 public import SmoothDynamics.RankOne.CoarseTail
+public import SmoothDynamics.RankOne.CoarseTransversality
 public import SmoothDynamics.RankOne.CoarseWallSequence
 public import SmoothDynamics.RankOne.CoarseWeightCriterion
 public import SmoothDynamics.RankOne.CoarseWeights
