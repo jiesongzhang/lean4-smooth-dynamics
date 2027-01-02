@@ -105,6 +105,7 @@ public import Billiards.Geometric
 public import Billiards.Gluing
 public import Billiards.Grid
 public import Billiards.Implicit
+public import Billiards.InstalledClock
 public import Billiards.Intervals
 public import Billiards.Jet
 public import Billiards.Joined
@@ -336,3 +337,4 @@ public import Billiards.Walls
 #print axioms Billiards.Optics.Rational.computable_reference
 #print axioms Billiards.Optics.Rational.optical_time
 #print axioms Billiards.Optics.Rational.window_time
+#print axioms Billiards.Entropy.BeamChain.clock_from_endpoints

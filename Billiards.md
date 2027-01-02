@@ -173,7 +173,12 @@ from the harder question of computing the whole curve.
    for a fixed rational radius and primitive recursive depth. The
    intermediate cap vertices are obtained by the same rational sweep.
    `window_time` specializes this computation to the initial point of
-   a numerical window.
+   a numerical window. For an installed family,
+   [`Entropy.BeamChain.clock_from_endpoints`](Billiards/InstalledClock.lean)
+   computes the actual return time from names of these two side points,
+   their identification with the beam endpoints and computable head
+   indices before and after the transition. It only requires the depth
+   to be computable, by treating it as an extra numerical input.
 
 **What remains.** The next step is to apply the numerical ODE results
 to the windows and graph solutions chosen by the geometric construction.
