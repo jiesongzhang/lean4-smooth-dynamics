@@ -73,6 +73,7 @@ public import Billiards.EntropyPeriodicLegs
 public import Billiards.EntropyPhase
 public import Billiards.EntropyPieces
 public import Billiards.EntropyPlane
+public import Billiards.EntropyPlans
 public import Billiards.EntropyPolygon
 public import Billiards.EntropyPortions
 public import Billiards.EntropyProjection
@@ -137,6 +138,7 @@ public import Billiards.OpticsComplexSlope
 public import Billiards.OpticsCurvature
 public import Billiards.OpticsEuler
 public import Billiards.OpticsField
+public import Billiards.OpticsFraction
 public import Billiards.OpticsGevrey
 public import Billiards.OpticsGevreyBeams
 public import Billiards.OpticsGevreyBinomial
@@ -257,6 +259,7 @@ public import Billiards.RestartPartial
 public import Billiards.RestartPost
 public import Billiards.RestartScan
 public import Billiards.RestartSimulation
+public import Billiards.RestartSweep
 public import Billiards.RestartTables
 public import Billiards.RestartUniversal
 public import Billiards.RestartWords
@@ -276,6 +279,7 @@ public import Billiards.Table
 public import Billiards.Tail
 public import Billiards.Undecidability
 public import Billiards.Universal
+public import Billiards.VectorNames
 public import Billiards.WallSamples
 public import Billiards.Walls
 

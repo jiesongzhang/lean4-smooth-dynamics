@@ -141,10 +141,13 @@ from the harder question of computing the whole curve.
    `Optics.Window.solution_names` uses a rounded Euler scheme to turn a
    grid algorithm for a slope field and names for the window data into
    names for the ODE solution. The grid algorithm needs to work only
-   inside the optical box. The results `Optics.Rational.paired_solution`
-   and `Optics.Rational.reference_solution` use this scheme with the
-   two actual fields under the explicit `SweepNames` assumption on
-   the corresponding rational recurrence.
+   inside the optical box. [The rational arithmetic and sweep
+   computation](Billiards/ComputedSweep.lean) provide this algorithm
+   for the actual finite and limiting optical fields. The results
+   `Optics.Rational.computable_pair` and `Optics.Rational.computable_reference`
+   assume a fixed rational radius, numerical window data and a named
+   observation parameter in the open interval (−2, 2). In the finite
+   case the depth may vary by primitive recursion.
 2. [The cutoff](Billiards/EffectiveCutoff.lean)
    is evaluated using reciprocal search, exponentiation and certified
    Riemann sums, including at its flat endpoints.
@@ -167,14 +170,15 @@ from the harder question of computing the whole curve.
    the number of legs from the two head indices. The remaining numerical
    input is a uniform name for the vertex coordinates.
 
-**What remains.** The rational sweep functions have certified error
-bounds. Their uniform computability in the signed-dyadic representation
-(`SweepNames`) and the assembly of the indexed numerical data for the
-actual corrections and flight vertices still need formal proofs. For the quadratic schedule a proof of effective
-parametrization must also use the appropriate smooth bounds. The
-simultaneous Gevrey estimates above use the longer schedule. Neither
-the existence of the smooth table nor local constancy of its clock
-settles these remaining obligations.
+**What remains.** The next step is to apply the numerical ODE results
+to the windows and graph solutions chosen by the geometric construction.
+One must still produce the uniformly indexed data for the individual
+masked corrections and the flight vertices on these specific branches.
+For the quadratic schedule the proof of effective parametrization must
+also use the appropriate smooth bounds. The simultaneous Gevrey
+estimates above use the longer schedule. Neither the existence of
+the smooth table nor local constancy of its clock settles these
+remaining obligations.
 
 ## Reproduction
 
