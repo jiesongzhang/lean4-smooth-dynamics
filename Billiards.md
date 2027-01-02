@@ -2,52 +2,65 @@
 
 [Manuscript JZM:2701.0002v1](https://jiesongzhang.github.io/jzm/2701.0002v1/) · [PDF](https://jiesongzhang.github.io/JZM-2701.0002v1.pdf)
 
-**Partial formalization in Lean 4.36.0 and Mathlib v4.36.0.**
-This directory is a separate library in the smooth dynamics project.
-The scope of each result is given by its Lean statement. In particular,
-the effective construction of the entire boundary in §4 remains open in
-this development.
+**Partial formalization in Lean 4.36.0 and Mathlib v4.36.0.** The
+geometric universality and zero-entropy theorems have proofs with no
+optical or machine-theoretic assumptions left over. The effective launch
+map is included. Two computability claims in the paper still need to be
+connected to the specific optical solutions. They concern the boundary
+of the table and the return time on all branches.
 
-## Reading the statements
+## Start here
 
-All names below are relative to `Billiards`. The geometric results use a
-single Euclidean plane, `EuclideanSpace ℝ (Fin 2)`, with orthonormal
-coordinate axes. Start with the following files.
+The statements in [Main.lean](Billiards/Main.lean) assemble the results.
+All names below are relative to `Billiards`. The ambient plane is
+`EuclideanSpace ℝ (Fin 2)`, with its standard orthonormal frame.
 
-| Question | Main declarations |
-| --- | --- |
-| Which machine is being simulated? | [RestartEffective](Billiards/RestartEffective.lean), [RestartInterpreter](Billiards/RestartInterpreter.lean) and [Compiler](Billiards/Compiler.lean) |
-| What numbers specify the initial conditions? | [Dyadic](Billiards/Dyadic.lean), [Serialization](Billiards/Serialization.lean) and [Universal](Billiards/Universal.lean) |
-| What constitutes an actual billiard flight? | [RestartFlowMotion](Billiards/RestartFlowMotion.lean) and [RestartFlowInstalled](Billiards/RestartFlowInstalled.lean) |
-| What is proved about the geometry? | [Table](Billiards/Table.lean), [PhysicalTable](Billiards/PhysicalTable.lean) and [Oval](Billiards/Oval.lean) |
-| Where are the main quantifiers and the reductions? | [Undecidability](Billiards/Undecidability.lean), [Geometric](Billiards/Geometric.lean) and [Joined](Billiards/Joined.lean) |
-| Which set has zero entropy? | [Entropy](Billiards/Entropy.lean) and [Quantitative](Billiards/Quantitative.lean) |
+| Manuscript | Lean statements | Scope |
+| --- | --- | --- |
+| Theorem A | [`one_table`](Billiards/Joined.lean), [`Entropy.same_table_dynamics`](Billiards/EntropyOneTable.lean), [`finite_input_dynamics`](Billiards/Main.lean) | One smooth positive-curvature oval and one interior dyadic rectangle. A single computable, injective dyadic input map works for reachability and periodicity. |
+| Theorem B | [`geometric_realization`](Billiards/Geometric.lean), [`rules_and_entropy`](Billiards/Main.lean), [`RuleData`](Billiards/RuleData.lean) | One embedding for all reversible rules with the given alphabet and states. Exact first return, quadratic reflection count, uniform transversality and locally constant return time bounded away from zero. |
+| Theorem C | [`CollisionData`](Billiards/Quantitative.lean), [`Entropy.BeamChain.canonical_suspension`](Billiards/EntropyDynamical.lean) | Quantitative separated-set bound, zero entropy of the collision map on the coded closure and zero entropy of the suspension with the geometric roof. |
+| §7 | [`Optics.Gevrey.plane_tables`](Billiards/OpticsGevreyTable.lean), [`AnalyticObstruction.AnalyticBoundary.discrete_motion`](Billiards/RestartAnalytic.lean) | Simultaneous Gevrey regularity for a different schedule. Discreteness of analytic returns with finitely many prescribed transverse directions. |
 
 ### Machine, encoding and return
 
 The universal program type is Mathlib's `Nat.Partrec.Code`. Halting means
-that `(Nat.Partrec.Code.eval p n).Dom` holds. The finite-table interface
-uses a list of transition rows, a designated state and two lists describing
-the finite tape. Reaching the designated state can be compiled into this
-halting problem. The fixed reversible machine computes forward, records
-history, undoes the computation and restarts. Its head position is absolute.
+that `(Nat.Partrec.Code.eval p n).Dom` holds. A second interface accepts
+finite instruction tables, a designated state and a finite tape. The
+[interpreter](Billiards/RestartInterpreter.lean) compiles reaching that
+state to halting. The [reversible machine](Billiards/RestartWords.lean)
+computes forward, records history, undoes the computation and restarts.
+Its head position is absolute. The first-return identity is step by step
+for this reversible machine, while the reduction for an arbitrary input
+program preserves halting.
 
-A height code `(m,k)` represents the exact number `m / 2^k`. State, head and
-tape digits determine the input independently of future machine states.
-The topology on the full configuration space is the product topology on
-the two-sided tape with discrete state and head labels. The embedding is
-chosen before the reversible local instruction table. For each branch, the
-source and target are closed intervals separated from other intervals on
-their respective sides.
+A height code `(m,k)` represents the exact number `m / 2^k`. These
+nonnegative dyadics already suffice for the [two undecidability
+reductions](Billiards/Undecidability.lean). State, head and tape digits
+determine the input independently of future machine states. The topology
+on the full configuration space is the product topology on the two-sided
+tape with discrete state and head labels. [Serialization](Billiards/Serialization.lean)
+computes the height exactly from a finite record containing the tape
+window, state and head data. The embedding is chosen before the reversible
+local instruction table. The source and target beams are closed intervals
+separated from all other intervals on their respective sides.
 
-`Flow.At` is a finite history of straight legs and specular impacts, with
-the outgoing velocity used at an impact. The total Lean function used for
-motion has a default value off its domain of definition. The predicate
-`ValidFlight` rules out reliance on this default at **every** nonnegative
-time on an encoded trajectory. Uniqueness follows from the open chord
-condition. The first-return test is on the whole position segment in
-either direction. The target rectangle tests position alone. Periodicity
+The [finite-flight relation](Billiards/RestartFlowMotion.lean) records
+straight legs and specular impacts, with the outgoing velocity at an
+impact. The total Lean function for motion has a default value outside
+its domain of definition. The predicate `ValidFlight` ensures that the
+motion follows this relation at **every** nonnegative time on each
+encoded trajectory. The [first return](Billiards/RestartFlowInstalled.lean)
+excludes every earlier crossing of the open position segment, in either
+direction. The target rectangle tests position alone. Periodicity
 requires a simultaneous return of position and velocity.
+
+The [vertical diameter test](Billiards/EntropyUniversal.lean) is a
+third test on those same inputs. Nonhalting is equivalent to the
+omega-limit set **containing** the entire vertical two-periodic orbit.
+The statement leaves room for other limit points. Even a semidecision
+procedure agreeing with this containment test on the encoded dyadics
+would enumerate the complement of the halting problem.
 
 ### From local optics to one closed curve
 
@@ -81,27 +94,79 @@ the coded blocks, including the intermediate cap reflections. The bound
 on the logarithm of the separated-set count is of order `n^(1/3)` at
 each fixed positive scale. The quantity [sepNumber](Billiards/EntropyEuclidean.lean)
 uses the Euclidean product distance in the paper. Its comparison to the
-maximum metric is part of the proof. There is no entropy assertion for the entire
-billiard table.
+maximum metric is part of the proof. There is no entropy assertion for
+the entire billiard table.
+
+The [suspension](Billiards/EntropyDynamical.lean) uses the distance
+to the next impact as its roof. This flight length lies between 1/2
+and 4 on the compact invariant set. The proof gives a continuous
+time-one map on a compact metric space, a base section, the prescribed
+first-return time on the section, and orbit segments covering the
+suspension. Entropy is Mathlib's `Dynamics.coverEntropy`.
+
+### Two regularity results
+
+In [the Gevrey construction](Billiards/OpticsGevreyTable.lean), a
+single parametrization has coordinate estimates of every order
+`s > 1` on each compact parameter interval. This construction replaces
+the quadratic schedule by a much longer one involving `2^(level^2)`.
+The collision count and entropy statements for the original schedule
+are kept separate.
+
+The [analytic obstruction](Billiards/RestartAnalytic.lean) assumes
+local signed analytic defining functions with nonvanishing differential.
+Fix a straight section and finitely many transverse unit velocities.
+Among the launches with those velocities, the launches whose first
+positive return velocity is also in the prescribed set form a discrete
+set. For a nontrivial alphabet, `impossible` already excludes an
+injective encoding on finite tapes that is continuous at the blank
+tape and takes values in this set. The obstruction leaves other
+observation schemes open. The application
+[`PhysicalTable.not_analytic`](Billiards/Main.lean) uses one nonempty
+beam in the smooth installation.
 
 ## Effective content and remaining work
 
-The computable launch map, undecidability reduction, and numerical
-representation of the boundary are distinct statements. An existentially
-chosen real parameter or a smooth function does not by itself supply a
-program for evaluating it.
+A numerical name for a family of reals is one program that accepts a
+discrete index and a requested error exponent *n* and returns a signed
+dyadic within 2⁻ⁿ. [`SmoothName`](Billiards/Oracle.lean) consists of a
+computable input-precision function and an evaluator uniform in the
+derivative order, requested precision and dyadic approximation to the
+argument. This representation distinguishes the computable launch data
+from the harder question of computing the whole curve.
 
-[Modulus](Billiards/Modulus.lean) gives a uniform truncation estimate
-for the series of corrections at each derivative order. The algorithms
-in [Jet](Billiards/Jet.lean) and [Oracle](Billiards/Oracle.lean) use
-signed dyadics and a finite table of differences. They require an
-algorithm for values and an effective growth bound. Evaluating the
-reference graphs, the paired solutions and the completed periodic
-parametrization with certified precision for the particular construction
-still requires additional proofs. Similarly, local constancy of the return
-time does not imply uniform computability over the infinitely many branches.
-The existence theorems about the geometry should be read with this
-distinction in mind.
+1. [Rational optics](Billiards/OpticsRationalField.lean) gives rational
+   approximants to the finite and limiting slope fields at rational
+   inputs, with proved error bounds. [The cutoff](Billiards/EffectiveCutoff.lean)
+   is evaluated using reciprocal search, exponentiation and certified
+   Riemann sums, including at its flat endpoints.
+2. [`Gluing.OnDisks.effective`](Billiards/PatchEvaluation.lean) turns
+   uniform samples of the individual masked corrections, listed by
+   scale and padded with zeros, into a smooth name for the infinite
+   sum. The [tail estimate](Billiards/Modulus.lean) and the [derivative
+   sampler](Billiards/Jet.lean) are uniform in the derivative order.
+3. [`Optics.Gevrey.Seal.effective_install`](Billiards/EffectiveSeal.lean) treats the
+   **Gevrey completion** with the longer collision schedule. Given names
+   for the section scale and cap radius and local value algorithms for
+   the two prepared Gevrey side graphs, it yields a regular periodic
+   parametrization with smooth names for both coordinates. [Local
+   differences](Billiards/WallSamples.lean) recover slopes without
+   querying outside the strip. [Radial search](Billiards/EffectiveRadial.lean)
+   uses strict inequalities, so it need not decide equality of real numbers.
+4. [`Flow.Family.computable_time`](Billiards/FlightNames.lean) adds
+   the lengths along the polygon at a single endpoint of each beam.
+   [`Entropy.BeamChain.clock_from_vertices`](Billiards/CountNames.lean) computes
+   the number of legs from the two head indices. The remaining numerical
+   input is a uniform name for the vertex coordinates.
+
+**What remains.** For the actual tables one must prove the uniform
+computability statements for the reference and coupled optical solutions
+and supply the indexed numerical data to the correction and flight
+algorithms. For the quadratic schedule a proof of effective
+parametrization must also use the appropriate smooth bounds. The
+simultaneous Gevrey estimates above use the longer schedule. Neither
+the existence of the smooth table nor local constancy of its clock
+settles these remaining obligations.
 
 ## Reproduction
 
@@ -116,5 +181,5 @@ lake env lean -DwarningAsError=true test/BilliardsAudit.lean
 The [umbrella module](Billiards.lean) prints the axiom dependencies of the
 principal results. The [audit](test/BilliardsAudit.lean) checks declarations
 by source module, including private and generated declarations, and allows
-only `propext`, `Classical.choice` and `Quot.sound`. For independent kernel
+only `propext`, `Classical.choice` and `Quot.sound`. For kernel
 replay of both libraries, run `lake build` followed by `bash test/replay.sh`.

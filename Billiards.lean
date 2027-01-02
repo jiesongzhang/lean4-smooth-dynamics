@@ -16,6 +16,7 @@ public import Billiards.Completion
 public import Billiards.Consequences
 public import Billiards.Contacts
 public import Billiards.Convex
+public import Billiards.CountNames
 public import Billiards.Curvature
 public import Billiards.Cutoff
 public import Billiards.Cylinders
@@ -306,3 +307,7 @@ public import Billiards.Walls
 #print axioms Billiards.Optics.Gevrey.plane_tables
 #print axioms Billiards.Effective.cutoff_name
 #print axioms Billiards.Optics.Gevrey.Seal.effective_closure
+#print axioms Billiards.Optics.Gevrey.Seal.effective_install
+#print axioms Billiards.Entropy.BeamChain.clock_from_vertices
+#print axioms Billiards.Optics.Rational.finite_error
+#print axioms Billiards.Optics.Rational.limit_error
