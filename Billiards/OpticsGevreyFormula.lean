@@ -23,8 +23,12 @@ theorem cap_jets {ρ : ℝ} (hr : 0 < ρ) :
     Jets {x | |x| ≤ (Rounding.capCollar hr).b} (Rounding.cap ρ) := by
   let S := {x : ℝ | |x| ≤ (Rounding.capCollar hr).b}
   have hs : IsCompact S := by
-    rw [show S = Icc (-(Rounding.capCollar hr).b) (Rounding.capCollar hr).b from
-      Set.ext fun x => by simp only [S,mem_setOf_eq,mem_Icc,abs_le]]
+    let c := (Rounding.capCollar hr).b
+    have he : S = Icc (-c) c := by
+      ext x
+      change |x| ≤ c ↔ -c ≤ x ∧ x ≤ c
+      exact abs_le
+    rw [he]
     exact isCompact_Icc
   let g := fun x : ℝ => ρ^2-x^2
   have hg : Jets S g := by

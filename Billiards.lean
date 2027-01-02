@@ -28,6 +28,7 @@ public import Billiards.Effective
 public import Billiards.EffectiveCutoff
 public import Billiards.EffectiveGluing
 public import Billiards.EffectiveRadial
+public import Billiards.EffectiveSeal
 public import Billiards.EffectiveWeights
 public import Billiards.Embedding
 public import Billiards.Encoding
@@ -269,6 +270,7 @@ public import Billiards.Table
 public import Billiards.Tail
 public import Billiards.Undecidability
 public import Billiards.Universal
+public import Billiards.WallSamples
 public import Billiards.Walls
 
 /- Check the transitive dependencies of the principal results at build time. -/
@@ -297,3 +299,10 @@ public import Billiards.Walls
 #print axioms Billiards.finite_input_dynamics
 #print axioms Billiards.Gluing.OnDisks.effective
 #print axioms Billiards.Polar.smooth_radius
+#print axioms Billiards.Restart.exists_complete_universal
+#print axioms Billiards.AnalyticObstruction.AnalyticBoundary.discrete_motion
+#print axioms Billiards.AnalyticObstruction.AnalyticBoundary.impossible
+#print axioms Billiards.PhysicalTable.not_analytic
+#print axioms Billiards.Optics.Gevrey.plane_tables
+#print axioms Billiards.Effective.cutoff_name
+#print axioms Billiards.Optics.Gevrey.Seal.effective_closure

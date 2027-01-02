@@ -120,7 +120,7 @@ theorem plane_tables :
     ∃ τ : ℝ, 0 < τ ∧ ∀ δ : ℝ, 0 < δ → δ ≤ τ →
       ∀ {Q Γ : Type} {blank : Γ} (P : Parameters Γ Q blank δ) (T : Table Q Γ),
       ∃ O : Oval Plane, RegularOval O ∧ Regular standardFrame O ∧
-        Nonempty (BeamReturn (P.beams T) (Ioo (-δ) δ) (physical O)) := by
+        Nonempty (BeamReturn (P.beams T) (Ioo (-δ) δ) (Billiards.physical O)) := by
   obtain ⟨τ,hτ,h⟩ := realization standardFrame_full
   refine ⟨τ,hτ,?_⟩
   intro δ hδ hu Q Γ blank P T
