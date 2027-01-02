@@ -32,9 +32,12 @@ theorem add_cost {C D s : ℝ} (hC : 1 ≤ C) (hD : 1 ≤ D) (j : ℕ) :
   have h₂ := weight_mono (zero_le_one.trans hD) (le_max_right C D) (le_refl s) j
   have he : (2:ℝ) ≤ 2^(j+1) := le_self_pow₀ (by norm_num) (by omega)
   have hh := weight_nonneg (zero_le_one.trans (hC.trans (le_max_left C D))) s j
-  rw [weight (2*max C D),mul_pow,mul_assoc]
-  change _ ≤ 2^(j+1) * weight (max C D) s j
-  exact le_trans (by linarith) (mul_le_mul_of_nonneg_right he hh)
+  have hq : weight (2*max C D) s j = 2^(j+1) * weight (max C D) s j := by
+    unfold weight
+    rw [mul_pow (2:ℝ),mul_assoc]
+  rw [hq]
+  refine le_trans ?_ (mul_le_mul_of_nonneg_right he hh)
+  linarith
 
 theorem OnStrip.add {δ : ℝ} {g u : ℝ → ℝ} (hg : OnStrip δ g) (hu : AllOrders u) :
     OnStrip δ (g+u) := by
@@ -71,6 +74,7 @@ theorem quadratic {b : ℝ → ℝ} (hb : ContDiff ℝ ∞ b) {d : ℝ}
         exact funext fun x => (hd x).deriv
       change iteratedDeriv (2+1) b = 0
       rw [iteratedDeriv_succ,h]
+      funext x
       simp
     | succ n ih =>
       rw [show n+1+3 = n+3+1 by omega,iteratedDeriv_succ,ih]
@@ -88,7 +92,7 @@ theorem quadratic {b : ℝ → ℝ} (hb : ContDiff ℝ ∞ b) {d : ℝ}
   · exact (le_self_pow₀ hC (by omega : j+1 ≠ 0)).trans
       (le_mul_of_one_le_right (by positivity) (factor_ge j zero_le_one))
 
-theorem disk_cost {w M : ℝ} (hw : 0 < w) (hM : 0 ≤ M) (j : ℕ) :
+theorem disk_cost {w M : ℝ} (hw : 0 < w) (_hM : 0 ≤ M) (j : ℕ) :
     (j.factorial:ℝ)*M/(w/2)^j ≤ weight (max 1 (max M (w/2)⁻¹)) 1 j := by
   let C := max 1 (max M (w/2)⁻¹)
   have hC : 1 ≤ C := le_max_left _ _

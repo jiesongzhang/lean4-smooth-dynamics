@@ -82,7 +82,7 @@ theorem central_visit (H : Installed S.sides O) (R : S.Routing)
     ∃ t : ℝ, ∃ q : E × E, At O (aim f (S.heightAt c)) t q ∧
       dist q (advance (pole f.vertical S.sides.radius j) s) ≤ (1+s)*tail k := by
   obtain ⟨i, hi, a, b⟩ := S.central_ray c k j hj hl
-  have he := flight_lower a b (pole_distance H.positive j)
+  have he := Billiards.Flow.flight_lower a b (pole_distance H.positive j)
   have free := (S.chord_impact H R c i hi).clear hs (ht.trans_le he)
   obtain ⟨t, h⟩ := S.reach_ray H R c i hi.le
   exact ⟨t+s, _, h.concat (At.free free), advance_bound hs a⟩

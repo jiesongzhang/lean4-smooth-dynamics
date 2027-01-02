@@ -1,6 +1,7 @@
 module
 
 public import Billiards.RestartAnalyticHits
+public import Billiards.RestartAnalyticDefining
 public import Billiards.RestartAnalyticBoundary
 
 /-!
@@ -28,24 +29,9 @@ theorem Regular.inward (h : Regular O) (hp : p ∈ frontier O.body)
     ∃ t : ℝ, 0 < t ∧ p + t • v ∈ interior O.body := by
   obtain ⟨G, _, _, _, hg, law⟩ := h p hp
   have he := law.self_of_nhds.1.mpr hp
-  have hl : HasDerivAt (fun t : ℝ => p + t • v) v 0 := by
-    simpa using ((hasDerivAt_id' (0:ℝ)).smul_const v).const_add p
-  have hd : HasDerivAt (fun t : ℝ => G (p+t • v)) ⟪v,O.normal p⟫_ℝ 0 := by
-    have hd' : HasFDerivAt G (innerSL ℝ (O.normal p)) (p+(0:ℝ) • v) := by simpa using hg
-    rw [real_inner_comm]
-    exact hd'.comp_hasDerivAt 0 hl
-  have hold : Tendsto (fun t : ℝ => p + t • v) (𝓝[>] 0) (𝓝 p) := by
-    have hc := hl.continuousAt.tendsto.mono_left (nhdsWithin_le_nhds (s := Set.Ioi (0:ℝ)))
-    simpa using hc
-  have hlaw := hold.eventually law
-  have hneg := hd.tendsto_slope_zero_right.eventually (gt_mem_nhds hv)
-  obtain ⟨t, ⟨ht, hn⟩, ht'⟩ := ((hlaw.and hneg).and eventually_mem_nhdsWithin).exists
-  have ht₀ : 0 < t := ht'
-  refine ⟨t, ht₀, ht.2.2 ?_⟩
-  change t⁻¹ • (G (p + (0+t) • v) - G (p + (0:ℝ) • v)) < 0 at hn
-  rw [zero_add, zero_smul, add_zero, he, sub_zero, smul_eq_mul] at hn
-  by_contra! hh
-  exact hn.not_ge (mul_nonneg (inv_pos.mpr ht₀).le hh)
+  refine negative_direction he hg (law.mono fun _ k => k.2.2) ?_
+  change ⟪O.normal p,v⟫_ℝ < 0
+  rwa [real_inner_comm]
 
 def secants (O : Oval E) (v a b : E) : Set ℝ :=
   {x | Secant O (a + x • b) v}

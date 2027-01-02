@@ -62,7 +62,7 @@ theorem isolated_phases (B : ∀ v : V, Rays O v.val)
   have h₁ := (continuous_fst.continuousAt (x := p)).eventually
     (Rays.isolated (A u) (G u) hV ht h)
   have h₂ : ∀ᶠ w in 𝓝 p.2, w ∈ V → w = p.2 := by
-    have live : (V \ {p.2}).Finite := hV.subset Set.diff_subset
+    have live : (V \ {p.2}).Finite := hV.subset Set.sdiff_subset
     have hp' : p.2 ∈ (V \ {p.2})ᶜ := fun hh => hh.2 rfl
     filter_upwards [live.isClosed.isOpen_compl.mem_nhds hp'] with w hw
     exact fun hmem => Classical.byContradiction fun hne => hw ⟨hmem, hne⟩

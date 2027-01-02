@@ -1,6 +1,6 @@
 module
 
-public import Billiards.Table
+public import Billiards.Level
 public import Billiards.RestartFlowInstalled
 public import Billiards.EntropyPlane
 public import Billiards.OpticsComplexRow
@@ -75,24 +75,5 @@ theorem located (q : Q) :
   D.installed.window_inside _ (P.state_fits q)
 
 end PhysicalTable
-
-/-- A common dyadic section for arbitrary choices of the finite machine
-and the branch encoding, assuming a supply of the local optical solutions. -/
-theorem tables_of_supply {ρ : ℝ} (hr : 0 < ρ) (hs : |ρ| ≤ 1/1024)
-    (H : Supply standardFrame ρ) :
-    ∃ a : ℕ, ∀ {A Q : Type} {blank : A}
-      (P : Parameters A Q blank ((2:ℝ)^a)⁻¹) (T : Table Q A),
-      Nonempty (PhysicalTable P T) := by
-  obtain ⟨τ,hτ,h⟩ := all_rules standardFrame_full hr hs H
-  have ht := tendsto_pow_atTop_nhds_zero_of_lt_one (show (0:ℝ) ≤ 2⁻¹ by norm_num) (by norm_num)
-  obtain ⟨a,ha⟩ := (ht.eventually (gt_mem_nhds hτ)).exists
-  have hd : ((2:ℝ)^a)⁻¹ ≤ τ := by
-    change (2:ℝ)⁻¹ ^ a < τ at ha
-    rw [inv_pow] at ha
-    exact ha.le
-  refine ⟨a,?_⟩
-  intro A Q blank P T
-  obtain ⟨O,S,he,_,hm,ho,hi,hR⟩ := h _ (by positivity) hd P T
-  exact ⟨⟨O,S,he,ho,hi,hR,hm⟩⟩
 
 end Billiards

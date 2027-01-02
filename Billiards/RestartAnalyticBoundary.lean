@@ -67,7 +67,7 @@ theorem analytic_step (reg : Regular O) {n : ℕ} {x : ℝ} (hx : x ∈ B.J)
   have hn : N q = O.normal q := chartLaw.self_of_nhds.2.1 hq
   let w : Pair → E := fun z => B.p n z.1 + z.2 • B.u n z.1
   have hw : AnalyticAt ℝ w (x,t) :=
-    (hp.comp analyticAt_fst).add (analyticAt_snd.smul (hv.comp analyticAt_fst))
+    (hp.comp (f := Prod.fst) analyticAt_fst).add (analyticAt_snd.smul (hv.comp (f := Prod.fst) analyticAt_fst))
   have hgw : AnalyticAt ℝ (G ∘ w) (x,t) :=
     (show AnalyticAt ℝ G (w (x,t)) by
       change AnalyticAt ℝ G (B.p n x + t • B.u n x)

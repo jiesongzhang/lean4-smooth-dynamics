@@ -98,7 +98,7 @@ theorem germ_smooth : ContDiff ℝ ∞ germ := by
     | zero => simpa using germ_off_zero hx
     | succ m ih =>
       rw [iteratedDeriv_succ]
-      exact (ih le_top).deriv'
+      exact (ih le_top).derivWithin le_rfl
   exact hs.differentiableAt (by simp)
 
 theorem germ_weight {p : ℕ} (hp : 1 ≤ p) {x : ℝ} (hx : x ≤ 1) (j : ℕ) :

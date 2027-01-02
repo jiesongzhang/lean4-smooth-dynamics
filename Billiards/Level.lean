@@ -116,7 +116,7 @@ def oval (h : Positive F) (hc : IsCompact (domain F)) (h₀ : F 0 < 1) : Entropy
 
 end Positive
 
-def RegularOval (O : Entropy.Oval E) : Prop :=
+def RegularOval [CompleteSpace E] (O : Entropy.Oval E) : Prop :=
   ∃ F : E → ℝ, Positive F ∧ F 0 < 1 ∧ O.body = domain F ∧
     (∀ x, x ∈ frontier O.body ↔ F x = 1) ∧
     (∀ x ∈ frontier O.body, gradient F x ≠ 0) ∧

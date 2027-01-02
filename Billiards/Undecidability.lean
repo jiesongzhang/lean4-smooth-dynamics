@@ -63,11 +63,4 @@ theorem universal_of_tables (hδ : 0 < δ)
   obtain ⟨D⟩ := h P U.machine.table
   exact ⟨_,_,_,fixed_table hδ U P D⟩
 
-theorem universal_of_supply {ρ : ℝ} (hr : 0 < ρ) (hs : |ρ| ≤ 1/1024)
-    (H : Optics.Supply standardFrame ρ) :
-    ∃ (a : ℕ) (O : Oval Plane) (W : Set Point) (e : Program × ℕ → ℕ × ℕ),
-      UniversalBilliard O ((2:ℝ)^a)⁻¹ W e := by
-  obtain ⟨a,ha⟩ := tables_of_supply hr hs H
-  exact ⟨a,universal_of_tables (by positivity) ha⟩
-
 end Billiards

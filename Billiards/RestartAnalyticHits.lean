@@ -50,7 +50,7 @@ theorem exit_exists (hp : p ∈ interior O.body) (hv : ‖v‖ = 1) :
       (hc.continuousAt.eventually (isOpen_interior.mem_nhds hi)).filter_mono nhdsWithin_le_nhds
     obtain ⟨r,hr,htr⟩ := (h.and eventually_mem_nhdsWithin).exists
     have e : t < r := htr
-    exact e.not_ge (high (show r ∈ K from ⟨le_trans ht.1 e.le, interior_subset hr⟩))
+    exact e.not_ge (high (show r ∈ K from ⟨le_trans ht.1 e.le, (show line r ∈ O.body from interior_subset hr)⟩))
   have h := O.strict_support hw hp
   rw [show p - (p+t • v) = -(t • v) by abel, inner_neg_left, real_inner_smul_left] at h
   refine ⟨t, hw, ?_⟩
@@ -71,7 +71,7 @@ def displacement (O : Oval E) (p v : E) : ℝ :=
 
 theorem selected (h : Secant O p v) (hv : ‖v‖ = 1) :
     OutEnd O p v (displacement O p v) := by
-  rw [displacement, dif_pos (h.outEnd hv)]
+  rw [displacement, dite_eq_left (h.outEnd hv)]
   exact (h.outEnd hv).choose_spec
 
 theorem OutEnd.after {s t : ℝ} (h : OutEnd O p v t) (hi : p + s • v ∈ interior O.body) :

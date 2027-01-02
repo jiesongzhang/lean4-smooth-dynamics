@@ -25,7 +25,10 @@ theorem root_deriv (h : 0 < ρ^2-x^2) :
 
 theorem cap_deriv (h : 0 < ρ^2-x^2) :
     HasDerivAt (cap ρ) (x / Real.sqrt (ρ^2-x^2)) x := by
-  simpa only [cap,neg_div,neg_neg] using (root_deriv h).const_sub (-1)
+  unfold cap
+  have hh := (root_deriv h).const_sub (-1)
+  rw [neg_div,neg_neg] at hh
+  exact hh
 
 theorem cap_second (h : 0 < ρ^2-x^2) : 0 < deriv (deriv (cap ρ)) x := by
   have hx := Real.sqrt_pos.mpr h

@@ -39,7 +39,7 @@ theorem observe_at (x : K) {t : ℝ} (ht : t ∈ Set.Ico 0 (R.roof x.val)) :
     R.chart_wrap x.property ⟨ht.1, ht.2.le⟩] at eq
   obtain ⟨ex, et⟩ := R.wrap_injective h.choose.property x.property hu ht eq
   change advance h.choose.val h.choose_spec.choose = _
-  rw [ex, et]
+  exact congrArg₂ advance ex et
 
 @[simp] theorem observe_base (x : K) : R.observe (R.basePoint x) = x.val := by
   have h := R.observe_at x (t := 0) ⟨le_rfl, R.positive x.property⟩

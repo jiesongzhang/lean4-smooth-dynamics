@@ -57,12 +57,7 @@ theorem inverse_analytic {f : Pair → Pair} (h : AnalyticAt ℝ f z)
     exact h.hasStrictFDerivAt
   let W := hs.toOpenPartialHomeomorph f
   have hz : z ∈ W.source := hs.mem_toOpenPartialHomeomorph_source
-  obtain ⟨p, hp⟩ := h
-  have he : p 1 = (continuousMultilinearCurryFin1 ℝ Pair Pair).symm L := by
-    apply (continuousMultilinearCurryFin1 ℝ Pair Pair).injective
-    rw [ContinuousLinearEquiv.apply_symm_apply]
-    exact hp.hasFDerivAt.unique hd
-  exact ⟨W, rfl, hz, (W.hasFPowerSeriesAt_symm hz hp (i := L) he).analyticAt⟩
+  exact ⟨W, rfl, hz, W.analyticAt_symm' (i := L) hz h hd.fderiv⟩
 
 theorem implicit_root {x t : ℝ} (h : AnalyticAt ℝ F (x,t)) (he : F (x,t) = 0)
     (hn : deriv (fun r => F (x,r)) t ≠ 0) :
@@ -76,7 +71,7 @@ theorem implicit_root {x t : ℝ} (h : AnalyticAt ℝ F (x,t)) (he : F (x,t) = 0
   have hi : W.symm (x,0) = (x,t) := by rw [← hW, W.left_inv hs]
   rw [eq] at hA
   have line : AnalyticAt ℝ (fun y : ℝ => (y, (0:ℝ))) x := analyticAt_id.prod analyticAt_const
-  refine ⟨fun y => (W.symm (y,0)).2, analyticAt_snd.comp (hA.comp line),
+  refine ⟨fun y => (W.symm (y,0)).2, analyticAt_snd.comp (hA.comp (f := fun y : ℝ => (y,(0:ℝ))) line),
     congrArg Prod.snd hi, ?_⟩
   filter_upwards [line.continuousAt.eventually (W.open_target.mem_nhds hm)] with y hy
   have er : chart F (W.symm (y,0)) = (y,0) := by rw [← hw, W.right_inv hy]

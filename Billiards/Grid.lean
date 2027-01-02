@@ -37,7 +37,7 @@ theorem next_comp {l : X → List Number} {m n : X → ℕ} (hm : Computable m) 
     (hl : Computable l) : Computable (fun x ↦ nextRow (m x) (n x) (l x)) := by
   unfold nextRow
   apply tabulate_comp _ hn
-  apply Computable.to₂
+  change Computable (fun z : X × ℕ ↦ quotient (m z.1) ((l z.1).getI z.2) ((l z.1).getI (z.2+1)))
   exact quotient_comp (hm.comp Computable.fst)
     (get_comp (hl.comp Computable.fst) Computable.snd)
     (get_comp (hl.comp Computable.fst) (Computable.succ.comp Computable.snd))
@@ -54,7 +54,6 @@ theorem row_comp {g : X → ℕ → Number} {m n k : X → ℕ}
   | zero => rfl
   | succ j ih =>
     simp only [ih,row,Function.iterate_succ_apply']
-    rfl
 
 theorem row_error {n : ℕ} (m : ℕ) (g : ℕ → Number) (f : ℝ → ℝ) (x ε : ℝ)
     (h : ∀ i < n, ‖real (g i) - f (x + i * step m)‖ ≤ ε)
@@ -63,7 +62,7 @@ theorem row_error {n : ℕ} (m : ℕ) (g : ℕ → Number) (f : ℝ → ℝ) (x 
       (2 / step m)^k * ε := by
   induction k generalizing i with
   | zero =>
-    rw [row_zero m g hi,pow_zero,one_mul]
+    rw [row_zero (i := i) m g hi,pow_zero,one_mul]
     exact h i hi
   | succ k ih =>
     have h₀ := ih i (by omega)
