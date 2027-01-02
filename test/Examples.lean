@@ -346,3 +346,43 @@ example : ∃ _ : ChartedSpace ℝ ℝ, IsManifold 𝓘(ℝ) ∞ ℝ ∧
   exact ⟨a, hm, hs, b, fun t x ↦ hb t (x, 0), hsm⟩
 
 end PlaneTranslations
+
+section SpanningLines
+
+open SmoothDynamics.RankOne Filter
+open scoped ContDiff
+
+/-- Straight lines through a bounded set have uniform estimates.
+Taking any spanning set of directions is enough. -/
+example {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {f : E → ℝ} {L : Set (ℝ →L[ℝ] E)}
+    (hL : Submodule.span ℝ ((fun A : ℝ →L[ℝ] E ↦ A 1) '' L) = ⊤)
+    (hc : ContinuousOn f (ball 0 1))
+    (h : ∀ A ∈ L, UniformlySmooth (fun x : ball (0 : E) 1 ↦ fun t ↦ f (x.val + A t))) :
+    ContDiffAt ℝ ∞ f 0 := by
+  apply contDiffAt_of_spanning (ball_mem_nhds _ zero_lt_one) hc zero_lt_one le_rfl
+  apply top_unique
+  rw [← hL]
+  apply Submodule.span_mono
+  rintro _ ⟨A, hA, rfl⟩
+  refine ⟨fun x t ↦ x + A t, fun _ ↦ A 1, 0, rfl, by simp, ?_, by simp, ?_, h A hA⟩
+  · intro x _
+    rw [fderiv_const_add, A.fderiv]
+  · have hb : ∀ x : ball (0 : E) 1, ‖x.val‖ ≤ 1 := fun x ↦
+      (mem_ball_zero_iff.mp x.property).le
+    exact (UniformlySmooth.constants (E := ℝ) hb).add (UniformlySmooth.linear A)
+
+/-- For a sequence of projections the limit is not assumed smooth.
+One compact set works for all derivative orders. -/
+example {d : ℕ} (G : FrameFamily ℕ (ball (0 : ℝ × ℝ) 2) d)
+    {p : ℕ → (ℝ × ℝ) → ℝ} {q : (ℝ × ℝ) → ℝ}
+    (hc : ∀ j, Continuous (p j)) (hp : G.Along p) (ht : TendstoUniformly p q atTop) :
+    ContDiffAt ℝ ∞ q 0 ∧ ∀ k : ℕ,
+      TendstoUniformlyOn (fun j ↦ iteratedFDeriv ℝ k (p j))
+        (iteratedFDeriv ℝ k q) atTop (closedBall 0 1) := by
+  obtain ⟨hs, hl⟩ := G.smooth_limit isOpen_ball (fun j ↦ (hc j).continuousOn) hp
+    (ht.tendstoUniformlyOn)
+  exact ⟨hs.contDiffAt (ball_mem_nhds _ zero_lt_two),
+    hl _ (isCompact_closedBall _ _) (closedBall_subset_ball one_lt_two)⟩
+
+end SpanningLines
