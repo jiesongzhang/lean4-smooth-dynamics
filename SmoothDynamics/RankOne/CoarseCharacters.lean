@@ -6,7 +6,7 @@ Authors: Smooth Dynamics contributors
 module
 
 public import SmoothDynamics.RankOne.CoarseWeightCriterion
-public import SmoothDynamics.RankOne.Directions
+public import SmoothDynamics.RankOne.CoarseJordanSpan
 public import Mathlib.Analysis.Complex.Polynomial.Basic
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Tactic.Choose
@@ -63,7 +63,9 @@ theorem characterWeight_apply (χ : Multiplicative (Fin k → ℤ) →* ℂ) (m 
   change (∑ i, (m i : ℝ) * logCharacter χ (Pi.single i 1)) = logCharacter χ m
   refine Eq.trans ?_ (congrArg (logCharacter χ) hm)
   rw [map_sum]
-  simp only [map_zsmul, zsmul_eq_mul]
+  apply Finset.sum_congr rfl
+  intro i _
+  rw [map_zsmul, zsmul_eq_mul]
 
 theorem exp_characterWeight (χ : Multiplicative (Fin k → ℤ) →* ℂ) (m : Fin k → ℤ) :
     Real.exp (characterWeight χ (latticePoint m)) = ‖χ (ofAdd m)‖ := by
@@ -101,29 +103,12 @@ theorem character_of_generator_powers (σ : Multiplicative (Fin k → ℤ) →* 
     ∃ χ ∈ charactersIn σ ⊤, characterWeight χ = φ := by
   choose μ d hμ hd using h
   let g (i : Fin k) := ofAdd (Pi.single i 1 : Fin k → ℤ)
-  let W := ⨅ i, (σ (g i)).maxGenEigenspace (μ i)
-  have hn : W ≠ ⊥ := by
-    have hw : x ∈ W := Submodule.mem_iInf.mpr fun i ↦
-      (Module.End.mem_maxGenEigenspace _ _ _).mpr ⟨d i, hd i⟩
-    intro he
-    rw [he] at hw
-    exact hx ((Submodule.mem_bot ℂ).mp hw)
-  have hi (a) (z : V) (hz : z ∈ W) : σ a z ∈ W := by
-    apply Submodule.mem_iInf.mpr
-    intro i
-    have hc : Commute (σ (g i)) (σ a) := by
-      show σ (g i) * σ a = σ a * σ (g i)
-      rw [← map_mul, ← map_mul, mul_comm]
-    exact Module.End.mapsTo_maxGenEigenspace_of_comm hc (μ i) (Submodule.mem_iInf.mp hz i)
-  obtain ⟨χ, y, hy, hy₀, hχ⟩ := exists_character_in_submodule σ hn hi
-  refine ⟨χ, ⟨y, Submodule.mem_top, hy₀, hχ⟩, characterWeight_eq χ φ ?_⟩
-  intro i
-  have he : χ (g i) = μ i := by
-    by_contra hne
-    apply hy₀
-    rw [← Submodule.mem_bot (R := ℂ), ← ((σ (g i)).disjoint_genEigenspace hne 1 ⊤).eq_bot]
-    exact ⟨Module.End.mem_eigenspace_iff.mpr (hχ _), Submodule.mem_iInf.mp hy i⟩
-  exact (congrArg (fun z : ℂ ↦ ‖z‖) he).trans (hμ i)
+  have hprim (i) : x ∈ (σ (g i)).maxGenEigenspace (μ i) :=
+    (Module.End.mem_maxGenEigenspace _ _ _).mpr ⟨d i, hd i⟩
+  obtain ⟨χ, hχ, he⟩ := exists_character_of_primary σ g ⊤
+    (fun _ _ _ ↦ Submodule.mem_top) (Submodule.mem_top : x ∈ (⊤ : Submodule ℂ V)) hx μ hprim
+  refine ⟨χ, hχ, characterWeight_eq χ φ (fun i ↦ ?_)⟩
+  exact (congrArg (fun z : ℂ ↦ ‖z‖) (he i)).trans (hμ i)
 
 end Generalized
 
@@ -139,7 +124,7 @@ noncomputable def complexAction : Multiplicative (Fin k → ℤ) →* Module.End
   map_mul' g h := by rw [map_mul, LinearMap.baseChange_mul]
 
 /-- The real weights obtained from all simultaneous eigencharacters. -/
-def spectralWeights : Set ((Fin k → ℝ) →L[ℝ] ℝ) :=
+noncomputable def spectralWeights : Set ((Fin k → ℝ) →L[ℝ] ℝ) :=
   characterWeight '' charactersIn (complexAction σ) ⊤
 
 theorem spectralWeights_finite [FiniteDimensional ℝ U] : (spectralWeights σ).Finite :=

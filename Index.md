@@ -34,8 +34,12 @@ Each module below can be imported separately as `SmoothDynamics.RankOne.<Module>
 | [CoarseAssembly](SmoothDynamics/RankOne/CoarseAssembly.lean) | Uniform transversality after refining the splitting |
 | [CoarseAtlas](SmoothDynamics/RankOne/CoarseAtlas.lean) | An atlas of all slopes from an atlas of full plaques |
 | [CoarseChamber](SmoothDynamics/RankOne/CoarseChamber.lean) | The chamber criterion from contraction data on the full plaques |
+| [CoarseCharacterBound](SmoothDynamics/RankOne/CoarseCharacterBound.lean) | Identifying a coarse weight by comparison of growth rates |
 | [CoarseCharacterCriterion](SmoothDynamics/RankOne/CoarseCharacterCriterion.lean) | Chamber criterion from the simultaneous characters of the model |
+| [CoarseCharacterModel](SmoothDynamics/RankOne/CoarseCharacterModel.lean) | Chamber criterion from equivariant projections of the linear model |
+| [CoarseCharacterProjection](SmoothDynamics/RankOne/CoarseCharacterProjection.lean) | A joint character seen by an equivariant projection |
 | [CoarseCharacters](SmoothDynamics/RankOne/CoarseCharacters.lean) | The model spectrum from the lattice generators |
+| [CoarseChord](SmoothDynamics/RankOne/CoarseChord.lean) | Chords in a compact family of immersed leaves |
 | [CoarseCompact](SmoothDynamics/RankOne/CoarseCompact.lean) | A uniform contraction and inverse from compact full charts |
 | [CoarseComplement](SmoothDynamics/RankOne/CoarseComplement.lean) | A uniform retraction onto the zero fiber |
 | [CoarseCriterion](SmoothDynamics/RankOne/CoarseCriterion.lean) | Chamber criterion from the original leaf coordinates |
@@ -53,7 +57,12 @@ Each module below can be imported separately as `SmoothDynamics.RankOne.<Module>
 | [CoarseHolder](SmoothDynamics/RankOne/CoarseHolder.lean) | Hölder control in the original stable coordinates |
 | [CoarseImmersed](SmoothDynamics/RankOne/CoarseImmersed.lean) | Smooth chart changes from smooth actions and immersed full leaves |
 | [CoarseJoint](SmoothDynamics/RankOne/CoarseJoint.lean) | Continuous center columns from jointly continuous full charts |
+| [CoarseJordan](SmoothDynamics/RankOne/CoarseJordan.lean) | Polynomial growth from generalized eigenfunctionals |
 | [CoarseJordanPowers](SmoothDynamics/RankOne/CoarseJordanPowers.lean) | Growth on a generalized eigenspace |
+| [CoarseJordanRows](SmoothDynamics/RankOne/CoarseJordanRows.lean) | Reconstructing a real projection from its complex coordinates |
+| [CoarseJordanSpan](SmoothDynamics/RankOne/CoarseJordanSpan.lean) | Simultaneous generalized eigenspaces inside an invariant subspace |
+| [CoarseJordanVectors](SmoothDynamics/RankOne/CoarseJordanVectors.lean) | Joint generalized weights for a lattice representation |
+| [CoarseJordanWeights](SmoothDynamics/RankOne/CoarseJordanWeights.lean) | Canonical weights of a real invariant projection |
 | [CoarseLattice](SmoothDynamics/RankOne/CoarseLattice.lean) | Wall elements from the action of the original lattice |
 | [CoarseLeaf](SmoothDynamics/RankOne/CoarseLeaf.lean) | Uniform leafwise germs |
 | [CoarseLift](SmoothDynamics/RankOne/CoarseLift.lean) | Lifting smooth families through immersions |
@@ -61,7 +70,11 @@ Each module below can be imported separately as `SmoothDynamics.RankOne.<Module>
 | [CoarseMarked](SmoothDynamics/RankOne/CoarseMarked.lean) | A contracting step seen in model logarithm coordinates |
 | [CoarseMarking](SmoothDynamics/RankOne/CoarseMarking.lean) | A bi-Hölder model marking in the full plaque coordinates |
 | [CoarseModelChamber](SmoothDynamics/RankOne/CoarseModelChamber.lean) | The chamber criterion from full marked charts and linear estimates |
+| [CoarseModulus](SmoothDynamics/RankOne/CoarseModulus.lean) | Hölder regularity of the marking |
+| [CoarseOrdering](SmoothDynamics/RankOne/CoarseOrdering.lean) | Choosing and ordering the slopes |
 | [CoarseOriginal](SmoothDynamics/RankOne/CoarseOriginal.lean) | The original full leaf atlas |
+| [CoarsePeriodic](SmoothDynamics/RankOne/CoarsePeriodic.lean) | Dense periodic centers on a marked nilmanifold |
+| [CoarsePeriodicLeaves](SmoothDynamics/RankOne/CoarsePeriodicLeaves.lean) | Full stable leaves of a marked quotient |
 | [CoarsePeriodicRoots](SmoothDynamics/RankOne/CoarsePeriodicRoots.lean) | Roots of a subgroup in a nilpotent group |
 | [CoarsePowers](SmoothDynamics/RankOne/CoarsePowers.lean) | Smoothness and contraction of full returns at periodic centers |
 | [CoarseRate](SmoothDynamics/RankOne/CoarseRate.lean) | Signed model bounds from a common full marking |

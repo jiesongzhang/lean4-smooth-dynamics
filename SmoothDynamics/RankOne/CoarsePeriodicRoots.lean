@@ -24,13 +24,13 @@ namespace SmoothDynamics.RankOne.Coarse
 
 variable {G : Type*} [Group G]
 
-private def HasPower (H : Subgroup G) (x : G) : Prop :=
+def HasPower (H : Subgroup G) (x : G) : Prop :=
   ∃ n : ℕ, 0 < n ∧ x ^ n ∈ H
 
-private theorem power_one (H : Subgroup G) : HasPower H 1 :=
+theorem HasPower.one (H : Subgroup G) : HasPower H 1 :=
   ⟨1, Nat.one_pos, by rw [pow_one]; exact H.one_mem⟩
 
-private theorem power_inv {H : Subgroup G} {x : G} (hx : HasPower H x) :
+theorem HasPower.inv {H : Subgroup G} {x : G} (hx : HasPower H x) :
     HasPower H x⁻¹ := by
   obtain ⟨n, hn, h⟩ := hx
   exact ⟨n, hn, by rw [inv_pow]; exact H.inv_mem h⟩
@@ -109,8 +109,8 @@ private theorem layer_powers (H : Subgroup G)
   rw [← he] at hz
   induction hz using Subgroup.closure_induction with
   | mem x hx => exact hs x hx
-  | one => rw [map_one]; exact power_one _
-  | inv x _ hx => rw [map_inv]; exact power_inv hx
+  | one => rw [map_one]; exact HasPower.one _
+  | inv x _ hx => rw [map_inv]; exact HasPower.inv hx
   | mul x y hx _ h₁ h₂ =>
     rw [map_mul]
     exact power_mul_of_commute h₁ h₂ (layer_commutes n (he ▸ hx) y)
@@ -139,13 +139,13 @@ private theorem power_of_generators [Group.IsNilpotent G] (H : Subgroup G)
   unfold layer at hx
   rwa [hn, sup_bot_eq] at hx
 
-private theorem power_mul [Group.IsNilpotent G] {H : Subgroup G} {x y : G}
+theorem HasPower.mul [Group.IsNilpotent G] {H : Subgroup G} {x y : G}
     (hx : HasPower H x) (hy : HasPower H y) : HasPower H (x * y) := by
   let K := Subgroup.closure {z | HasPower H z}
   let J := H.comap K.subtype
   let W := Subgroup.closure {z | HasPower J z}
   have hw : K ≤ W.map K.subtype := by
-    apply Subgroup.closure_le.mpr
+    apply (Subgroup.closure_le _).mpr
     intro z hz
     let u : K := ⟨z, Subgroup.subset_closure hz⟩
     have hu : HasPower J u := by
@@ -169,9 +169,9 @@ private theorem power_mul [Group.IsNilpotent G] {H : Subgroup G} {x y : G}
 /-- The isolator of a subgroup in a nilpotent group. -/
 def rationalHull [Group.IsNilpotent G] (H : Subgroup G) : Subgroup G where
   carrier := {x | ∃ n : ℕ, 0 < n ∧ x ^ n ∈ H}
-  one_mem' := power_one H
-  mul_mem' := fun hx hy ↦ power_mul hx hy
-  inv_mem' := fun hx ↦ power_inv hx
+  one_mem' := HasPower.one H
+  mul_mem' := fun hx hy ↦ HasPower.mul hx hy
+  inv_mem' := fun hx ↦ HasPower.inv hx
 
 /-- The exponent is independent of the pair of elements. In particular,
 multiplying a root by a lattice element on the right only changes the
@@ -194,7 +194,7 @@ theorem uniform_product_power [Group.IsNilpotent G] (H : Subgroup G) {m n : ℕ}
     refine ⟨n, hn, fun i _ ↦ ?_⟩
     rw [Pi.pow_apply]
     exact i.property.2
-  obtain ⟨k, hk, h⟩ := power_mul hx hy
+  obtain ⟨k, hk, h⟩ := HasPower.mul hx hy
   refine ⟨k, hk, fun a b ha hb ↦ ?_⟩
   have h₁ := h (⟨(a, b), ha, hb⟩ : I) (Set.mem_univ _)
   rw [Pi.pow_apply, Pi.mul_apply] at h₁

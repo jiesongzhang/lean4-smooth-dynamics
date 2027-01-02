@@ -41,13 +41,16 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [IsManifold I ∞ M] [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
     {g : M ≃ₘ⟮I, I⟯ M}
 
-/-- Every smooth Anosov diffeomorphism of a compact manifold without
-boundary is expansive for any compatible metric. -/
-theorem IsAnosov.expansive (h : IsAnosov I g) :
-    ∃ ε, ExpansiveAt g.toEquiv ε := by
+/-- The two shifts may have different lengths. This metric estimate
+also gives Hölder bounds for arbitrary continuous semiconjugacies. -/
+theorem IsAnosov.chord_doubling (h : IsAnosov I g) {W : Type*}
+    [NormedAddCommGroup W] [NormedSpace ℝ W] {e : M → W}
+    (he : ContMDiff I 𝓘(ℝ, W) ∞ e) (hj : ∀ x, Injective (mfderiv I 𝓘(ℝ, W) e x)) :
+    ∃ (n m : ℕ) (δ : ℝ), 0 < δ ∧ ∀ x y, dist x y < δ → 2 * dist (e x) (e y) ≤
+      max (dist (e (g.toEquiv^[n] x)) (e (g.toEquiv^[n] y)))
+        (dist (e (g.toEquiv.symm^[m] x)) (e (g.toEquiv.symm^[m] y))) := by
   let := h.1
   obtain ⟨S, U, hs⟩ := h.2
-  obtain ⟨d, e, he, hi, hj⟩ := exists_embedding_euclidean_of_compact (I := I) (M := M)
   obtain ⟨D, hD, hb⟩ := compact_immersion_bounds he hj
   have hf : ContMDiff I I ∞ g.toEquiv := g.contMDiff
   have hg : ContMDiff I I ∞ g.toEquiv.symm := g.symm.contMDiff
@@ -59,9 +62,9 @@ theorem IsAnosov.expansive (h : IsAnosov I g) :
   have hf' := he.comp (hf.iterate n)
   have hg' := he.comp (hg.iterate m)
   have hd (x : M) (v : TangentSpace I x) :
-      8 * ‖mfderiv I 𝓘(ℝ, EuclideanSpace ℝ (Fin d)) e x v‖ ≤
-        ‖mfderiv I 𝓘(ℝ, EuclideanSpace ℝ (Fin d)) (e ∘ g.toEquiv^[n]) x v‖ +
-        ‖mfderiv I 𝓘(ℝ, EuclideanSpace ℝ (Fin d)) (e ∘ g.toEquiv.symm^[m]) x v‖ := by
+      8 * ‖mfderiv I 𝓘(ℝ, W) e x v‖ ≤
+        ‖mfderiv I 𝓘(ℝ, W) (e ∘ g.toEquiv^[n]) x v‖ +
+        ‖mfderiv I 𝓘(ℝ, W) (e ∘ g.toEquiv.symm^[m]) x v‖ := by
     have ht := norm_add_le (S x v) (U x v)
     rw [hs.complementary, add_comm] at ht
     refine (mul_le_mul_of_nonneg_left (hb x v).1 (by norm_num : (0 : ℝ) ≤ 8)).trans ?_
@@ -70,6 +73,14 @@ theorem IsAnosov.expansive (h : IsAnosov I g) :
     rw [mul_add]
     exact add_le_add (hn x v) (hm x v)
   obtain ⟨δ, hδ, hl⟩ := chord_scale fun x ↦ local_chord_doubling he hf' hg' x (hj x) (hd x)
+  exact ⟨n, m, δ, hδ, hl⟩
+
+/-- Every smooth Anosov diffeomorphism of a compact manifold without
+boundary is expansive for any compatible metric. -/
+theorem IsAnosov.expansive (h : IsAnosov I g) :
+    ∃ ε, ExpansiveAt g.toEquiv ε := by
+  obtain ⟨d, e, he, hi, hj⟩ := exists_embedding_euclidean_of_compact (I := I) (M := M)
+  obtain ⟨n, m, δ, hδ, hl⟩ := h.chord_doubling he hj
   exact expansive_of_chord_doubling (CompactSpace.uniformContinuous_of_continuous he.continuous)
     hi.injective n m hδ hl
 

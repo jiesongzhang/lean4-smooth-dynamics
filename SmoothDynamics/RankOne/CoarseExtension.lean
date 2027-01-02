@@ -130,7 +130,7 @@ theorem extend_observation [CompactSpace M] (he : ContMDiff I 𝓘(ℝ, W) ∞ e
       exact hV (show w ∈ V from Classical.byContradiction fun hw ↦ hz.2 ⟨w, hw, rfl⟩)
     · exact ⟨(range e)ᶜ, (isCompact_range he.continuous).isClosed.isOpen_compl.mem_nhds h,
         fun _ ↦ 0, contMDiffOn_const, fun _ hz x hx ↦ (hz ⟨x, hx⟩).elim⟩
-  obtain ⟨b, hb⟩ := exists_contMDiffMap_forall_mem_convex_of_local 𝓘(ℝ, W) (n := ∞) ht hloc
+  obtain ⟨b, hb⟩ := exists_contMDiffMap_forall_mem_convex_of_local 𝓘(ℝ, W) (n := ⊤) ht hloc
   exact ⟨b, contMDiff_iff_contDiff.mp b.contMDiff, fun x ↦ hb (e x) x rfl⟩
 
 end SmoothDynamics.RankOne.Coarse
