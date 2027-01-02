@@ -118,6 +118,7 @@ theorem chord_dir_perturb (hr : |ρ| ≤ (1:ℝ)/1024) (ha : 1 ≤ ‖a‖)
     ‖dir (chord ρ a x y) - dir a‖ ≤ (1:ℝ)/128 := by
   linarith [dir_dist_le (chord_length hr ha hx hy) a, chord_perturb hr a hx hy]
 
+omit [InnerProductSpace ℝ E] in
 theorem add_dist_le (u v p q : E) :
     ‖(u + v) - (p + q)‖ ≤ ‖u - p‖ + ‖v - q‖ := by
   rw [show u + v - (p + q) = (u - p) + (v - q) by abel]
@@ -191,3 +192,32 @@ theorem normal_cone (hr : |ρ| ≤ (1:ℝ)/1024)
 
 end Row
 
+theorem chord_dir_dist {x' y' : E} {r : ℝ} (hr : |ρ| ≤ (1:ℝ)/1024)
+    (ha : 1 ≤ ‖a‖) (hx : ‖x‖ ≤ 1) (hy : ‖y‖ ≤ 1)
+    (hd : ‖x - x'‖ ≤ r) (he : ‖y - y'‖ ≤ r) :
+    ‖dir (chord ρ a x y) - dir (chord ρ a x' y')‖ ≤ r/128 := by
+  have hu : ‖(x - y) - (x' - y')‖ ≤ 2 * r := by
+    rw [show x - y - (x' - y') = (x - x') - (y - y') by abel]
+    linarith [norm_sub_le (x - x') (y - y')]
+  have hs : ‖chord ρ a x y - chord ρ a x' y'‖ ≤ (1:ℝ)/1024 * (2 * r) := by
+    rw [chord, chord, add_sub_add_left_eq_sub, ← smul_sub, norm_smul, Real.norm_eq_abs]
+    exact mul_le_mul hr hu (norm_nonneg _) (by norm_num)
+  linarith [dir_dist_le (chord_length hr ha hx hy) (chord ρ a x' y')]
+
+/-- Contraction in the maximum of the three neighboring errors. -/
+theorem Row.contract (D : Row E) {x' y' z' : E} {r : ℝ}
+    (hr : |ρ| ≤ (1:ℝ)/1024) (hx : ‖x‖ ≤ 1) (hy : ‖y‖ ≤ 1) (hz : ‖z‖ ≤ 1)
+    (h₁ : ‖x - x'‖ ≤ r) (h₂ : ‖y - y'‖ ≤ r) (h₃ : ‖z - z'‖ ≤ r) :
+    ‖D.update ρ x y z - D.update ρ x' y' z'‖ ≤ r/2 := by
+  have h := D.no_cancellation hr hx hy hz
+  have hl := chord_dir_dist hr D.leftLength hx hy h₁ h₂
+  have hr' := chord_dir_dist hr D.rightLength hx hz h₁ h₃
+  have hsum := add_dist_le (dir (chord ρ D.a x y)) (dir (chord ρ D.b x z))
+    (dir (chord ρ D.a x' y')) (dir (chord ρ D.b x' z'))
+  have hd := dir_dist_le (show (1:ℝ)/2 ≤ ‖dir (chord ρ D.a x y) +
+    dir (chord ρ D.b x z)‖ by linarith)
+    (dir (chord ρ D.a x' y') + dir (chord ρ D.b x' z'))
+  unfold update
+  linarith [show 0 ≤ r from (norm_nonneg _).trans h₁]
+
+end Billiards.Optics

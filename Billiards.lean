@@ -1,4 +1,9 @@
+import Billiards.Digits
 import Billiards.EntropyBudget
+import Billiards.EntropyGrowth
 import Billiards.Optics
+import Billiards.OpticsChain
 import Billiards.Restart
 import Billiards.RestartDouble
+import Billiards.RestartEscape
+import Billiards.RestartLocal

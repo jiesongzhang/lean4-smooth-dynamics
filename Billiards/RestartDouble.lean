@@ -62,7 +62,10 @@ def flip : Phase R → Phase R
   cases q <;> rfl
 
 @[simp] theorem flip_flip (q : Phase R) : flip (flip q) = q := by
-  cases q <;> simp [flip]
+  cases q with
+  | entry q => exact flip_restored q
+  | mark => rfl
+  | back q => exact flip_arrive q
 
 @[simp] theorem arrive_eq_mark (q : Option R) : arrive q = mark ↔ q = none := by
   cases q <;> simp [arrive]
@@ -94,14 +97,28 @@ def flipPair (p : Phase R × A) : Phase R × A := (Phase.flip p.1, p.2)
 theorem restartPair_reversal (p : Phase R × A) :
     P.restartPair (flipPair (P.restartPair p)) = flipPair p := by
   rcases p with ⟨q, a⟩
-  cases q <;> simp [restartPair, flipPair, Phase.flip]
+  cases q with
+  | entry q =>
+    change P.restartPair (Phase.flip (arrive (P.pair (q, a)).1), (P.pair (q, a)).2) =
+      (restored q, a)
+    rw [flip_arrive]
+    simp [restartPair]
+  | mark => rfl
+  | back q =>
+    change P.restartPair
+      (Phase.flip (restored (P.pair.symm (q, a)).1), (P.pair.symm (q, a)).2) =
+      (arrive q, a)
+    rw [flip_restored]
+    simp [restartPair]
 
 /-- The inverse is obtained by exchanging the copies before and after
 one application of the local rule. -/
 def restartPerm : Equiv.Perm (Phase R × A) where
   toFun := P.restartPair
   invFun := fun p => flipPair (P.restartPair (flipPair p))
-  left_inv p := by rw [P.restartPair_reversal, flipPair_flipPair]
+  left_inv p := by
+    change flipPair (P.restartPair (flipPair (P.restartPair p))) = p
+    rw [P.restartPair_reversal, flipPair_flipPair]
   right_inv p := by rw [P.restartPair_reversal, flipPair_flipPair]
 
 def restartMove : Phase R → ℤ
@@ -119,7 +136,7 @@ def restartMove : Phase R → ℤ
   cases q with
   | entry q => cases q <;> simp [Phase.flip, restored, restartMove]
   | mark => simp [Phase.flip, restartMove]
-  | back q => simp [Phase.flip, restartMove]
+  | back q => cases q <;> simp [Phase.flip, arrive, restartMove]
 
 /-- The total restarted transition table. -/
 def restart : Table (Phase R) A where
@@ -189,6 +206,117 @@ theorem return_after_mark (c : Config (Phase R) A) (hc : c.state = entry none)
   rw [show 2 * n + 1 = n + (n + 1) by omega, Function.iterate_add_apply,
     Function.iterate_succ_apply' P.restart.step n, P.step_mark _ hn, P.iterate_mirror_iterate,
     P.mirror_start _ hc]
+
+/-- Encode a configuration just before a forward instruction. -/
+def enter (c : Config (Option R) A) : Config (Phase R) A :=
+  ⟨c.tape, entry c.state, c.head⟩
+
+/-- Encode the same configuration on the output side of an instruction. -/
+def exitConfig (c : Config (Option R) A) : Config (Phase R) A :=
+  ⟨c.tape, arrive c.state, c.head⟩
+
+theorem step_enter (c : Config (Option R) A) :
+    P.restart.step (enter c) = exitConfig (P.step c) := by
+  simp [step, enter, exitConfig, restartPair]
+
+theorem exit_eq_enter (c : Config (Option R) A) (h : c.state ≠ none) :
+    exitConfig c = enter c := by
+  rcases c with ⟨t, q, k⟩
+  cases q <;> simp_all [exitConfig, enter, arrive]
+
+/-- Until the first visit to the sink, the restarted machine simulates
+the given table one instruction at a time. This is equality of the entire
+configurations after relabelling, including the work tape and the head. -/
+theorem forward_prefix (c : Config (Option R) A) (n : ℕ) (hn : 0 < n)
+    (h : ∀ j : ℕ, 0 < j → j < n → (P.step^[j] c).state ≠ none) :
+    P.restart.step^[n] (enter c) = exitConfig (P.step^[n] c) := by
+  induction n with
+  | zero => omega
+  | succ n ih =>
+    rw [Function.iterate_succ_apply', Function.iterate_succ_apply' P.step]
+    by_cases hn' : n = 0
+    · subst n
+      exact P.step_enter c
+    · have hpos : 0 < n := by omega
+      rw [ih hpos (fun j hj hlt => h j hj (by omega)),
+        exit_eq_enter _ (h n hpos (by omega)), P.step_enter]
+
+/-- A positive visit to the distinguished output label. -/
+def halts (c : Config (Option R) A) : Prop :=
+  ∃ n : ℕ, 0 < n ∧ (P.step^[n] c).state = none
+
+theorem halts_iff_mark (c : Config (Option R) A) :
+    P.halts c ↔ ∃ n : ℕ, (P.restart.step^[n] (enter c)).state = mark := by
+  classical
+  unfold halts
+  constructor
+  · intro h
+    let n := Nat.find h
+    have hn : 0 < n ∧ (P.step^[n] c).state = none := Nat.find_spec h
+    have before : ∀ j : ℕ, 0 < j → j < n → (P.step^[j] c).state ≠ none := by
+      intro j hj hlt he
+      exact Nat.find_min h hlt ⟨hj, he⟩
+    refine ⟨n, ?_⟩
+    rw [P.forward_prefix c n hn.1 before]
+    exact (arrive_eq_mark _).mpr hn.2
+  · rintro ⟨n, hn⟩
+    by_contra h
+    have before : ∀ j : ℕ, 0 < j → j < n → (P.step^[j] c).state ≠ none :=
+      fun j hj _ he => h ⟨j, hj, he⟩
+    have hpos : 0 < n := by
+      cases n with
+      | zero => simp [enter] at hn
+      | succ n => omega
+    rw [P.forward_prefix c n hpos before] at hn
+    exact h ⟨n, hpos, (arrive_eq_mark _).mp hn⟩
+
+theorem start_not_revisited (c : Config (Option R) A) (hc : c.state = none)
+    (n : ℕ) (hn : 0 < n)
+    (h : ∀ j : ℕ, 0 < j → j < n → (P.step^[j] c).state ≠ none) :
+    P.restart.step^[n] (enter c) ≠ enter c := by
+  rw [P.forward_prefix c n hn h]
+  intro he
+  have hh := congrArg Config.state he
+  change arrive (P.step^[n] c).state = entry c.state at hh
+  rw [hc] at hh
+  exact arrive_ne_start _ hh
+
+/-- The same initial configurations give both reductions. -/
+theorem halts_iff_periodic (c : Config (Option R) A) (hc : c.state = none) :
+    P.halts c ↔ ∃ n : ℕ, 0 < n ∧ P.restart.step^[n] (enter c) = enter c := by
+  constructor
+  · intro h
+    obtain ⟨n, hn⟩ := (P.halts_iff_mark c).mp h
+    exact ⟨2 * n + 1, by omega, P.return_after_mark _ (by simp [enter, hc]) n hn⟩
+  · rintro ⟨n, hn, he⟩
+    by_contra h
+    exact P.start_not_revisited c hc n hn (fun j hj _ e => h ⟨j, hj, e⟩) he
+
+theorem mark_iff_periodic (c : Config (Option R) A) (hc : c.state = none) :
+    (∃ n : ℕ, (P.restart.step^[n] (enter c)).state = mark) ↔
+      ∃ n : ℕ, 0 < n ∧ P.restart.step^[n] (enter c) = enter c :=
+  (P.halts_iff_mark c).symm.trans (P.halts_iff_periodic c hc)
+
+/-- The first sink visit at time n gives the *least* period 2n+1. -/
+theorem least_return (c : Config (Option R) A) (hc : c.state = none)
+    (n : ℕ) (hn : 0 < n) (hit : (P.step^[n] c).state = none)
+    (before : ∀ j : ℕ, 0 < j → j < n → (P.step^[j] c).state ≠ none) :
+    P.restart.step^[2 * n + 1] (enter c) = enter c ∧
+      ∀ k : ℕ, 0 < k → k < 2 * n + 1 → P.restart.step^[k] (enter c) ≠ enter c := by
+  have hm : (P.restart.step^[n] (enter c)).state = mark := by
+    rw [P.forward_prefix c n hn before]
+    exact (arrive_eq_mark _).mpr hit
+  have ret := P.return_after_mark (enter c) (by simp [enter, hc]) n hm
+  refine ⟨ret, ?_⟩
+  intro k hk hlt he
+  have short : ∀ j : ℕ, 0 < j → j ≤ n → P.restart.step^[j] (enter c) ≠ enter c :=
+    fun j hj hj' => P.start_not_revisited c hc j hj (fun i hi hi' => before i hi (by omega))
+  by_cases hkn : k ≤ n
+  · exact short k hk hkn he
+  · let j := 2 * n + 1 - k
+    have sum : 2 * n + 1 = j + k := by unfold j; omega
+    rw [sum, Function.iterate_add_apply, he] at ret
+    exact short j (by omega) (by omega) ret
 
 end Table
 end Billiards.Restart
