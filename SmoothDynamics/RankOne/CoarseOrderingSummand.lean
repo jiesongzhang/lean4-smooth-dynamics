@@ -71,7 +71,7 @@ theorem Summand.pack (S : Summand p Z k)
       outer := fun _ ↦ hB.contDiffAt
       d := periodicPts (α S.a)
       dense := hd
-      maps := (Commute.refl (α S.a : M → M)).mapsTo_periodicPts
+      maps := (show Semiconj (α S.a) (α S.a) (α S.a) from fun _ ↦ rfl).mapsTo_periodicPts
       cycles := fun _ hx ↦ hx }
   let R : UnorderedData D k :=
     { α := α

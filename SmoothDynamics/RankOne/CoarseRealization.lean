@@ -117,11 +117,13 @@ theorem summand (ha : IsAnosov I (R.α a))
     Subtype.val_injective (fun _ _ ↦ rfl) Q
   refine summand_of_acts R.α R.act ha he hi P hp K C hs ?_
   intro b x z
-  rw [hK, hK, ← R.act, ← R.act]
+  rw [hK, hK]
+  change b +ᵥ q x z = q (b +ᵥ x) (C (ofAdd b) z)
+  rw [← R.act, ← R.act]
   have hh : (C (ofAdd b) z : U) = R.A (ofAdd b) z := hc (ofAdd b) z
   unfold q
   rw [hh, R.linear b z]
-  exact marked_orbit_action Λ R.m (R.ρ b) (R.marked b) _ _
+  exact marked_orbit_action (F := R.α b) Λ R.m (R.ρ b) (R.marked b) _ _
 
 end Realization
 

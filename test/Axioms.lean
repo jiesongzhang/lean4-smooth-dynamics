@@ -80,6 +80,7 @@ run_cmd do
       `SmoothDynamics.RankOne.CoarseDelete,
       `SmoothDynamics.RankOne.CoarseDirection,
       `SmoothDynamics.RankOne.CoarseDisk,
+      `SmoothDynamics.RankOne.CoarseDiskTest,
       `SmoothDynamics.RankOne.CoarseDisplacement,
       `SmoothDynamics.RankOne.CoarseElements,
       `SmoothDynamics.RankOne.CoarseEndpoint,

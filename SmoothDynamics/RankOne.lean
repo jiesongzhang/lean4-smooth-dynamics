@@ -49,6 +49,7 @@ public import SmoothDynamics.RankOne.CoarseDecay
 public import SmoothDynamics.RankOne.CoarseDelete
 public import SmoothDynamics.RankOne.CoarseDirection
 public import SmoothDynamics.RankOne.CoarseDisk
+public import SmoothDynamics.RankOne.CoarseDiskTest
 public import SmoothDynamics.RankOne.CoarseDisplacement
 public import SmoothDynamics.RankOne.CoarseElements
 public import SmoothDynamics.RankOne.CoarseEndpoint

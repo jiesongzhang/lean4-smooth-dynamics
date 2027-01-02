@@ -50,6 +50,7 @@ Each module below can be imported separately as `SmoothDynamics.RankOne.<Module>
 | [CoarseDelete](SmoothDynamics/RankOne/CoarseDelete.lean) | Delete one endpoint and split the parent tangent |
 | [CoarseDirection](SmoothDynamics/RankOne/CoarseDirection.lean) | One full direction and its signed model estimates |
 | [CoarseDisk](SmoothDynamics/RankOne/CoarseDisk.lean) | Choosing a common disk and changing its scale |
+| [CoarseDiskTest](SmoothDynamics/RankOne/CoarseDiskTest.lean) | One ambient test for local stable disks |
 | [CoarseDisplacement](SmoothDynamics/RankOne/CoarseDisplacement.lean) | Small displacements of a marked action |
 | [CoarseElements](SmoothDynamics/RankOne/CoarseElements.lean) | The original, test and wall elements on a full summand |
 | [CoarseEndpoint](SmoothDynamics/RankOne/CoarseEndpoint.lean) | Smoothing the next endpoint on a previously constructed plaque |
