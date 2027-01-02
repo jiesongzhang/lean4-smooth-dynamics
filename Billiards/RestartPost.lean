@@ -95,7 +95,8 @@ theorem work_finite (l : List Γ) (q : Q) (k : ℤ) :
   change (Tape.mk₁ l).nth i = default
   cases i with
   | ofNat n =>
-    have h : l.length ≤ n := by omega
+    change l.length < n at hi
+    have h : l.length ≤ n := hi.le
     change (Tape.mk' (ListBlank.mk []) (ListBlank.mk l)).nth (n : ℤ) = default
     rw [Tape.mk'_nth_nat, ListBlank.nth_mk, List.getI_eq_getElem?_getD,
       List.getElem?_eq_none h]
@@ -129,6 +130,7 @@ def offset : TM0.Stmt Γ → ℤ
   | .move .right => 1
   | .write _ => 0
 
+omit [Inhabited Γ] in
 theorem offset_bound (s : TM0.Stmt Γ) : |offset s| ≤ 1 := by
   cases s with
   | write _ => simp [offset]
@@ -179,7 +181,7 @@ theorem edit_nth (t : Tape Γ) (w : ℤ → Γ) (k : ℤ)
       simp only [symbol, edit, offset, write_same, Tape.move_right_nth]
       rw [hw, show j - (k + 1) + 1 = j - k by omega]
 
-theorem aligned_respects (ss : M.Supports (↑S : Set Λ)) :
+theorem aligned_respects (ss : TM0.Supports M (↑S : Set Λ)) :
     StateTransition.Respects (TM0.step M) (pause (absolute M (S := S) ss.1)) aligned := by
   rintro ⟨q, t⟩ ⟨w, r, k⟩ h
   have hr : label r = q := h.1
@@ -201,14 +203,13 @@ theorem aligned_respects (ss : M.Supports (↑S : Set Λ)) :
     have hp : pause (absolute M (S := S) ss.1) ⟨w, r, k⟩ = some y := by
       unfold pause
       rw [heq]
-      rfl
     have hx : TM0.step M ⟨q, t⟩ = some ⟨q', edit t s⟩ := by
       cases s <;> simp [TM0.step, e, edit]
     rw [hx]
     exact ⟨y, hy, Relation.TransGen.single hp⟩
 
 /-- Exact halting equivalence, uniform in the finite input word. -/
-theorem absolute_halts (ss : M.Supports (↑S : Set Λ)) (l : List Γ) :
+theorem absolute_halts (ss : TM0.Supports M (↑S : Set Λ)) (l : List Γ) :
     (TM0.eval M l).Dom ↔ ∃ n : ℕ, 0 < n ∧
       ((absolute M (S := S) ss.1).step^[n] ⟨work l, none, 0⟩).state = none :=
   (StateTransition.tr_eval_dom (aligned_respects M ss)

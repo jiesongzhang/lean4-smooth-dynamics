@@ -23,8 +23,8 @@ theorem extend_pairs {X Y : Type} [Finite Y] (src dst : X → Y)
     (hs : Function.Injective src) (hd : Function.Injective dst) :
     ∃ e : Equiv.Perm Y, ∀ i, e (src i) = dst i := by
   classical
-  letI : Finite X := Finite.of_injective src hs
-  letI := Fintype.ofFinite X
+  let _ : Finite X := Finite.of_injective src hs
+  let _ := Fintype.ofFinite X
   have aux : ∀ s : Finset X, ∃ e : Equiv.Perm Y, ∀ i ∈ s, e (src i) = dst i := by
     intro s
     induction s using Finset.induction_on with

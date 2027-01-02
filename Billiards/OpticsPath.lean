@@ -69,7 +69,7 @@ theorem prev_shape (hd : d%2 = 1) {i : ℤ} (hi : i ≠ 0) :
   · subst i
     rw [finish_site _ _ hd, e.alt_odd hd]
     exact ⟨rfl,rfl⟩
-  · rw [segment, if_neg hi, if_neg hj]
+  · rw [segment, ite_eq_right hi, ite_eq_right hj]
     exact ⟨rfl,rfl⟩
 
 theorem next_shape {i : ℤ} (hi : i ≠ (d:ℤ)) :
@@ -78,7 +78,7 @@ theorem next_shape {i : ℤ} (hi : i ≠ (d:ℤ)) :
   · subst i
     rw [start_site, Axis.alt_zero]
     exact ⟨rfl,rfl⟩
-  · rw [segment, if_neg hj, if_neg hi]
+  · rw [segment, ite_eq_right hj, ite_eq_right hi]
     exact ⟨rfl,rfl⟩
 
 theorem prev_link (hd : d%2 = 1) (ρ : ℝ) (x : ℤ → E) (i : ℤ) :
@@ -89,7 +89,7 @@ theorem prev_link (hd : d%2 = 1) (ρ : ℝ) (x : ℤ → E) (i : ℤ) :
     simp [leftLink, start_site, Axis.impact, start, chord, pick]
     abel
   · obtain ⟨hb, hc⟩ := A.prev_shape B hd hi
-    rw [leftLink, hb, hc, if_neg hi]
+    rw [leftLink, hb, hc, ite_eq_right hi]
     simp only [Axis.impact, e.alt_prev i]
     exact (e.alt i).link _ _ _
 
@@ -98,11 +98,11 @@ theorem next_link (hd : d%2 = 1) (ρ : ℝ) (x : ℤ → E) (i : ℤ) :
       (if i = (d:ℤ) then B.pt else e.impact ρ x (i+1)) := by
   by_cases hi : i = (d:ℤ)
   · subst i
-    rw [rightLink, A.finish_site B hd, if_pos rfl]
+    rw [rightLink, A.finish_site B hd, ite_eq_left rfl]
     simp [Axis.impact, e.alt_odd hd, finish, chord, pick]
     abel
   · obtain ⟨hb, hc⟩ := A.next_shape B hi
-    rw [rightLink, hb, hc, if_neg hi]
+    rw [rightLink, hb, hc, ite_eq_right hi]
     simp only [Axis.impact, e.alt_next i]
     exact (e.alt i).link _ _ _
 
@@ -153,7 +153,7 @@ theorem first_velocity (hr : |ρ| ≤ (1:ℝ)/1024)
   have h : e.impact ρ x 0 - A.pt = chord ρ (e.vec - A.pt) (x 0) 0 := by
     simp [Axis.impact, chord]
     abel
-  have hz : ‖(0:E) - 0‖ ≤ tail d := by simp [tail]; positivity
+  have hz : ‖(0:E) - 0‖ ≤ tail d := by simp [tail]
   rw [h, uLimit]
   exact chord_dir_dist hr A.length (hx.bound _) (by simp)
     (A.left_decay B hr hx (normals_solve A.leftHalf hr)) hz
@@ -164,7 +164,7 @@ theorem last_velocity (hd : d%2 = 1) (hr : |ρ| ≤ (1:ℝ)/1024)
   have h : e.impact ρ x d - B.pt = chord ρ (e.opp.vec - B.pt) (x d) 0 := by
     simp [Axis.impact, e.alt_odd hd, chord]
     abel
-  have hz : ‖(0:E) - 0‖ ≤ tail d := by simp [tail]; positivity
+  have hz : ‖(0:E) - 0‖ ≤ tail d := by simp [tail]
   rw [dir_flip, h, wLimit, neg_sub_neg, norm_sub_rev]
   exact chord_dir_dist hr B.length (hx.bound _) (by simp)
     (A.right_decay B hr hd hx (normals_solve B.rightHalf hr)) hz

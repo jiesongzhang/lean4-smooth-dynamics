@@ -92,13 +92,13 @@ theorem segment_close (d : ℕ) (i : ℤ) :
     CloseSites (A.error A' B B') (A.segment B d i) (A'.segment B' d i) := by
   unfold segment
   by_cases hi : i = 0
-  · rw [if_pos hi, if_pos hi]
+  · rw [ite_eq_left hi, ite_eq_left hi]
     exact A.start_close A' (le_add_of_nonneg_right (norm_nonneg _))
-  · rw [if_neg hi, if_neg hi]
+  · rw [ite_eq_right hi, ite_eq_right hi]
     by_cases hj : i = (d:ℤ)
-    · rw [if_pos hj, if_pos hj]
+    · rw [ite_eq_left hj, ite_eq_left hj]
       exact B.finish_close B' (le_add_of_nonneg_left (norm_nonneg _))
-    · rw [if_neg hj, if_neg hj]
+    · rw [ite_eq_right hj, ite_eq_right hj]
       exact CloseSites.refl (A.error_ge A' B B') _
 
 variable {d : ℕ}

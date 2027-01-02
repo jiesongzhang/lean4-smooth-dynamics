@@ -50,7 +50,7 @@ theorem complete_front (T : Table Q A) (B : Config Q A → List X)
   induction l with
   | zero => simp [complete]
   | succ l ih =>
-    rw [complete, ih, complete T B (T.step c) (l+1), Function.iterate_succ_apply,
+    rw [complete, ih, complete, Function.iterate_succ_apply,
       List.append_assoc]
 
 /-- The section here is the first collision of a computational step.
@@ -89,7 +89,7 @@ theorem entry_mem (c : Config Q A) : D.entry c ∈ D.coded :=
 
 theorem invariant : Set.MapsTo F D.coded D.coded := by
   rintro x ⟨c, i, hi, rfl⟩
-  rw [← Function.iterate_succ_apply']
+  rw [← Function.iterate_succ_apply' F]
   by_cases h : i + 1 = D.duration c
   · rw [h, D.next]
     exact D.entry_mem _

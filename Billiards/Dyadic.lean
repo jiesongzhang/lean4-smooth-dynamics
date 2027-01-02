@@ -40,7 +40,6 @@ theorem nonneg (x : Binary) : 0 ≤ x.val := by
 @[simp] theorem val_add (x y : Binary) : (x.add y).val = x.val + y.val := by
   simp only [val,add,Nat.cast_add,Nat.cast_mul,Nat.cast_pow,Nat.cast_ofNat,pow_add]
   field_simp
-  <;> ring
 
 @[simp] theorem val_mul (x y : Binary) : (x.mul y).val = x.val * y.val := by
   simp only [val,mul,Nat.cast_mul,pow_add,mul_inv]
@@ -78,7 +77,10 @@ theorem tape_finite (blank : A) (hblank : (D.digit blank).val = 0)
     D.tape t = D.left t (2*L+1) := by
   have hz : D.tail t (2*L+1) = 0 := by
     unfold Alphabet.tail Real.ofDigits
-    refine tsum_eq_zero fun i ↦ ?_
+    calc
+      _ = ∑' _i : ℕ, (0 : ℝ) := ?_
+      _ = 0 := tsum_zero
+    refine tsum_congr fun i ↦ ?_
     have hi := idx_le (cell (i + (2*L+1)))
     rw [idx_cell] at hi
     have he := hs (cell (i + (2*L+1))) (by omega)
@@ -92,7 +94,7 @@ theorem inputCode_correct (r : Binary) {a : ℕ} (ha : D.base = 2^a)
   have hslt : (Binary.mk 1 (2 * (idx c.head+1))).val =
       (1/4:ℝ) ^ (idx c.head + 1) := by
     simp only [Binary.val,pow_mul]
-    norm_num [inv_pow]
+    norm_num [inv_pow,one_div]
   simp only [inputCode, Binary.val_add, Binary.val_mul, Binary.val_nat, hslt,
     prefixCode_correct D _ ha, height, Beam.point, slot, tape_finite D blank hblank _ L hs]
   push_cast

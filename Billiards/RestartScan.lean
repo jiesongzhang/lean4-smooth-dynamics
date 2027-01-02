@@ -64,7 +64,7 @@ theorem Good.next {h : Hist Q A} {m : ℤ} (g : Good h m) (p : Record Q A) :
   · simp [bumped]
   · intro i hi
     by_cases he : i = m
-    · exact ⟨some p, by simp [bumped, saved, hi, he]⟩
+    · exact ⟨some p, by simp [bumped, saved, he]⟩
     · obtain ⟨z, hz⟩ := g.other i he
       exact ⟨z, by simp [bumped, saved, hi, he, hz]⟩
   · intro i hi

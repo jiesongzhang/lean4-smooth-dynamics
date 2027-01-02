@@ -34,12 +34,7 @@ theorem mul {f g : ℕ → ℕ} (hf : Growth f) (hg : Growth g) :
 
 theorem cube : Growth (fun m => m ^ 3 + 1) := by
   refine ⟨2 ^ 3, by decide, fun m _ => ?_⟩
-  have h : m + 1 ≤ 2 ^ m := by
-    induction m with
-    | zero => decide
-    | succ k ih =>
-      rw [pow_succ]
-      omega
+  have h : m + 1 ≤ 2 ^ m := Nat.lt_two_pow_self
   calc
     _ ≤ (m + 1) ^ 3 := by nlinarith
     _ ≤ (2 ^ m) ^ 3 := Nat.pow_le_pow_left h 3
@@ -53,7 +48,8 @@ theorem head : Growth (fun m => 2 * m ^ 3 + 1) := by
 theorem window (a : ℕ) : Growth (fun m => a ^ (2 * (4 * m) + 1)) := by
   obtain ⟨B, hB, h⟩ := const a
   refine ⟨(a ^ 8 + 1) * B, Nat.mul_pos (by omega) hB, fun m hm => ?_⟩
-  rw [pow_succ, ← Nat.mul_assoc, pow_mul, mul_pow]
+  change a ^ (2 * (4 * m) + 1) ≤ ((a ^ 8 + 1) * B) ^ m
+  rw [show 2 * (4 * m) = 8 * m by ring, pow_succ a (8*m), pow_mul a 8 m, mul_pow]
   exact Nat.mul_le_mul (Nat.pow_le_pow_left (Nat.le_succ _) m) (h m hm)
 
 theorem piece (P r : ℕ) :

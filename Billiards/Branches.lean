@@ -36,14 +36,16 @@ def reprAt (blank : A) (a : Address Q A) : Config Q A :=
   rcases a with ⟨k,q,w⟩
   have h : (fun i : Fin (idx k+1) ↦ (reprAt blank ⟨k,q,w⟩).tape (cell i.val)) = w := by
     funext i
-    simp [reprAt,idx_cell,i.isLt]
+    simp [reprAt]
+    omega
   exact congrArg (fun f ↦ (⟨k,q,f⟩ : Address Q A)) h
 
 theorem agree_reprAt (blank : A) (c : Config Q A) :
     Agree c (reprAt blank (address c)) (idx c.head+1) := by
   refine ⟨rfl,rfl,?_⟩
   intro i hi
-  simp [address,reprAt,hi]
+  simp [address,reprAt]
+  omega
 
 theorem Agree.address_eq {c d : Config Q A} (h : Agree c d (idx c.head+1)) :
     address c = address d := by

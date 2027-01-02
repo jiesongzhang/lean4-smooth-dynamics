@@ -45,7 +45,7 @@ theorem HasRecords.on_closure (H : HasRecords T S ε n b)
   have approx : ∀ x : closure S, ∃ y : S, ∀ i < n,
       dist (T^[i] y.val) (T^[i] x.val) < ε := by
     intro x
-    haveI : (𝓝[S] x.val).NeBot := mem_closure_iff_nhdsWithin_neBot.mp x.property
+    have : (𝓝[S] x.val).NeBot := mem_closure_iff_nhdsWithin_neBot.mp x.property
     have nearby : ∀ᶠ y in 𝓝[S] x.val,
         ∀ j : Fin n, dist (T^[j.val] y) (T^[j.val] x.val) < ε := by
       apply Filter.eventually_all.mpr
