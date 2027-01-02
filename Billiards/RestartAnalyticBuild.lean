@@ -2,7 +2,6 @@ module
 
 public import Billiards.RestartAnalyticHits
 public import Billiards.RestartAnalyticDefining
-public import Billiards.RestartAnalyticBoundary
 
 /-!
 # The full parallel family is constructed from the oval

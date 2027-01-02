@@ -16,7 +16,7 @@ the actual trajectory, using uniqueness of successive impacts.
 noncomputable section
 namespace Billiards.AnalyticObstruction
 
-open Entropy Flow
+open Entropy Billiards.Flow
 open scoped InnerProductSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]

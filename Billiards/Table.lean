@@ -25,7 +25,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [ProperSpa
 def Prepared.sides (p : Prepared hδ A B) (f : Frame E) (hs : |ρ| ≤ 1/1024) :
     SideCurves f δ :=
   SideCurves.ofGraphs f hδ hs (arc_regular p.left)
-    (by simpa only [neg_neg] using (arc_regular p.right).neg) p.nearL p.nearR
+    (by simpa only [Pi.neg_apply,neg_neg] using (arc_regular p.right).neg) p.nearL p.nearR
 
 theorem Prepared.installed (p : Prepared hδ A B) (plane : Full f)
     (hr : 0 < ρ) (hs : |ρ| ≤ 1/1024) (ht : δ ≤ 1/64) :
@@ -37,6 +37,7 @@ theorem Prepared.installed (p : Prepared hδ A B) (plane : Full f)
 
 variable {ι : Type} {W : Matching ι} {M : ℕ} {F G : ι → ℂ → ℂ}
 
+omit [ProperSpace E] in
 theorem Prepared.routing (h : Prepared hδ (A+U) (B+V)) (hs : |ρ| ≤ 1/1024)
     (paths : ∀ i, ∃ v : Window,
       v.a = ((W.src i).left,(W.dst i).left) ∧ v.b = ((W.src i).width,(W.dst i).width) ∧

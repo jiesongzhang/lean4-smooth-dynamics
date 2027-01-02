@@ -1,6 +1,7 @@
 module
 
 public import Billiards.Body
+public import Billiards.Brackets
 public import Billiards.Branches
 public import Billiards.CapWall
 public import Billiards.Clamp
@@ -21,6 +22,7 @@ public import Billiards.DiskPatches
 public import Billiards.Dyadic
 public import Billiards.Effective
 public import Billiards.EffectiveGluing
+public import Billiards.EffectiveRadial
 public import Billiards.EffectiveWeights
 public import Billiards.Embedding
 public import Billiards.Encoding
@@ -32,6 +34,7 @@ public import Billiards.EntropyBudget
 public import Billiards.EntropyChart
 public import Billiards.EntropyChord
 public import Billiards.EntropyCircular
+public import Billiards.EntropyConclusion
 public import Billiards.EntropyCount
 public import Billiards.EntropyCylinder
 public import Billiards.EntropyDiscrete
@@ -52,6 +55,7 @@ public import Billiards.EntropyMatching
 public import Billiards.EntropyMirrors
 public import Billiards.EntropyMotion
 public import Billiards.EntropyOmega
+public import Billiards.EntropyOneTable
 public import Billiards.EntropyOptics
 public import Billiards.EntropyOrbit
 public import Billiards.EntropyOval
@@ -94,6 +98,7 @@ public import Billiards.Joined
 public import Billiards.Leibniz
 public import Billiards.Level
 public import Billiards.LineCurvature
+public import Billiards.Main
 public import Billiards.Modulus
 public import Billiards.Optics
 public import Billiards.OpticsBeam
@@ -130,15 +135,19 @@ public import Billiards.OpticsGevreyDensity
 public import Billiards.OpticsGevreyElementary
 public import Billiards.OpticsGevreyField
 public import Billiards.OpticsGevreyFlat
+public import Billiards.OpticsGevreyFormula
 public import Billiards.OpticsGevreyInsertion
 public import Billiards.OpticsGevreyJets
 public import Billiards.OpticsGevreyKernel
+public import Billiards.OpticsGevreyLinked
 public import Billiards.OpticsGevreyMaximum
+public import Billiards.OpticsGevreyOval
 public import Billiards.OpticsGevreyPatch
 public import Billiards.OpticsGevreyPower
 public import Billiards.OpticsGevreyRouting
 public import Billiards.OpticsGevreyStrip
 public import Billiards.OpticsGevreySum
+public import Billiards.OpticsGevreyTable
 public import Billiards.OpticsGevreyTransition
 public import Billiards.OpticsGevreyWall
 public import Billiards.OpticsGevreyWeight
@@ -168,10 +177,14 @@ public import Billiards.Packing
 public import Billiards.Paired
 public import Billiards.Parameters
 public import Billiards.Parametrization
+public import Billiards.PatchEvaluation
+public import Billiards.PeriodicWeights
 public import Billiards.Perturbation
 public import Billiards.PhysicalTable
 public import Billiards.Precision
+public import Billiards.Quantitative
 public import Billiards.Radial
+public import Billiards.RayTest
 public import Billiards.RealNames
 public import Billiards.Realization
 public import Billiards.Restart
@@ -187,6 +200,8 @@ public import Billiards.RestartAnalyticFrame
 public import Billiards.RestartAnalyticGrazing
 public import Billiards.RestartAnalyticHits
 public import Billiards.RestartAnalyticImplicit
+public import Billiards.RestartAnalyticLevel
+public import Billiards.RestartAnalyticMotion
 public import Billiards.RestartAnalyticNormals
 public import Billiards.RestartAnalyticPhysical
 public import Billiards.RestartAnalyticRay
@@ -233,6 +248,8 @@ public import Billiards.RestartWords
 public import Billiards.Restriction
 public import Billiards.Roots
 public import Billiards.Rounding
+public import Billiards.RuleData
+public import Billiards.Search
 public import Billiards.Serialization
 public import Billiards.Signed
 public import Billiards.Simulation

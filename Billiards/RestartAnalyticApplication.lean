@@ -43,7 +43,7 @@ theorem not_analytic (full : Full f) (i : I) : ¬ AnalyticBoundary O := by
   obtain ⟨t, ⟨ht, hu⟩, hv⟩ := ((he'.and hs).and eventually_mem_nhdsWithin).exists
   have ht' : 0 < t := hv
   have eq := ht (F.window_return i t ⟨ht'.le,hu.le⟩)
-  have height := congrArg (fun q => Y f q.1) eq
+  have height := congrArg (fun q : E × E => Y f q.1) eq
   simp only [g, aim, Y_coord] at height
   exact ht'.ne ((W.src i).point_injective height).symm
 

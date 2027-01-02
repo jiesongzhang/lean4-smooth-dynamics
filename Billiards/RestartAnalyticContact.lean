@@ -55,7 +55,8 @@ theorem grazing_exists : Nonempty (family reg hv L.a L.b).Grazing := by
   obtain ⟨w, hw, hw'⟩ := L.approximate hp
   choose x t he using fun k => L.decompose ht (w k)
   refine ⟨⟨p, hp, tangent, x, fun k => ?_, ?_⟩⟩
-  · exact ⟨t k, by rw [← he]; exact hw k⟩
+  · change Secant O (L.a + x k • L.b) v
+    exact ⟨t k, by rw [← he k]; exact hw k⟩
   · have h : Tendsto (fun k => ⟪w k,O.normal p⟫_ℝ) atTop (𝓝 ⟪p,O.normal p⟫_ℝ) :=
       hw'.inner tendsto_const_nhds
     refine h.congr' (Eventually.of_forall fun k => ?_)

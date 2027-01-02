@@ -45,14 +45,16 @@ namespace PhysicalTable
 variable {P : Parameters A Q blank δ} {T : Table Q A} (D : PhysicalTable P T)
 
 def returns : BeamReturn (P.beams T) (Set.Ioo (-δ) δ) (physical D.O) := by
-  rw [← D.data]
+  rw [show P.beams T = D.chain.beams from congrArg (fun a : Parameters A Q blank δ ↦ a.beams T) D.data.symm]
   exact D.chain.beamReturn D.installed D.installed.height_bound D.routing
 
 theorem flight (c : Config Q A) (t : ℝ) (ht : 0 ≤ t) :
     let y := height P.alphabet P.label P.scale c
     let z := Flow.embed standardFrame (physical D.O t (launch y))
     Flow.At D.O (Flow.aim standardFrame y) t z ∧ z.1 ∈ D.O.body ∧ ‖z.2‖ = 1 := by
-  rw [← D.data]
+  have he : height P.alphabet P.label P.scale c = D.chain.heightAt c :=
+    congrArg (fun a : Parameters A Q blank δ ↦ height a.alphabet a.label a.scale c) D.data.symm
+  rw [he]
   exact D.chain.coded_history D.installed D.installed.height_bound D.routing c t ht
 
 theorem first (c : Config Q A) :

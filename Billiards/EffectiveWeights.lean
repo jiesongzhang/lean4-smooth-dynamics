@@ -34,7 +34,7 @@ theorem factorial_binary (j : ℕ) : j.factorial ≤ 2^(j*j) := by
 theorem weight_binary {C : ℝ} (hc : 0 ≤ C) {u : ℕ} (hu : C ≤ 2^u) (j : ℕ) :
     weight C 2 j ≤ 2^(exponent u j) := by
   have hf : (j.factorial : ℝ) ≤ 2^(j*j) := by exact_mod_cast factorial_binary j
-  rw [weight,Real.rpow_two,exponent,pow_add,pow_mul,pow_mul _ (j*j)]
+  rw [weight,Real.rpow_two,exponent,pow_add (2:ℝ),pow_mul (2:ℝ) u,pow_mul (2:ℝ) (j*j)]
   exact mul_le_mul (pow_le_pow_left₀ hc hu _) (pow_le_pow_left₀ (by positivity) hf _)
     (by positivity) (by positivity)
 

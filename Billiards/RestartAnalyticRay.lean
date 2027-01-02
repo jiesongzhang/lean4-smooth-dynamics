@@ -22,6 +22,14 @@ open scoped InnerProductSpace Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
+/-- Analytic defining functions with normalized differential and local normal charts. -/
+def Regular (O : Oval E) : Prop :=
+  ∀ q ∈ frontier O.body, ∃ (G : E → ℝ) (N : E → E),
+    AnalyticAt ℝ G q ∧ AnalyticAt ℝ N q ∧
+    HasFDerivAt G (innerSL ℝ (O.normal q)) q ∧
+    ∀ᶠ p in 𝓝 q, (G p = 0 ↔ p ∈ frontier O.body) ∧
+      (p ∈ frontier O.body → N p = O.normal p) ∧ (G p < 0 → p ∈ interior O.body)
+
 structure Rays (O : Oval E) (v : E) where
   J : Set ℝ
   domain : IsOpen J

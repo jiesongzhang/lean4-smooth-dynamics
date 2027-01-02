@@ -1,7 +1,7 @@
 module
 
 public import Billiards.RestartAnalyticDefining
-public import Billiards.RestartAnalyticBoundary
+public import Billiards.RestartAnalyticImplicit
 
 /-!
 # Analytic outward normals from regular analytic level sets
@@ -27,9 +27,11 @@ theorem sqrt_analytic {x : ℝ} (hx : 0 < x) : AnalyticAt ℝ Real.sqrt x := by
   have he : F (x,t) = 0 := sub_eq_zero.mpr (Real.sq_sqrt hx.le)
   have hd : deriv (fun u => F (x,u)) t ≠ 0 := by
     change deriv (fun u : ℝ => u^2 - x) t ≠ 0
-    rw [(((hasDerivAt_id' t).pow 2).sub_const x).deriv]
-    norm_num
-    exact ht.ne'
+    have d : HasDerivAt (fun u : ℝ => u^2 - x) (2*t) t := by
+      simpa [pow_two,two_mul] using
+        (((hasDerivAt_id' t).mul (hasDerivAt_id' t)).sub_const x)
+    rw [d.deriv]
+    exact (mul_pos (by norm_num) ht).ne'
   obtain ⟨r,hr,h₀,h⟩ := implicit_root hh he hd
   apply hr.congr
   have hp : 0 < r x := h₀.symm ▸ ht
@@ -59,7 +61,7 @@ theorem analytic_outward (hg : AnalyticAt ℝ G p) (hne : vector G p ≠ 0) :
     rw [real_inner_self_eq_norm_sq]
     exact sq_pos_of_ne_zero (norm_ne_zero_iff.mpr hne)
   have hc : AnalyticAt ℝ (fun q => ‖vector G q‖) p := by
-    apply ((sqrt_analytic hp).comp hb).congr
+    apply ((sqrt_analytic hp).comp (f := fun q => ⟪vector G q,vector G q⟫_ℝ) hb).congr
     exact Eventually.of_forall fun q => by
       simp [Function.comp_apply, real_inner_self_eq_norm_sq]
   exact (hc.inv (norm_ne_zero_iff.mpr hne)).smul ha
@@ -89,7 +91,7 @@ theorem AnalyticBoundary.regular (h : AnalyticBoundary O) : Regular O := by
   have hd := hg.differentiableAt.hasFDerivAt
   obtain ⟨c, hc, hc'⟩ := conormal hq (hb.mpr hq) hd localSign he
   have len := (unit_vector hc' hc (O.unit _ hq)).1
-  have hn : vector G q ≠ 0 := norm_ne_zero_iff.mp (len.trans_ne hc.ne')
+  have hn : vector G q ≠ 0 := norm_pos_iff.mp (by rw [len]; exact hc)
   refine ⟨fun p => c⁻¹ * G p, outward G, analyticAt_const.mul hg, analytic_outward hg hn,
     ?_, ?_⟩
   · have hd' := hd.const_mul c⁻¹
@@ -97,7 +99,7 @@ theorem AnalyticBoundary.regular (h : AnalyticBoundary O) : Regular O := by
     exact hd'
   · filter_upwards [law, eventually_eventually_nhds.mpr localSign] with p hp hi
     obtain ⟨ha, hne, hb, hs⟩ := hp
-    refine ⟨by simp [hc.ne', hb], fun hwall => ?_, fun hneg => hs.mpr ?_⟩
+    refine ⟨by simp [hc.ne', hb], fun hwall => ?_, fun hneg => hs.mp ?_⟩
     · obtain ⟨d, hpos, ed⟩ := conormal hwall (hb.mpr hwall)
         ha.differentiableAt.hasFDerivAt hi hne
       exact (unit_vector ed hpos (O.unit _ hwall)).2

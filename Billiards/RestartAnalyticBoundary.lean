@@ -25,13 +25,6 @@ open scoped InnerProductSpace Topology
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {O : Oval E} {v : E}
 
-def Regular (O : Oval E) : Prop :=
-  ∀ q ∈ frontier O.body, ∃ (G : E → ℝ) (N : E → E),
-    AnalyticAt ℝ G q ∧ AnalyticAt ℝ N q ∧
-    HasFDerivAt G (innerSL ℝ (O.normal q)) q ∧
-    ∀ᶠ p in 𝓝 q, (G p = 0 ↔ p ∈ frontier O.body) ∧
-      (p ∈ frontier O.body → N p = O.normal p) ∧ (G p < 0 → p ∈ interior O.body)
-
 theorem unique_outgoing_end {p u : E} {s t : ℝ}
     (a : p + s • u ∈ frontier O.body) (b : p + t • u ∈ frontier O.body)
     (ha : 0 < ⟪u,O.normal (p+s • u)⟫_ℝ) (hb : 0 < ⟪u,O.normal (p+t • u)⟫_ℝ) :

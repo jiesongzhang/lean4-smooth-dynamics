@@ -15,7 +15,7 @@ whenever it lies inside the oval. Its launch direction is transverse.
 noncomputable section
 namespace Billiards.AnalyticObstruction
 
-open Entropy Optics Flow
+open Entropy Optics Billiards.Flow
 open scoped InnerProductSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]

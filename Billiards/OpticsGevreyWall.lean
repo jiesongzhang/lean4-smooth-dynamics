@@ -89,7 +89,7 @@ theorem lower (x : ℝ) : -11/10 - 3/4 * |x| ≤ extendGraph J g x := by
       exact mul_le_mul_of_nonneg_right (hm' hu.1) h₁
     · rw [max_eq_left h₁] at hu
       exact mul_le_mul_of_nonpos_right (hm' hu.2) h₁
-  have hb := mul_le_mul_of_nonneg_right ((velocity_bound h) (x := 0) (by norm_num)) (abs_nonneg x)
+  have hb := mul_le_mul_of_nonneg_right (velocity_bound h (x := 0) (by norm_num)) (abs_nonneg x)
   rw [← abs_mul] at hb
   linarith [(abs_le.mp h.center).1,(abs_le.mp hb).1]
 

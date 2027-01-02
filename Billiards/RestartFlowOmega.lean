@@ -1,6 +1,7 @@
 module
 
 public import Billiards.RestartFlowMiddle
+public import Billiards.RestartEscape
 
 /-!
 # A common vertical orbit in every nonperiodic coded omega-limit set

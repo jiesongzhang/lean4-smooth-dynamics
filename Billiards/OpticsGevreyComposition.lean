@@ -76,8 +76,10 @@ theorem composition (hf : ContDiffAt ℝ ∞ f (g x)) (hg : ContDiffAt ℝ ∞ g
   have hbudget := budget_pos hs
   have aux (n : ℕ) (hn : n < N) (k : ℕ) :
       ‖iteratedDeriv (n+1) (iteratedDeriv k f ∘ g) x‖ ≤ A*C^(k+1)*B^n*fac s (k+n) := by
-    induction n using Nat.strong_induction_on generalizing k with
-    | h n ih =>
+    revert hn k
+    induction n using Nat.strong_induction_on with
+    | ind n ih =>
+      intro hn k
       have h₁ (i : ℕ) (hi : i ≤ n) :
           ‖iteratedDeriv i (iteratedDeriv (k+1) f ∘ g) x‖ * budget s ≤
             C^(k+1)*B^i*fac s (k+i) := by

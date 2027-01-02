@@ -1,6 +1,7 @@
 module
 
 public import Billiards.RestartAnalyticContact
+public import Billiards.RestartAnalyticBoundary
 public import Billiards.RestartAnalyticPhysical
 public import Billiards.RestartAnalyticTapes
 

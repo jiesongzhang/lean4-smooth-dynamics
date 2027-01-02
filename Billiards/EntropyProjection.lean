@@ -58,7 +58,7 @@ theorem position_at (x : K) {s : ℝ} (hs : s ∈ Set.Icc 0 (R.roof x.val)) :
   rw [R.observe_at x ⟨hs.1,lt⟩]
 
 theorem position_continuous : Continuous (fun z : R.band => (R.observe z).1) := by
-  letI : CompactSpace R.patch := isCompact_iff_compactSpace.mp R.compact_patch
+  let _ : CompactSpace R.patch := isCompact_iff_compactSpace.mp R.compact_patch
   let x (p : R.patch) : K := ⟨p.val.1,p.property.1⟩
   let q (p : R.patch) := R.flow p.val.2 (R.basePoint (x p))
   have cx : Continuous x := (continuous_fst.comp continuous_subtype_val).subtype_mk _

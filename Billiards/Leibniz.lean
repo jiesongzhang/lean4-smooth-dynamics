@@ -23,7 +23,7 @@ def patchCost (C : ℕ → ℝ) (k : ℕ) : ℝ :=
 
 theorem patchCost_nonneg {C : ℕ → ℝ} (h : ∀ i, 0 ≤ C i) (k : ℕ) : 0 ≤ patchCost C k :=
   Finset.sum_nonneg fun i _ ↦ mul_nonneg
-    (mul_nonneg (Nat.cast_nonneg _) (bump_bound i).choose_spec.1) (h _)
+    (mul_nonneg (Nat.cast_nonneg _) (bump_nonneg i)) (h _)
 
 theorem patch_estimate (I : Beam) (g : ℝ → ℝ) (C : ℕ → ℝ) (m : ℕ)
     (hc : ∀ i, 0 ≤ C i) (hg : ∀ x ∈ I.enlarged, ContDiffAt ℝ ∞ g x)

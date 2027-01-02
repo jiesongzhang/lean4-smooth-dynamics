@@ -46,7 +46,7 @@ theorem density_outside {x : ℝ} (h : x < 0 ∨ 1 < x) (j : ℕ) :
       exact density_zero (.inl (le_of_lt hy))
     · filter_upwards [lt_mem_nhds h] with y hy
       exact density_zero (.inr (le_of_lt hy))
-  simp only [he.iteratedDeriv_eq j,iteratedDeriv_const_zero,Pi.zero_apply]
+  simp only [he.iteratedDeriv_eq j,iteratedDeriv_const_zero]
 
 theorem density_all : AllOrders density := by
   refine ⟨density_smooth,?_⟩

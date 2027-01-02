@@ -19,7 +19,8 @@ def gate (x : ℝ) := transition ((x+J.b)/(J.b-J.a)) * transition ((J.b-x)/(J.b-
 theorem gate_range (x : ℝ) : 0 ≤ gate J x ∧ gate J x ≤ 1 := by
   unfold gate
   exact ⟨mul_nonneg (transition_range _).1 (transition_range _).1,
-    mul_le_one₀ (transition_range _).2 (transition_range _).1 (transition_range _).2⟩
+    (mul_le_of_le_one_left (transition_range _).1 (transition_range _).2).trans
+      (transition_range _).2⟩
 
 theorem gate_one {x : ℝ} (hx : |x| ≤ J.a) : gate J x = 1 := by
   have hh := sub_pos.mpr J.gap

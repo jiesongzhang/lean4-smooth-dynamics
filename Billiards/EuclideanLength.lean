@@ -39,7 +39,8 @@ theorem Names.length (f : Frame E) {a b : X → ℝ} (ha : Names a) (hb : Names 
   intro z n
   let v := f.coord (real (p (z,n))) (real (q (z,n)))
   have hv : ‖v‖^2 = real (d (z,n)) := by
-    simp only [v,d,Frame.coord_square,real_add,real_mul,pow_two]
+    unfold v d
+    rw [Frame.coord_square,real_add,real_mul,real_mul,pow_two,pow_two]
   have h₁ := root_error _ (n+1) (norm_nonneg _) hv
   have h₂ : ‖‖v‖ - ‖f.coord (a z) (b z)‖‖ ≤ step (n+1) :=
     (coord_error f _ _ _ _).trans

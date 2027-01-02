@@ -61,7 +61,7 @@ theorem mask_bound {C s : ℝ}
     norm_mul,norm_pow,Real.norm_eq_abs,abs_of_pos (inv_pos.mpr I.pos),one_mul,mul_comm]
   exact mul_le_mul_of_nonneg_right (h _ _) (pow_nonneg (inv_pos.mpr I.pos).le _)
 
-theorem cost_bound {D s : ℝ} (hD : 0 ≤ D) (hs : 1 ≤ s) (j : ℕ) :
+theorem cost_bound {D s : ℝ} (_hD : 0 ≤ D) (hs : 1 ≤ s) (j : ℕ) :
     Gluing.cost D j ≤ weight (max 2 D) s j := by
   have he : (j.factorial:ℝ) ≤ (j.factorial:ℝ)^s := by
     simpa using (Real.rpow_le_rpow_of_exponent_le (fact_ge j) hs)

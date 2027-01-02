@@ -1,6 +1,7 @@
 module
 
 public import Billiards.RestartAnalyticNormals
+public import Billiards.RestartAnalyticMotion
 public import Billiards.RestartAnalyticReturn
 
 /-!
@@ -29,6 +30,11 @@ include h hV unit trans
 section again has velocity in the given finite set form a discrete set. -/
 theorem discrete : IsDiscrete (launches O L.S V) :=
   analytic_obstruction L h.regular hV unit trans
+
+/-- The same theorem phrased entirely using the time evolution map. -/
+theorem discrete_motion : IsDiscrete (observedLaunches O L.S V) := by
+  rw [observed_eq O L.S unit]
+  exact h.discrete L hV unit trans
 
 /-- A code defined on finite tapes cannot be both injective and
 continuous at the blank tape if every step returns in the finite set. -/

@@ -65,7 +65,6 @@ theorem perpendicular (hv : ‖v‖ = 1) (ht : L.S.transverse v) :
   · intro h
     have eq := sub_eq_zero.mp h
     have h' := congrArg (fun z => ⟪z,L.S.normal⟫_ℝ) eq
-    dsimp only at h'
     rw [L.orth, real_inner_smul_left] at h'
     have hz := (mul_eq_zero.mp h'.symm).resolve_right ht
     exact L.nonzero (by rw [eq, hz, zero_smul])

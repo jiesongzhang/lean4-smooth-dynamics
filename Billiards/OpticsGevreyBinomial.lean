@@ -24,7 +24,7 @@ theorem two_le_middle (i : ℕ) : 2^i ≤ (2*i).choose i := by
   | succ i ih =>
     have he := Nat.choose_symm_half i
     rw [show 2*i.succ = (2*i+1)+1 by omega, Nat.choose_succ_succ',he,pow_succ]
-    have hl := ih.trans (Nat.choose_le_succ (2*i) i)
+    have hl : 2^i ≤ (2*i+1).choose i := ih.trans (Nat.choose_le_succ (2*i) i)
     omega
 
 theorem choose_lower {i n : ℕ} (hi : i ≤ n) :
@@ -68,8 +68,8 @@ theorem bin_sum {s : ℝ} (hs : 1 < s) (n : ℕ) :
   have he : ∑ i ∈ range (n+1), q^(n-i) = ∑ i ∈ range (n+1), q^i := by
     simpa using sum_range_reflect (fun i => q^i) (n+1)
   rw [sum_add_distrib,he]
-  have hm := (hasSum_geometric_of_lt_one hq.le hq').sum_le
-    (range (n+1)) (fun _ _ => by positivity)
+  have hm := sum_le_hasSum
+    (range (n+1)) (fun _ _ => by positivity) (hasSum_geometric_of_lt_one hq.le hq')
   change _ ≤ 2/(1-q)
   rw [div_eq_mul_inv,two_mul]
   exact add_le_add hm hm

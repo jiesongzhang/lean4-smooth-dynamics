@@ -21,7 +21,7 @@ coordinate axes. Start with the following files.
 | What constitutes an actual billiard flight? | [RestartFlowMotion](Billiards/RestartFlowMotion.lean) and [RestartFlowInstalled](Billiards/RestartFlowInstalled.lean) |
 | What is proved about the geometry? | [Table](Billiards/Table.lean), [PhysicalTable](Billiards/PhysicalTable.lean) and [Oval](Billiards/Oval.lean) |
 | Where are the main quantifiers and the reductions? | [Undecidability](Billiards/Undecidability.lean), [Geometric](Billiards/Geometric.lean) and [Joined](Billiards/Joined.lean) |
-| Which set has zero entropy? | [Entropy](Billiards/Entropy.lean) and [Joined](Billiards/Joined.lean) |
+| Which set has zero entropy? | [Entropy](Billiards/Entropy.lean) and [Quantitative](Billiards/Quantitative.lean) |
 
 ### Machine, encoding and return
 
@@ -79,10 +79,9 @@ The phase point at each impact consists of a position and an outgoing
 velocity. The set in `CollisionData` is the closure of impacts throughout
 the coded blocks, including the intermediate cap reflections. The bound
 on the logarithm of the separated-set count is of order `n^(1/3)` at
-each fixed positive scale. The Lean product metric uses the maximum of
-the two Euclidean distances. The Euclidean product distance is between
-this distance and twice this distance, so changing scale gives the
-estimate in the paper. There is no entropy assertion for the entire
+each fixed positive scale. The quantity [sepNumber](Billiards/EntropyEuclidean.lean)
+uses the Euclidean product distance in the paper. Its comparison to the
+maximum metric is part of the proof. There is no entropy assertion for the entire
 billiard table.
 
 ## Effective content and remaining work

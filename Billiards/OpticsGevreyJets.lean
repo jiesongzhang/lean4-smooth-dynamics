@@ -80,6 +80,7 @@ theorem Jets.mul (h : Jets S f) (k : Jets S g) : Jets S (fun x => f x * g x) := 
   obtain ⟨D,hD,h₂⟩ := k.order s hs
   refine ⟨2*(C*D),by linarith [one_le_mul_of_one_le_of_one_le hC hD],?_⟩
   intro j x hx
+  change ‖iteratedDeriv j (f*g) x‖ ≤ _
   simpa only [one_pow,one_mul,mul_one] using scaled_mul hC hD (by linarith : 0 ≤ s)
     (h.smooth x hx) (k.smooth x hx) zero_le_one zero_le_one zero_le_one
     (fun n => by simpa using h₁ n x hx) (fun n => by simpa using h₂ n x hx) j
