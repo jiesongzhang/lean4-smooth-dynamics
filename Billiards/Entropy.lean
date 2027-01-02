@@ -135,7 +135,7 @@ theorem continuous_time {Y : Type*} [MetricSpace Y] {φ : Flow ℝ Y}
     IsCompact Ω ∧ IsInvariant φ Ω ∧ Dynamics.coverEntropy (φ 1) Ω = 0 := by
   have hc := (S.realization hF).compact
   exact sectionLaw.suspension cont hc ((S.data hF).invariant_both hc cont)
-    (S.flight_bounds hF cont) ⟨_, subset_closure ((S.data hF).entry_mem c)⟩ (S.records hF cont)
+    (S.chord_bounds hF cont) ⟨_, subset_closure ((S.data hF).entry_mem c)⟩ (S.records hF cont)
 
 /-- The entropy theorem for an actual oval. Its geometric hypotheses
 are containment of the four arcs and the local optical beam equations. -/
@@ -159,7 +159,7 @@ theorem regular_set {O : Oval E} (H : Installed S.sides O) (routing : S.Routing)
   have h := routing.mirrors H
   have sub := h.subset_phases
   have hc := h.continuous
-  have hb := S.flight_bounds h.traces hc
+  have hb := S.chord_bounds h.traces hc
   rw [coded_eq H routing] at sub hc hb
   have hm : S.ray c 0 ∈ closure S.visited :=
     subset_closure ⟨c, 0, (weight_pos _).trans_le (S.length_bound c).1, rfl⟩

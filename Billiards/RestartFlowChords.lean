@@ -79,8 +79,11 @@ theorem entry (hy : f.coord (1/2) y ∈ interior O.body) :
   refine ⟨lt_of_lt_of_le zero_lt_one h.entry_bound, ?_, he, hb, ?_⟩
   · exact inside_chord (interior_subset hy) (O.boundary_inside hb)
       (fun e => hb.2 (e ▸ hy)) (v := -f.H) he
-  · simpa only [incoming, ite_eq_left rfl] using h.reflects 0 (Nat.zero_le _)
+  · have eq := h.reflects 0 (Nat.zero_le _)
+    rw [incoming, ite_eq_left rfl] at eq
+    exact eq
 
+omit h in
 theorem arrival (i : ℕ) (hi : i < n) :
     (advance (vertex f P n i) (leg P i)).1 = P (i+1) := by
   simp only [advance, vertex, outgoing, ite_eq_right hi.ne, leg, rescale_dir]
@@ -88,7 +91,7 @@ theorem arrival (i : ℕ) (hi : i < n) :
 
 theorem chord (i : ℕ) (hi : i < n) :
     Impact O (vertex f P n i) (leg P i) (vertex f P n (i+1)) := by
-  have he := h.arrival i hi
+  have he := arrival (P := P) (f := f) i hi
   have hb := h.boundary (i+1) hi
   refine ⟨lt_of_lt_of_le (by norm_num : (0:ℝ) < 1/2) (h.leg_bound i hi),
     ?_, he, hb, ?_⟩

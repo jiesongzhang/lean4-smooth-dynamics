@@ -52,7 +52,8 @@ theorem strict_support (h : Positive F) {p q : E} (hne : q ≠ p) :
     simpa using (((hasDerivAt_id' (0:ℝ)).smul_const v).const_add p)
   have hh := ((h.smooth.differentiable (by simp) (p+(0:ℝ) • v)).hasFDerivAt).comp_hasDerivAt 0 ha
   have eq : deriv (along F p v) 0 = fderiv ℝ F p v := by
-    simpa only [along,Function.comp_def,zero_smul,add_zero] using hh.deriv
+    unfold along
+    simpa only [Function.comp_def,zero_smul,add_zero] using hh.deriv
   rw [he,← show deriv (along F p v) 0 = fderiv ℝ F p (q-p) from eq]
   exact hm hu.1
 

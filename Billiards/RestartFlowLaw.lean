@@ -26,7 +26,8 @@ theorem bounce_norm (v n : E) (hn : ‖n‖ = 1) : ‖bounce v n‖ = ‖v‖ :=
     have e : ⟪n,v⟫_ℝ = ⟪v,n⟫_ℝ := real_inner_comm _ _
     rw [← real_inner_self_eq_norm_sq, bounce]
     simp only [inner_sub_left, inner_sub_right, real_inner_smul_left,
-      real_inner_smul_right, e, real_inner_self_eq_norm_sq, hn]
+      real_inner_smul_right, e, real_inner_self_eq_norm_sq, norm_smul,
+      Real.norm_eq_abs, hn, mul_one, sq_abs]
     ring
   nlinarith [norm_nonneg (bounce v n), norm_nonneg v]
 

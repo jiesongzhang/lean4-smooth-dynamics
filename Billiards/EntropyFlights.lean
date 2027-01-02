@@ -111,7 +111,7 @@ theorem flight_lower {z : E × E} (hz : z ∈ (S.data hF).coded) :
   · rw [show i = S.d c + 2 by omega, S.last, hF.horizontal]
     exact separated_sides f.h_unit (S.port c).nearB (S.port (T.step c)).nearA
 
-theorem flight_bounds (hc : ContinuousOn F (closure (S.data hF).coded))
+theorem chord_bounds (hc : ContinuousOn F (closure (S.data hF).coded))
     (z : E × E) (hz : z ∈ closure (S.data hF).coded) :
     (1:ℝ)/2 ≤ flightTime F z ∧ flightTime F z ≤ 4 := by
   have low : ∀ x ∈ (S.data hF).coded, (1:ℝ)/2 ≤ flightTime F x :=

@@ -1,6 +1,7 @@
 module
 
 public import Billiards.Contacts
+public import Billiards.Field
 
 /-!
 # Completion of two optical arcs and two circular caps
@@ -25,8 +26,6 @@ def RegularOval (O : Oval E) : Prop :=
     (∀ x, x ∈ frontier O.body ↔ F x = 1) ∧
     (∀ x ∈ frontier O.body, gradient F x ≠ 0) ∧
     (∀ x ∈ frontier O.body, O.normal x = dir (gradient F x))
-
-def collar (hδ : 0 < δ) : Collar := ⟨δ,2*δ,hδ,by linarith⟩
 
 theorem complete (plane : Full f) (hr : 0 < ρ) (hs : ρ ≤ 1/1024)
     (hδ : 0 < δ) (hδ' : δ ≤ 1/64)

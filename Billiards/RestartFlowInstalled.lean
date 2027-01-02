@@ -2,6 +2,7 @@ module
 
 public import Billiards.RestartFlowReturn
 public import Billiards.RestartFlowLaw
+public import Billiards.RestartFlowWindow
 public import Billiards.EntropyPolygon
 public import Billiards.EntropyMatching
 

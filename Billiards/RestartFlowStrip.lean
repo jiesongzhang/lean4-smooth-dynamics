@@ -58,7 +58,7 @@ theorem before_right (i : ℕ) (hi : i < n) : X f (P i) ≤ 1/64 := by
 theorem position (i : ℕ) (hi : i < n) (s : ℝ) :
     (advance (vertex f P n i) s).1 =
       (1-s/leg P i) • P i + (s/leg P i) • P (i+1) := by
-  have hvel : P (i+1) = P i + leg P i • outgoing f P n i := (h.arrival i hi).symm
+  have hvel : P (i+1) = P i + leg P i • outgoing f P n i := (arrival (P := P) (f := f) i hi).symm
   have hp : 0 < leg P i := by linarith [h.leg_bound i hi]
   change P i + s • outgoing f P n i = _
   calc

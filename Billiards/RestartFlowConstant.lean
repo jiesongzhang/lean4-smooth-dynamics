@@ -47,7 +47,7 @@ theorem quadratic_constant {g : ℝ → ℝ} {C : ℝ}
   rw [ex] at bound
   have hr : (n:ℝ)*(C*(x/n)^2) = C*x^2/n := by field_simp
   rw [hr, le_div_iff₀ hn₀] at bound
-  exact (not_lt_of_ge bound) (by rw [mul_comm]; exact (div_lt_iff₀ hpos).mp hn₁)
+  linarith [(div_lt_iff₀ hpos).mp hn₁]
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {O : Oval E} {f : Frame E} {n : ℕ} {y z : ℝ → ℝ}

@@ -77,7 +77,6 @@ theorem beam_congr {d : ℕ} {P Q U V : ℝ → ℝ} (hl : 0 < v.b.1) (hu : 0 < 
   have h₂ := local_eq hu (a := v.a.2) (P := V) (Q := Q) (fun _ h => (he _ h).2) ht
   obtain ⟨p,q,hp,hq,hpath⟩ := hb.2.2 t ht
   refine ⟨p,q,hp.congr_of_eventuallyEq h₁,hq.congr_of_eventuallyEq h₂,?_⟩
-  dsimp only
   rw [(he t ht).1, (he t ht).2]
   exact hpath
 

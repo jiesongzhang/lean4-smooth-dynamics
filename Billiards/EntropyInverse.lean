@@ -34,10 +34,12 @@ theorem Oval.injective (O : Oval E) : Set.InjOn O.collision O.phases := by
   rw [O.collision_chord hpq.1.1 hpq.1.2 hp, O.collision_chord hrs.1.1 hrs.1.2 hr,
     Prod.mk.injEq] at eq
   obtain ⟨e, h⟩ := eq
+  dsimp only at e h hp hr
   subst s
   have hd := congrArg (fun v => bounce v (O.normal q)) h
   dsimp only at hd
-  rw [bounce_twice _ (O.unit _ hpq.1.2), bounce_twice _ (O.unit _ hpq.1.2)] at hd
+  have hunit : ‖O.normal q‖ = 1 := O.unit _ hpq.1.2
+  rw [bounce_twice _ hunit, bounce_twice _ hunit] at hd
   have hrev : dir (p-q) = dir (r-q) := by rw [dir_flip p q, dir_flip r q, hd]
   have he : p = r := O.unique_hit hpq.1.2 hpq.1.1 hrs.1.1 hp.symm hr.symm hrev
   rw [he]

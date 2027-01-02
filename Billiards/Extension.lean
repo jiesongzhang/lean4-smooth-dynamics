@@ -17,6 +17,8 @@ namespace Billiards.Rounding
 open Set
 open scoped ContDiff Topology
 
+def collar (hδ : 0 < δ) : Collar := ⟨δ,2*δ,hδ,by linarith⟩
+
 structure Arc (J : Collar) (g : ℝ → ℝ) : Prop where
   smooth : ∀ t, |t| ≤ J.b → ContDiffAt ℝ ∞ g t
   curvature : ∀ t, |t| ≤ J.b → 0 < deriv (deriv g) t

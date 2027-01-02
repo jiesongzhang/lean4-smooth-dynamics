@@ -63,6 +63,21 @@ theorem observe (i : I) (x : ℝ) (hx : x ∈ Set.Icc (0:ℝ) 1)
   exact (F.polygon i x hx).observe (F.sectionInside _ (F.src i x hx))
     (F.sectionInside _ (F.dst i x hx)) F.small (F.dst i x hx) ht hlt
 
+/-- Every ray of the closed source beam, including its two edges, has an
+actual flight history all the way to the return time. -/
+theorem history (i : I) (x : ℝ) (hx : x ∈ Set.Icc (0:ℝ) 1)
+    (t : ℝ) (ht : 0 ≤ t) (hle : t ≤ F.time i) :
+    At O (aim f ((W.src i).point x)) t (motion O t (aim f ((W.src i).point x))) := by
+  rcases hle.eq_or_lt with e | lt
+  · subst t
+    have zero : Clear O (aim f ((W.dst i).point x)) 0 :=
+      ⟨le_rfl, fun _ hu hv => (hu.not_ge hv).elim⟩
+    have a := (F.through i x hx 0 le_rfl _).mpr (At.free zero)
+    rw [add_zero] at a
+    rwa [a.value]
+  · obtain ⟨p, hp, _⟩ := F.observe i x hx t ht lt
+    rwa [hp.value]
+
 /-- This is the beam return for the continuous-time billiard on O. -/
 def beamReturn : BeamReturn W (Set.Ioo (-δ) δ) (billiard O f) where
   time := F.time
