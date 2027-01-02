@@ -22,18 +22,18 @@ variable (U : Universal)
 /-- Uniform compilation from finite instruction arrays, designated states
 and finite input words to simultaneous mark and period tests. -/
 theorem interprets_tables :
-    ∃ f : Description → Compiler.Program, Primrec f ∧ ∀ d : Description, ∀ k : ℕ,
+    ∃ f : Description → Compiler.Program, Primrec f ∧ Function.Injective f ∧ ∀ d : Description, ∀ k : ℕ,
       (Reaches d ↔ ∃ j : ℕ, (U.table.step^[j] (U.start (f d) k)).state = U.mark) ∧
       (Reaches d ↔ ∃ j : ℕ, 0 < j ∧ U.table.step^[j] (U.start (f d) k) = U.start (f d) k) := by
-  obtain ⟨f, hf, h⟩ := compile_tables
-  exact ⟨f, hf, fun d k => ⟨(h d k).symm.trans (U.reaches (f d) k),
+  obtain ⟨f, hf, hi, h⟩ := compile_tables
+  exact ⟨f, hf, hi, fun d k => ⟨(h d k).symm.trans (U.reaches (f d) k),
     (h d k).symm.trans (U.periodic (f d) k)⟩⟩
 
 /-- The instruction-array representation covers every finite-state,
 finite-alphabet deterministic one-tape table. The state sets and alphabet
 types themselves do not need to come with any computability structure. -/
 theorem simulates_tables :
-    ∃ f : Description → Compiler.Program, Primrec f ∧
+    ∃ f : Description → Compiler.Program, Primrec f ∧ Function.Injective f ∧
     ∀ {Q A : Type} [Finite Q] [Finite A] (M : RawTable Q A) (blank : A) (target : Q),
       ∃ r : Rules, ∃ t : ℕ, ∀ c : Config Q A, c.finiteTape blank →
         ∃ m : Memory, ∀ k : ℕ, let z := U.start (f (r, t, m)) k;
@@ -41,8 +41,8 @@ theorem simulates_tables :
             ∃ j : ℕ, (U.table.step^[j] z).state = U.mark) ∧
           ((∃ i : ℕ, (M.step^[i] c).state = target) ↔
             ∃ j : ℕ, 0 < j ∧ U.table.step^[j] z = z) := by
-  obtain ⟨f, hf, h⟩ := U.interprets_tables
-  refine ⟨f, hf, ?_⟩
+  obtain ⟨f, hf, hi, h⟩ := U.interprets_tables
+  refine ⟨f, hf, hi, ?_⟩
   intro Q A _ _ M blank target
   obtain ⟨r, t, hr⟩ := represent M blank target
   refine ⟨r, t, fun c hc => ?_⟩

@@ -37,8 +37,7 @@ variable (h : Regular H)
 include h
 
 theorem smooth_deriv : ContDiff ℝ ∞ (deriv H) := by
-  apply h.smooth.deriv'
-  simp
+  exact h.smooth.deriv'
 
 theorem hasX (t : ℝ) : HasDerivAt (X H) (-(rad H t)*sin t) t := by
   have hd := ((h.smooth.differentiable (by simp)) t).hasDerivAt
@@ -81,7 +80,9 @@ theorem strict_right (s t : ℝ) (ha : s < t) (hb : t ≤ s+π) :
     exact neg_neg_of_pos (Real.sin_pos_of_pos_of_lt_pi (by linarith [hu.1]) (by linarith [hu.2]))
   have hn := mul_neg_of_pos_of_neg (h.positive u) hneg
   rw [he,contact] at hn
-  exact sub_neg.mp ((div_neg_iff_of_pos_right (sub_pos.mpr ha)).mp hn)
+  have hlt := (div_lt_iff₀ (sub_pos.mpr ha)).mp hn
+  rw [zero_mul] at hlt
+  exact sub_neg.mp hlt
 
 theorem strict_left (s t : ℝ) (ha : s-π ≤ t) (hb : t < s) :
     proj H s t < H s := by

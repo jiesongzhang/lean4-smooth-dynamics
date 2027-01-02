@@ -1,6 +1,7 @@
 module
 
 public import Billiards.EntropyOptics
+public import Billiards.EntropyFlow
 public import Billiards.EntropyEuclidean
 public import Billiards.EntropyBeams
 public import Billiards.EntropyInvariance
@@ -99,7 +100,7 @@ theorem records (cont : ContinuousOn F (closure (S.data hF).coded)) :
     (S.synchronized hF) cont
 
 /-- The compact collision set, its invariance, the quantitative estimate
-in the paper's metric, and the entropy conclusions for both maps. -/
+in the paper's metric, and zero topological entropy per collision. -/
 theorem entropy (cont : ContinuousOn F (closure (S.data hF).coded)) (c : Config Q A) :
     let K := closure (S.data hF).coded
     IsCompact K ∧ F '' K = K ∧
@@ -118,6 +119,18 @@ theorem flow_entropy {Y : Type*} [MetricSpace Y] {g : Y → Y}
     Dynamics.coverEntropy g R.region = 0 :=
   R.zero_entropy (S.realization hF).compact ⟨_, subset_closure ((S.data hF).entry_mem c)⟩
     (S.records hF cont)
+
+/-- The actual continuous flow with the geometric flight time as roof.
+Compactness, two-sided invariance and zero entropy follow from the local
+ray equations, continuity on the closure, and the collision section. -/
+theorem continuous_time {Y : Type*} [MetricSpace Y] {φ : Flow ℝ Y}
+    {s : E × E → Y} (cont : ContinuousOn F (closure (S.data hF).coded))
+    (sectionLaw : FlowSection φ s F (closure (S.data hF).coded)) (c : Config Q A) :
+    let Ω := swept φ s F (closure (S.data hF).coded)
+    IsCompact Ω ∧ IsInvariant φ Ω ∧ Dynamics.coverEntropy (φ 1) Ω = 0 := by
+  have hc := (S.realization hF).compact
+  exact sectionLaw.suspension cont hc ((S.data hF).invariant_both hc cont)
+    (S.flight_bounds hF cont) ⟨_, subset_closure ((S.data hF).entry_mem c)⟩ (S.records hF cont)
 
 end BeamChain
 end Billiards.Entropy

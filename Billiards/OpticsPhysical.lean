@@ -66,15 +66,12 @@ theorem profile_reflects (f : Frame E) (hr : |ρ| ≤ (1:ℝ)/1024) (hd : d%2 = 
   rw [f.field_in _ h]
   exact (f.points x y h).reflects hr hd
 
-/-- Local paired side graphs for an even chain of arbitrary length d+1.
-The initial horizontal positions can be prescribed independently in the
-fixed neighborhood. Both widths may be arbitrarily small. -/
-theorem beam_exists (f : Frame E) (hr : |ρ| ≤ (1:ℝ)/1024) (hd : d%2 = 1)
-    (v : Window) (hl : 0 < v.b.1) (hu : 0 < v.b.2) :
-    ∃ L R : ℝ → ℝ, f.Beam ρ d v L R := by
-  obtain ⟨α,hα⟩ := f.paired_ode hr d v
-  refine ⟨physical (fun t => (α t).1) v.a.1 v.b.1,
-    physical (fun t => (α t).2) v.a.2 v.b.2, ?_, ?_, ?_⟩
+theorem beam_solution (f : Frame E) (hr : |ρ| ≤ (1:ℝ)/1024) (hd : d%2 = 1)
+    (v : Window) (hl : 0 < v.b.1) (hu : 0 < v.b.2) {α : ℝ → Pair}
+    (hα : v.Solution (f.finiteField hr d) α) :
+    f.Beam ρ d v (physical (fun t => (α t).1) v.a.1 v.b.1)
+      (physical (fun t => (α t).2) v.a.2 v.b.2) := by
+  refine ⟨?_, ?_, ?_⟩
   · simp [physical, hα.initial]
   · simp [physical, hα.initial]
   intro t ht
@@ -87,6 +84,15 @@ theorem beam_exists (f : Frame E) (hr : |ρ| ≤ (1:ℝ)/1024) (hd : d%2 = 1)
     rw [mul_comm]
   rw [physical_value _ _ _ hl.ne', physical_value _ _ _ hu.ne', ← hy, ← hz]
   exact f.profile_reflects hr hd (hα.range t ht)
+
+/-- Local paired side graphs for an even chain of arbitrary length d+1.
+The initial horizontal positions can be prescribed independently in the
+fixed neighborhood. Both widths may be arbitrarily small. -/
+theorem beam_exists (f : Frame E) (hr : |ρ| ≤ (1:ℝ)/1024) (hd : d%2 = 1)
+    (v : Window) (hl : 0 < v.b.1) (hu : 0 < v.b.2) :
+    ∃ L R : ℝ → ℝ, f.Beam ρ d v L R := by
+  obtain ⟨α,hα⟩ := f.paired_ode hr d v
+  exact ⟨_, _, f.beam_solution hr hd v hl hu hα⟩
 
 end Frame
 

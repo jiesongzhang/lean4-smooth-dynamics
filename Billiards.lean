@@ -1,7 +1,9 @@
 module
 
+public import Billiards.Body
 public import Billiards.Branches
 public import Billiards.Clock
+public import Billiards.Consequences
 public import Billiards.Cutoff
 public import Billiards.Cylinders
 public import Billiards.Digits
@@ -15,11 +17,14 @@ public import Billiards.EntropyBeams
 public import Billiards.EntropyBudget
 public import Billiards.EntropyCount
 public import Billiards.EntropyEuclidean
+public import Billiards.EntropyFlights
+public import Billiards.EntropyFlow
 public import Billiards.EntropyGrowth
 public import Billiards.EntropyHeight
 public import Billiards.EntropyInvariance
 public import Billiards.EntropyOptics
 public import Billiards.EntropyOrbit
+public import Billiards.EntropyOval
 public import Billiards.EntropyPhase
 public import Billiards.EntropyPieces
 public import Billiards.EntropyRoof
@@ -41,6 +46,8 @@ public import Billiards.OpticsCompare
 public import Billiards.OpticsComplexODE
 public import Billiards.OpticsField
 public import Billiards.OpticsHolomorphic
+public import Billiards.OpticsLocal
+public import Billiards.OpticsMaster
 public import Billiards.OpticsParabola
 public import Billiards.OpticsPath
 public import Billiards.OpticsPhysical
@@ -51,8 +58,12 @@ public import Billiards.OpticsStability
 public import Billiards.OpticsUniform
 public import Billiards.Packing
 public import Billiards.Parameters
+public import Billiards.Realization
 public import Billiards.Restart
 public import Billiards.RestartCompiler
+public import Billiards.RestartComplete
+public import Billiards.RestartDistinct
+public import Billiards.RestartDomain
 public import Billiards.RestartDouble
 public import Billiards.RestartEffective
 public import Billiards.RestartEscape

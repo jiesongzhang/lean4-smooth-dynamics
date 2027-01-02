@@ -133,10 +133,11 @@ def Reaches (d : Description) : Prop :=
 
 /-- The code produced from a table and input is independent of k. -/
 theorem compile_tables :
-    ∃ f : Description → Nat.Partrec.Code, Primrec f ∧ ∀ d : Description, ∀ k : ℕ,
+    ∃ f : Description → Nat.Partrec.Code, Primrec f ∧ Function.Injective f ∧
+      ∀ d : Description, ∀ k : ℕ,
       ((f d).eval k).Dom ↔ Reaches d := by
-  obtain ⟨f, hf, he⟩ := compile
-  refine ⟨f, hf, fun d k => (he d k).trans ?_⟩
+  obtain ⟨f, hf, hi, he⟩ := compile
+  refine ⟨f, hf, hi, fun d k => (he d k).trans ?_⟩
   apply exists_congr
   intro j
   rw [((initial_tracks d.2.2).iterate d.1 j).state]

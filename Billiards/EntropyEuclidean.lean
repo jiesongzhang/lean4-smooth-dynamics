@@ -24,8 +24,9 @@ theorem phaseDistance_le (x y : E × E) : phaseDistance x y ≤ 2 * dist x y := 
   have hl : dist x.1 y.1 ≤ dist x y := by rw [Prod.dist_eq]; exact le_max_left _ _
   have hr : dist x.2 y.2 ≤ dist x y := by rw [Prod.dist_eq]; exact le_max_right _ _
   rw [phaseDistance, Real.sqrt_le_iff]
-  exact ⟨by positivity, by nlinarith [pow_le_pow_left₀ dist_nonneg hl 2,
-    pow_le_pow_left₀ dist_nonneg hr 2, sq_nonneg (dist x y)]⟩
+  refine ⟨by positivity, ?_⟩
+  nlinarith [pow_le_pow_left₀ dist_nonneg hl 2, pow_le_pow_left₀ dist_nonneg hr 2,
+    sq_nonneg (dist x y)]
 
 def EuclideanSeparated (F : E × E → E × E) (ε : ℝ) (n : ℕ) (s : Set (E × E)) : Prop :=
   ∀ x ∈ s, ∀ y ∈ s, x ≠ y → ∃ i < n, ε ≤ phaseDistance (F^[i] x) (F^[i] y)

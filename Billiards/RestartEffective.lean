@@ -20,16 +20,20 @@ open Compiler
 
 /-- Both the program and its input may vary, with primitive-recursive
 bounds. No formal computability structure on the state type is needed. -/
-theorem exists_primitive_universal :
-    ∃ U : Universal, ∃ B : Program × ℕ → ℕ, Primrec B ∧
+theorem exists_readable_universal :
+    ∃ U : Universal,
+      (∃ G : U.A → Alphabet, ∀ p n k, G (U.tape p n k) = Post.work (input p n) k) ∧
+      ∃ B : Program × ℕ → ℕ, Primrec B ∧
       (∀ p n (k : ℤ), B (p, n) < k.natAbs → U.tape p n k = U.blank) ∧
       (∀ f : U.A → ℕ, Primrec (fun x : (Program × ℕ) × ℕ =>
         f (U.tape x.1.1 x.1.2 (Coding.cell x.2)))) := by
-  obtain ⟨U, F, hblank, hf⟩ := exists_explicit
-  refine ⟨U, fun x => Compiler.bound x.1 x.2, bound_pair_prim, ?_, ?_⟩
+  obtain ⟨U, F, hblank, ⟨G, hg⟩, hf⟩ := exists_with_reader
+  refine ⟨U, ⟨G, ?_⟩, fun x => Compiler.bound x.1 x.2, bound_pair_prim, ?_, ?_⟩
+  · intro p n k
+    rw [hf, hg]
   · intro p n k hk
     have hk' : k ≠ 2 := by
-      unfold Compiler.bound at hk
+      change (input p n).length + 2 < k.natAbs at hk
       rintro rfl
       omega
     rw [hf, work_outside p n k hk]
@@ -37,6 +41,14 @@ theorem exists_primitive_universal :
   · intro f
     have h := symbol_pair_prim (fun a b => f (F a b))
     exact h.of_eq (fun x => congrArg f (hf x.1.1 x.1.2 (Coding.cell x.2)).symm)
+
+theorem exists_primitive_universal :
+    ∃ U : Universal, ∃ B : Program × ℕ → ℕ, Primrec B ∧
+      (∀ p n (k : ℤ), B (p, n) < k.natAbs → U.tape p n k = U.blank) ∧
+      (∀ f : U.A → ℕ, Primrec (fun x : (Program × ℕ) × ℕ =>
+        f (U.tape x.1.1 x.1.2 (Coding.cell x.2)))) := by
+  obtain ⟨U, _, H⟩ := exists_readable_universal
+  exact ⟨U, H⟩
 
 /-- Specialization for a fixed numerical input and a varying program. -/
 theorem exists_effective_universal :

@@ -44,9 +44,10 @@ used to form this tape. -/
 def compiledTape (S : Type) (p : Program) (n : ℕ) : ℤ → History.Glyph S Alphabet :=
   History.clean (Post.work (input p n)) History.emptyLog
 
-theorem exists_explicit :
+theorem exists_with_reader :
     ∃ U : Universal, ∃ F : Alphabet → Bool → U.A,
-      F default false = U.blank ∧ ∀ p n k,
+      F default false = U.blank ∧ (∃ G : U.A → Alphabet, ∀ a b, G (F a b) = a) ∧
+      ∀ p n k,
         U.tape p n k = F (Post.work (input p n) k) (decide (k = 2)) := by
   obtain ⟨L, inh, H⟩ := Compiler.finite_universal
   let _ : Inhabited L := inh
@@ -79,9 +80,17 @@ theorem exists_explicit :
   · intro p n
     exact (raw p n).trans (sim _).2
 
-  · refine ⟨fun a b => (a, if b then none else some none, false), rfl, ?_⟩
+  · refine ⟨fun a b => (a, if b then none else some none, false), rfl,
+      ⟨Prod.fst, fun _ _ => rfl⟩, ?_⟩
     intro p n k
     simp [compiledTape, History.clean, History.emptyLog]
+
+theorem exists_explicit :
+    ∃ U : Universal, ∃ F : Alphabet → Bool → U.A,
+      F default false = U.blank ∧ ∀ p n k,
+        U.tape p n k = F (Post.work (input p n) k) (decide (k = 2)) := by
+  obtain ⟨U, F, hb, _, hf⟩ := exists_with_reader
+  exact ⟨U, F, hb, hf⟩
 
 theorem exists_universal : Nonempty Universal := by
   obtain ⟨U, _⟩ := exists_explicit

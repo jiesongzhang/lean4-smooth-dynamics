@@ -1,6 +1,6 @@
 module
 
-public import Mathlib.Computability.Halting
+public import Billiards.RestartDomain
 
 /-!
 # A uniform interpreter for finite transition tables
@@ -99,31 +99,22 @@ theorem search_part : Partrec search :=
 
 theorem search_dom (d : Description) :
     (search d).Dom ↔ ∃ n : ℕ, ((tick d.1)^[n] d.2.2).1 = d.2.1 := by
-  simp [search, Nat.rfind_dom, test]
+  refine (Nat.rfind_dom (p := fun n => Part.some (test d n))).trans ?_
+  simp [test]
 
 /-- A single numerical index, independent of the table and input. -/
 theorem interpreter :
     ∃ p : Nat.Partrec.Code, ∀ d : Description,
       (p.eval (encode d)).Dom ↔ ∃ n : ℕ, ((tick d.1)^[n] d.2.2).1 = d.2.1 := by
-  obtain ⟨p, hp⟩ := Nat.Partrec.Code.exists_code.mp search_part
-  refine ⟨p, fun d => ?_⟩
-  rw [hp, ← search_dom]
-  change (Part.bind (Part.ofOption (decode (α := Description) (encode d)))
-    (fun x => (search x).map encode)).Dom ↔ _
-  rw [encodek, Part.coe_some, Part.bind_some]
-  rfl
+  obtain ⟨p, hp⟩ := Domain.evaluator search_part
+  exact ⟨p, fun d => (hp d).trans (search_dom d)⟩
 
 /-- Specialize a program to the description before the run starts. -/
 theorem compile :
-    ∃ f : Description → Nat.Partrec.Code, Primrec f ∧ ∀ d : Description, ∀ k : ℕ,
-      ((f d).eval k).Dom ↔ ∃ n : ℕ, ((tick d.1)^[n] d.2.2).1 = d.2.1 := by
-  obtain ⟨p, hp⟩ := interpreter
-  refine ⟨fun d => p.comp (Nat.Partrec.Code.const (encode d)),
-    Nat.Partrec.Code.primrec₂_comp.comp (Primrec.const p)
-      (Nat.Partrec.Code.primrec_const.comp Primrec.encode), ?_⟩
-  intro d k
-  rw [← hp d]
-  change (Part.bind ((Nat.Partrec.Code.const (encode d)).eval k) p.eval).Dom ↔ _
-  rw [Nat.Partrec.Code.eval_const, Part.bind_some]
+    ∃ f : Description → Nat.Partrec.Code, Primrec f ∧ Function.Injective f ∧
+      ∀ d : Description, ∀ k : ℕ,
+        ((f d).eval k).Dom ↔ ∃ n : ℕ, ((tick d.1)^[n] d.2.2).1 = d.2.1 := by
+  obtain ⟨f, hf, hi, he⟩ := Domain.compile search_part
+  exact ⟨f, hf, hi, fun d k => (he d k).trans (search_dom d)⟩
 
 end Billiards.Restart.Interpreter

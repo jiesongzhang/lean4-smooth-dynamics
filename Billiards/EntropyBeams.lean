@@ -149,7 +149,7 @@ def realization : CapRealization (S.data hF) where
   right_bound := S.right_norm
   d := S.d
   length c := (S.length_formula c).1
-  normal := S.normal
+  normal c := S.normal c
   fixed c := (S.port c).solved S.sides.small (S.d c)
   observe c i hi := S.follows c hF i hi
 

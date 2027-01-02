@@ -67,14 +67,15 @@ theorem deriv_mask (I : Beam) (k : ℕ) (y : ℝ) :
     iteratedDeriv k (mask I) y =
       I.width⁻¹ ^ k * iteratedDeriv k (⇑bump) (unitCoord I y) := by
   change iteratedDeriv k (fun z ↦ (fun v ↦ bump (I.width⁻¹*v)) (z-I.left)) y = _
-  rw [iteratedDeriv_comp_sub_const, iteratedDeriv_comp_const_mul
+  rw [iteratedDeriv_comp_sub_const (f := fun v : ℝ ↦ bump (I.width⁻¹*v)) (s := I.left),
+    iteratedDeriv_comp_const_mul
     (show ContDiff ℝ k (⇑bump) from bump.contDiff)]
   rfl
 
 theorem bump_bound (k : ℕ) :
     ∃ b : ℝ, 0 ≤ b ∧ ∀ t ∈ Icc (-(1:ℝ)/4) (5/4), ‖iteratedDeriv k (⇑bump) t‖ ≤ b := by
   have hc : Continuous (iteratedDeriv k (⇑bump)) :=
-    (show ContDiff ℝ k (⇑bump) from bump.contDiff).continuous_iteratedDeriv le_rfl
+    (show ContDiff ℝ k (⇑bump) from bump.contDiff).continuous_iteratedDeriv k le_rfl
   obtain ⟨b,hb⟩ := (isCompact_Icc (a := -(1:ℝ)/4) (b := 5/4)).exists_bound_of_continuousOn
     hc.continuousOn
   exact ⟨max b 0,le_max_right _ _,fun t ht ↦ (hb t ht).trans (le_max_left _ _)⟩

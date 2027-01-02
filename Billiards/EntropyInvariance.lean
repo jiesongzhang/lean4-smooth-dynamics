@@ -25,7 +25,7 @@ theorem onto : Set.SurjOn F D.coded D.coded := by
     let d := T.previous c
     have h := D.positive d
     refine ⟨F^[D.duration d - 1] (D.entry d), ⟨d, _, by omega, rfl⟩, ?_⟩
-    rw [← Function.iterate_succ_apply', show (D.duration d - 1).succ = D.duration d by omega, D.next]
+    rw [← Function.iterate_succ_apply' F, show (D.duration d - 1).succ = D.duration d by omega, D.next]
     simp [d]
   | succ i =>
     exact ⟨F^[i] (D.entry c), ⟨c, i, by omega, rfl⟩,

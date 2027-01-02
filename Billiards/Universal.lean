@@ -33,31 +33,35 @@ def Periodic (φ : Motion) (d : ℕ × ℕ) : Prop :=
 when the parameter n is fixed. -/
 structure Input where
   machine : Universal
-  length : Program → ℕ → ℕ
-  computable : ∀ n, Computable (fun p ↦ length p n)
-  support : ∀ p n (k : ℤ), length p n < k.natAbs → machine.tape p n k = machine.blank
-  lookup : ∀ n (f : machine.A → ℕ),
-    Computable (fun x : Program × ℕ ↦ f (machine.tape x.1 n (cell x.2)))
+  length : Program × ℕ → ℕ
+  computable : Primrec length
+  support : ∀ p n (k : ℤ), length (p,n) < k.natAbs → machine.tape p n k = machine.blank
+  lookup : ∀ f : machine.A → ℕ,
+    Primrec (fun x : (Program × ℕ) × ℕ ↦ f (machine.tape x.1.1 x.1.2 (cell x.2)))
 
 theorem exists_input : Nonempty Input := by
-  obtain ⟨U,b,h⟩ := exists_effective_universal
-  exact ⟨⟨U,b,fun n ↦ (h n).1,fun p n ↦ (h n).2.1 p,fun n ↦ (h n).2.2⟩⟩
+  obtain ⟨U,b,hb,hs,ht⟩ := exists_primitive_universal
+  exact ⟨⟨U,b,hb,hs,ht⟩⟩
 
 variable (U : Input) {δ : ℝ} (P : Parameters U.machine.A U.machine.Q U.machine.blank δ)
 
 def reduction (n : ℕ) (p : Program) : ℕ × ℕ :=
-  (inputCode P.alphabet P.label ⟨1,P.a⟩ P.b (U.length p n) (U.machine.start p n)).pack
+  (inputCode P.alphabet P.label ⟨1,P.a⟩ P.b (U.length (p,n)) (U.machine.start p n)).pack
+
+theorem joint_computable :
+    Computable (fun x : Program × ℕ ↦ reduction U P x.2 x.1) :=
+  Effective.input_computable P.alphabet P.b (fun x : Program × ℕ ↦ U.machine.tape x.1 x.2)
+    (U.lookup (fun a ↦ (P.alphabet.digit a).val)).to_comp P.label U.machine.source 0
+    ⟨1,P.a⟩ U.computable.to_comp
 
 theorem reduction_computable (n : ℕ) : Computable (reduction U P n) :=
-  Effective.input_computable P.alphabet P.b (fun p ↦ U.machine.tape p n)
-    (U.lookup n (fun a ↦ (P.alphabet.digit a).val)) P.label U.machine.source 0
-    ⟨1,P.a⟩ (U.computable n)
+  (joint_computable U P).comp (Computable.id.pair (Computable.const n))
 
 theorem value_reduction (n : ℕ) (p : Program) :
     value (reduction U P n p) =
       height P.alphabet P.label P.scale (U.machine.start p n) := by
   have h := inputCode_correct P.alphabet P.label ⟨1,P.a⟩ P.radix
-    U.machine.blank P.zero (U.length p n) (U.machine.start p n) (U.support p n)
+    U.machine.blank P.zero (U.length (p,n)) (U.machine.start p n) (U.support p n)
   have e : (Binary.mk 1 P.a).val = P.scale := by simp [Binary.val, Parameters.scale]
   rw [e] at h
   exact h
