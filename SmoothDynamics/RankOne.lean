@@ -33,6 +33,8 @@ public import SmoothDynamics.RankOne.CoarseAbsorption
 public import SmoothDynamics.RankOne.CoarseAssembly
 public import SmoothDynamics.RankOne.CoarseAtlas
 public import SmoothDynamics.RankOne.CoarseChamber
+public import SmoothDynamics.RankOne.CoarseCharacterCriterion
+public import SmoothDynamics.RankOne.CoarseCharacters
 public import SmoothDynamics.RankOne.CoarseCompact
 public import SmoothDynamics.RankOne.CoarseComplement
 public import SmoothDynamics.RankOne.CoarseCriterion
@@ -42,6 +44,7 @@ public import SmoothDynamics.RankOne.CoarseDirection
 public import SmoothDynamics.RankOne.CoarseDisk
 public import SmoothDynamics.RankOne.CoarseElements
 public import SmoothDynamics.RankOne.CoarseEndpoint
+public import SmoothDynamics.RankOne.CoarseExtension
 public import SmoothDynamics.RankOne.CoarseFlag
 public import SmoothDynamics.RankOne.CoarseFrame
 public import SmoothDynamics.RankOne.CoarseFull
@@ -49,6 +52,7 @@ public import SmoothDynamics.RankOne.CoarseGerm
 public import SmoothDynamics.RankOne.CoarseHolder
 public import SmoothDynamics.RankOne.CoarseImmersed
 public import SmoothDynamics.RankOne.CoarseJoint
+public import SmoothDynamics.RankOne.CoarseJordanPowers
 public import SmoothDynamics.RankOne.CoarseLattice
 public import SmoothDynamics.RankOne.CoarseLeaf
 public import SmoothDynamics.RankOne.CoarseLift
@@ -57,6 +61,7 @@ public import SmoothDynamics.RankOne.CoarseMarked
 public import SmoothDynamics.RankOne.CoarseMarking
 public import SmoothDynamics.RankOne.CoarseModelChamber
 public import SmoothDynamics.RankOne.CoarseOriginal
+public import SmoothDynamics.RankOne.CoarsePeriodicRoots
 public import SmoothDynamics.RankOne.CoarsePowers
 public import SmoothDynamics.RankOne.CoarseRate
 public import SmoothDynamics.RankOne.CoarseRay

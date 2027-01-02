@@ -643,6 +643,18 @@ theorem span_logarithms : Submodule.span ℝ {x | e x ∈ Λ} = ⊤ := by
   simp only [periodSpan, LieSubmodule.mem_top, and_true] at h
   exact h
 
+include D P in
+/-- Cocompactness supplies logarithms spanning each lower central layer. -/
+theorem span_lower_logarithms (n : ℕ) :
+    Submodule.span ℝ {x | e x ∈ Λ ∧ x ∈ LieSubmodule.lcs n (⊤ : LieIdeal ℝ L)} =
+      (LieSubmodule.lcs n (⊤ : LieIdeal ℝ L)).toSubmodule := by
+  apply periodSpan_eq e D P Λ
+  induction n with
+  | zero => exact spans_top e D P Λ
+  | succ n ih =>
+    rw [LieSubmodule.lcs_succ]
+    exact spans_deeper e D P Λ (spans_top e D P Λ) _ ih
+
 variable {Γ : Type*} [CommGroup Γ] (ρ : Γ →* Module.End ℝ L)
     (hρ : ∀ g x, e x ∈ Λ → e (ρ g x) ∈ Λ)
 
@@ -685,7 +697,7 @@ theorem span_displacement_logarithms (K : Subgroup Γ) :
 omit [CompactSpace (G ⧸ Λ)] [FiniteDimensional ℝ L] [IsTopologicalAddGroup L]
     [ContinuousSMul ℝ L] [T2Space L] [LieModule.IsNilpotent L L] in
 include D P in
-private theorem exp_zsmul (v : L) (n : ℤ) : e (n • v) = (e v) ^ n := by
+theorem exp_zsmul (v : L) (n : ℤ) : e (n • v) = (e v) ^ n := by
   have h (m : ℕ) : e (m • v) = (e v) ^ m := by
     induction m with
     | zero => rw [zero_smul, D.zero, pow_zero]
