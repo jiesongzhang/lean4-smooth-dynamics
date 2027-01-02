@@ -8,7 +8,7 @@
 import SmoothDynamics.RankOne
 open SmoothDynamics.RankOne
 
-#check Coarse.Original.anosov_iff_model
+#check Coarse.Original.anosov_iff_of_weights
 #check contDiffAt_of_plaques
 #check HomogeneousSpace.exists_power_smooth_of_estimates
 #check relative_rigidity
@@ -23,7 +23,9 @@ The sections refer to v2. The acting group is written multiplicatively in Lean.
 
 **Anosov elements (§2).** [IsAnosov.expansive](SmoothDynamics/RankOne/AnosovExpansive.lean) proves expansivity on a compact smooth manifold without boundary, directly from the tangent splitting. [Coarse.Original.chamber_criterion](SmoothDynamics/RankOne/CoarseCriterion.lean) relates the Anosov property, expansivity, hyperbolicity of the model and nonvanishing of the coarse weights. `Coarse.Original.anosov_iff_model` specializes the criterion to a marked lattice quotient.
 
-The [endpoint induction](SmoothDynamics/RankOne/CoarseFlag.lean) constructs the successive retractions and complementary tangent projections from the original immersed leaf coordinates. Inputs include global parameters on the full summands, bi-Hölder markings, a contraction with a smooth ambient inverse extension, ordered linear data, dense periodic centers, wall elements and signed ray estimates. Obtaining these inputs from an arbitrary realization remains open.
+The [endpoint induction](SmoothDynamics/RankOne/CoarseFlag.lean) constructs successive retractions and complementary tangent projections from the original immersed leaf coordinates. [Coarse.Original.anosov_iff_of_weights](SmoothDynamics/RankOne/CoarseWeightCriterion.lean) specializes this argument to an action of the integer lattice. Expansivity makes each fixed-period set finite. [Rounding in the stabilizer](SmoothDynamics/RankOne/CoarseStabilizer.lean) produces wall elements at every periodic center. The [weight estimates](SmoothDynamics/RankOne/CoarseWeights.lean) yield polynomial bounds in both directions on the endpoint and exponential decay on the tail.
+
+Inputs still include global parameters on the full summands, bi-Hölder markings, dense periodic centers and an expansive contracting element on each summand with a smooth ambient inverse extension. The [linear data](SmoothDynamics/RankOne/CoarseLattice.lean) include an ordered splitting, proportional weights within each block, polynomial growth bounds after factoring out the weights, and the identification of the tested weights with model eigenvalue moduli. Obtaining these data from the hypotheses of Theorem A remains open.
 
 **Retractions and changes of origin (§§2–3, 5).** [exists_periodic_leaf_model](SmoothDynamics/RankOne/PeriodicLeaf.lean) constructs the finite-jet embedding of a globally attracting return in Euclidean coordinates with contracting derivative at the origin. The cutoff is the first omitted degree. [smooth_wall_on_manifold](SmoothDynamics/RankOne/ManifoldReturn.lean) uses the spectral bound on a parametrized stable leaf, the local Hölder bound and the model wall estimates. [neutral_quotient_chart](SmoothDynamics/RankOne/NeutralQuotient.lean) constructs a transverse coordinate on a reference plaque given the subgroup translations, spatial derivative bounds and a local section. The extension across a full preimage is treated below.
 

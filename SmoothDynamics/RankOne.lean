@@ -49,6 +49,7 @@ public import SmoothDynamics.RankOne.CoarseGerm
 public import SmoothDynamics.RankOne.CoarseHolder
 public import SmoothDynamics.RankOne.CoarseImmersed
 public import SmoothDynamics.RankOne.CoarseJoint
+public import SmoothDynamics.RankOne.CoarseLattice
 public import SmoothDynamics.RankOne.CoarseLeaf
 public import SmoothDynamics.RankOne.CoarseLift
 public import SmoothDynamics.RankOne.CoarseLinear
@@ -63,10 +64,14 @@ public import SmoothDynamics.RankOne.CoarseRegular
 public import SmoothDynamics.RankOne.CoarseScale
 public import SmoothDynamics.RankOne.CoarseShort
 public import SmoothDynamics.RankOne.CoarseSlice
+public import SmoothDynamics.RankOne.CoarseSlopes
 public import SmoothDynamics.RankOne.CoarseSpectral
+public import SmoothDynamics.RankOne.CoarseStabilizer
 public import SmoothDynamics.RankOne.CoarseStep
 public import SmoothDynamics.RankOne.CoarseTail
 public import SmoothDynamics.RankOne.CoarseWallSequence
+public import SmoothDynamics.RankOne.CoarseWeightCriterion
+public import SmoothDynamics.RankOne.CoarseWeights
 public import SmoothDynamics.RankOne.CompactFiber
 public import SmoothDynamics.RankOne.CompactPlaqueComparison
 public import SmoothDynamics.RankOne.CompactPlaqueFamily
@@ -98,6 +103,7 @@ public import SmoothDynamics.RankOne.Displacement
 public import SmoothDynamics.RankOne.Endpoint
 public import SmoothDynamics.RankOne.Escape
 public import SmoothDynamics.RankOne.ExpansiveFactors
+public import SmoothDynamics.RankOne.ExpansivePeriod
 public import SmoothDynamics.RankOne.Expansivity
 public import SmoothDynamics.RankOne.ExponentialIdeal
 public import SmoothDynamics.RankOne.ExponentialProduct

@@ -50,6 +50,7 @@ Each module below can be imported separately as `SmoothDynamics.RankOne.<Module>
 | [CoarseHolder](SmoothDynamics/RankOne/CoarseHolder.lean) | Hölder control in the original stable coordinates |
 | [CoarseImmersed](SmoothDynamics/RankOne/CoarseImmersed.lean) | Smooth chart changes from smooth actions and immersed full leaves |
 | [CoarseJoint](SmoothDynamics/RankOne/CoarseJoint.lean) | Continuous center columns from jointly continuous full charts |
+| [CoarseLattice](SmoothDynamics/RankOne/CoarseLattice.lean) | Wall elements from the action of the original lattice |
 | [CoarseLeaf](SmoothDynamics/RankOne/CoarseLeaf.lean) | Uniform leafwise germs |
 | [CoarseLift](SmoothDynamics/RankOne/CoarseLift.lean) | Lifting smooth families through immersions |
 | [CoarseLinear](SmoothDynamics/RankOne/CoarseLinear.lean) | Linear slope decomposition and its topological transport |
@@ -64,10 +65,14 @@ Each module below can be imported separately as `SmoothDynamics.RankOne.<Module>
 | [CoarseScale](SmoothDynamics/RankOne/CoarseScale.lean) | Uniform unit disks after a sufficiently small dilation |
 | [CoarseShort](SmoothDynamics/RankOne/CoarseShort.lean) | A short contraction on the new plaques |
 | [CoarseSlice](SmoothDynamics/RankOne/CoarseSlice.lean) | Nonredundant parameters of a single slope |
+| [CoarseSlopes](SmoothDynamics/RankOne/CoarseSlopes.lean) | Separating coarse slopes by a ray |
 | [CoarseSpectral](SmoothDynamics/RankOne/CoarseSpectral.lean) | Endpoint deletion from periodic wall returns |
+| [CoarseStabilizer](SmoothDynamics/RankOne/CoarseStabilizer.lean) | Rounding wall directions in a periodic stabilizer |
 | [CoarseStep](SmoothDynamics/RankOne/CoarseStep.lean) | Strengthening a single contraction along a family of plaques |
 | [CoarseTail](SmoothDynamics/RankOne/CoarseTail.lean) | The parent model space and its transported parametrization |
 | [CoarseWallSequence](SmoothDynamics/RankOne/CoarseWallSequence.lean) | Periodic wall extensions from marked full returns |
+| [CoarseWeightCriterion](SmoothDynamics/RankOne/CoarseWeightCriterion.lean) | Testing an element from weights of the original action |
+| [CoarseWeights](SmoothDynamics/RankOne/CoarseWeights.lean) | Operator estimates along approximations to a ray |
 | [CompactFiber](SmoothDynamics/RankOne/CompactFiber.lean) | Compact families of maps in adapted coordinates |
 | [CompactPlaqueComparison](SmoothDynamics/RankOne/CompactPlaqueComparison.lean) | The comparison on a compact family of neutral plaques |
 | [CompactPlaqueFamily](SmoothDynamics/RankOne/CompactPlaqueFamily.lean) | Uniform neighborhoods from compactness of the plaque parameters |
@@ -99,6 +104,7 @@ Each module below can be imported separately as `SmoothDynamics.RankOne.<Module>
 | [Endpoint](SmoothDynamics/RankOne/Endpoint.lean) | Recovering an inverse estimate from endpoint values |
 | [Escape](SmoothDynamics/RankOne/Escape.lean) | Expansivity from a two-sided chord estimate |
 | [ExpansiveFactors](SmoothDynamics/RankOne/ExpansiveFactors.lean) | Counting smooth factors of an expansive marked family |
+| [ExpansivePeriod](SmoothDynamics/RankOne/ExpansivePeriod.lean) | Finite orbits for a commuting action |
 | [Expansivity](SmoothDynamics/RankOne/Expansivity.lean) | One expansive element controls the action |
 | [ExponentialIdeal](SmoothDynamics/RankOne/ExponentialIdeal.lean) | The normal subgroup obtained by exponentiating an ideal |
 | [ExponentialProduct](SmoothDynamics/RankOne/ExponentialProduct.lean) | Product boxes in exponential coordinates |
