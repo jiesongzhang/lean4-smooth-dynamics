@@ -41,27 +41,32 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [IsManifold I ∞ M] [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
     {g : M ≃ₘ⟮I, I⟯ M}
 
-/-- Every smooth Anosov diffeomorphism of a compact manifold without
-boundary is expansive for any compatible metric. -/
-theorem IsAnosov.expansive (h : IsAnosov I g) :
-    ∃ ε, ExpansiveAt g.toEquiv ε := by
+/-- A common time step works in both directions. This estimate
+also gives Hölder bounds for arbitrary continuous semiconjugacies. -/
+theorem IsAnosov.chord_doubling (h : IsAnosov I g) {W : Type*}
+    [NormedAddCommGroup W] [NormedSpace ℝ W] {e : M → W}
+    (he : ContMDiff I 𝓘(ℝ, W) ∞ e) (hj : ∀ x, Injective (mfderiv I 𝓘(ℝ, W) e x)) :
+    ∃ (n : ℕ) (δ : ℝ), 0 < n ∧ 0 < δ ∧ ∀ x y, dist x y < δ → 2 * dist (e x) (e y) ≤
+      max (dist (e (g.toEquiv^[n] x)) (e (g.toEquiv^[n] y)))
+        (dist (e (g.toEquiv.symm^[n] x)) (e (g.toEquiv.symm^[n] y))) := by
   let := h.1
   obtain ⟨S, U, hs⟩ := h.2
-  obtain ⟨d, e, he, hi, hj⟩ := exists_embedding_euclidean_of_compact (I := I) (M := M)
   obtain ⟨D, hD, hb⟩ := compact_immersion_bounds he hj
   have hf : ContMDiff I I ∞ g.toEquiv := g.contMDiff
   have hg : ContMDiff I I ∞ g.toEquiv.symm := g.symm.contMDiff
   have hK : 0 ≤ 8 * D := by positivity
-  obtain ⟨m, hm⟩ := observed_pullback hf hg hs.stable_forward hs.stable_contraction he
+  have hu := eventually_observed_pullback hf hg hs.stable_forward hs.stable_contraction he
     (fun y v ↦ (hb y v).2) hK
-  obtain ⟨n, hn⟩ := observed_pullback hg hf hs.unstable_backward hs.unstable_contraction he
+  have hv := eventually_observed_pullback hg hf hs.unstable_backward hs.unstable_contraction he
     (fun y v ↦ (hb y v).2) hK
+  obtain ⟨n, hn₀, hm, hn⟩ :=
+    ((eventually_gt_atTop (0 : ℕ)).and (hu.and hv)).exists
   have hf' := he.comp (hf.iterate n)
-  have hg' := he.comp (hg.iterate m)
+  have hg' := he.comp (hg.iterate n)
   have hd (x : M) (v : TangentSpace I x) :
-      8 * ‖mfderiv I 𝓘(ℝ, EuclideanSpace ℝ (Fin d)) e x v‖ ≤
-        ‖mfderiv I 𝓘(ℝ, EuclideanSpace ℝ (Fin d)) (e ∘ g.toEquiv^[n]) x v‖ +
-        ‖mfderiv I 𝓘(ℝ, EuclideanSpace ℝ (Fin d)) (e ∘ g.toEquiv.symm^[m]) x v‖ := by
+      8 * ‖mfderiv I 𝓘(ℝ, W) e x v‖ ≤
+        ‖mfderiv I 𝓘(ℝ, W) (e ∘ g.toEquiv^[n]) x v‖ +
+        ‖mfderiv I 𝓘(ℝ, W) (e ∘ g.toEquiv.symm^[n]) x v‖ := by
     have ht := norm_add_le (S x v) (U x v)
     rw [hs.complementary, add_comm] at ht
     refine (mul_le_mul_of_nonneg_left (hb x v).1 (by norm_num : (0 : ℝ) ≤ 8)).trans ?_
@@ -70,8 +75,16 @@ theorem IsAnosov.expansive (h : IsAnosov I g) :
     rw [mul_add]
     exact add_le_add (hn x v) (hm x v)
   obtain ⟨δ, hδ, hl⟩ := chord_scale fun x ↦ local_chord_doubling he hf' hg' x (hj x) (hd x)
+  exact ⟨n, δ, hn₀, hδ, hl⟩
+
+/-- Every smooth Anosov diffeomorphism of a compact manifold without
+boundary is expansive for any compatible metric. -/
+theorem IsAnosov.expansive (h : IsAnosov I g) :
+    ∃ ε, ExpansiveAt g.toEquiv ε := by
+  obtain ⟨d, e, he, hi, hj⟩ := exists_embedding_euclidean_of_compact (I := I) (M := M)
+  obtain ⟨n, δ, _, hδ, hl⟩ := h.chord_doubling he hj
   exact expansive_of_chord_doubling (CompactSpace.uniformContinuous_of_continuous he.continuous)
-    hi.injective n m hδ hl
+    hi.injective n n hδ hl
 
 /-- The Anosov condition rules out unit-modulus complex eigenvalues
 of every linear model intertwined by a map separating zero locally. -/

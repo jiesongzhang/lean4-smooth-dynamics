@@ -196,6 +196,29 @@ example {k : ℕ} {q J l h : ℝ} (hq : 0 ≤ q) (hq' : q < 1) (hlh : l ≤ h)
 section RankOne
 open SmoothDynamics.RankOne
 
+/-- Two atlases satisfying the orbit test label the same points uniquely. -/
+example {X E J : Type*} [MetricSpace X] [NormedAddCommGroup E] [NormedAddCommGroup J]
+    {F : X → X} {p : X → E → X} {q : X → J → X}
+    (P : Coarse.StableAtlas F p) (Q : Coarse.StableAtlas F q) (x : X) (z : E) :
+    ∃! w, q x w = p x z := by
+  obtain ⟨f, hf⟩ := P.transition Q
+  exact ⟨f x z, hf x z, fun w hw ↦ Q.inject x (hw.trans (hf x z).symm)⟩
+
+/-- The real stable set of a hyperbolic element is a subspace invariant
+under every lattice direction, including the elements on walls. -/
+example {k : ℕ} {U : Type*} [NormedAddCommGroup U] [NormedSpace ℝ U]
+    [FiniteDimensional ℝ U] (A : Multiplicative (Fin k → ℤ) →* (U ≃L[ℝ] U))
+    (a : Fin k → ℤ) (ha : ModelHyperbolic (Coarse.realAction A (Multiplicative.ofAdd a))) :
+    ∃ V : Submodule ℝ U, (∀ m, MapsTo (A m) (V : Set U) V) ∧
+      ∀ x, x ∈ V ↔ Filter.Tendsto (fun n : ℕ ↦ (A (Multiplicative.ofAdd a))^[n] x)
+        Filter.atTop (𝓝 0) := by
+  obtain ⟨V, C, _, _, _, hc, _, h⟩ := Coarse.exists_stable_summand (A := A) (a := a) ha
+  refine ⟨V, ?_, h⟩
+  intro m x hx
+  have he : (C m ⟨x, hx⟩ : U) = A m x := hc m ⟨x, hx⟩
+  rw [← he]
+  exact (C m ⟨x, hx⟩).property
+
 /-- A squared loss with a ratio of one half still gives a null sequence. -/
 example : Filter.Tendsto (fun n : ℕ ↦ 3 * (1 + (n : ℝ)) ^ 2 * (1 / 2 : ℝ) ^ n)
     Filter.atTop (𝓝 0) :=
