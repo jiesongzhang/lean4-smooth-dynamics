@@ -80,11 +80,11 @@ theorem patched : Side B (fun i ↦ patch (B i) (g i)) lo hi M (patchCost C) l w
   small := L.small
   nonneg := patchCost_nonneg L.nonneg
   smooth i := patch_smooth _ _ (L.regular i)
-  support i _ hx := (patch_zero _ _ hx).eq_of_nhds
+  support _ _ hx := (patch_zero _ _ hx).eq_of_nhds
   derivative k i x := patch_estimate (B i) (g i) C _ L.nonneg
     (L.regular i) (L.estimate i) k x
 
-theorem matches (i : ι) {x : ℝ} (hx : x ∈ (B i).body) :
+theorem matches_on_body (i : ι) {x : ℝ} (hx : x ∈ (B i).body) :
     correction (fun j ↦ patch (B j) (g j)) =ᶠ[𝓝 x] g i :=
   (L.patched.on_body i hx).trans (patch_exact _ _ hx)
 

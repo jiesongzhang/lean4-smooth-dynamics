@@ -24,7 +24,7 @@ theorem dot_curve (H : ℝ → ℝ) (s : ℝ) : dot s (curve H s) = H s :=
   contact H s
 
 theorem body_closed (H : ℝ → ℝ) : IsClosed (body H) := by
-  simp only [body, setOf_forall]
+  simp only [body, ofPred_forall]
   exact isClosed_iInter fun s ↦ isClosed_le (by unfold dot; fun_prop) continuous_const
 
 theorem inside_subset (H : ℝ → ℝ) : inside H ⊆ body H :=

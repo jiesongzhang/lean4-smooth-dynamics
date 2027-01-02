@@ -71,8 +71,11 @@ variable {F : E × E → E × E} {K : Set (E × E)}
 def flightTime (F : E × E → E × E) (x : E × E) := dist x.1 (F x).1
 
 omit [InnerProductSpace ℝ E] in
-theorem flight_cont (hc : ContinuousOn F K) : ContinuousOn (flightTime F) K :=
-  continuous_fst.continuousOn.dist hc.fst
+theorem flight_cont (hc : ContinuousOn F K) : ContinuousOn (flightTime F) K := by
+  have h : ContinuousOn (fun z : E × E => (F z).1) K := continuous_fst.comp_continuousOn hc
+  have h' : ContinuousOn (fun z : E × E => ‖z.1 - (F z).1‖) K :=
+    (continuous_fst.continuousOn.sub h).norm
+  simpa only [flightTime, dist_eq_norm] using h'
 
 omit [InnerProductSpace ℝ E] in
 theorem flight_upper {z : E × E} (hz : ‖z‖ ≤ 2) (hf : ‖F z‖ ≤ 2) :

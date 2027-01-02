@@ -54,8 +54,15 @@ theorem joint_computable :
     (U.lookup (fun a ↦ (P.alphabet.digit a).val)).to_comp P.label U.machine.source 0
     ⟨1,P.a⟩ U.computable.to_comp
 
-theorem reduction_computable (n : ℕ) : Computable (reduction U P n) :=
-  (joint_computable U P).comp (Computable.id.pair (Computable.const n))
+theorem reduction_computable (n : ℕ) : Computable (reduction U P n) := by
+  have h : Computable (fun p : Program ↦ (p,n)) :=
+    (Primrec.pair Primrec.id (Primrec.const n)).to_comp
+  exact (joint_computable U P).comp h
+
+theorem pullback (n : ℕ) {F : (ℕ × ℕ) → Prop} (h : ComputablePred F) :
+    ComputablePred (fun p ↦ F (reduction U P n p)) := by
+  obtain ⟨d,hd⟩ := h
+  exact ⟨fun p ↦ d (reduction U P n p),hd.comp (reduction_computable U P n)⟩
 
 theorem value_reduction (n : ℕ) (p : Program) :
     value (reduction U P n p) =
@@ -94,7 +101,7 @@ theorem no_decider (F : (ℕ × ℕ) → Prop)
     ¬ ComputablePred F := by
   intro hc
   apply ComputablePred.halting_problem 0
-  apply (hc.comp (reduction_computable U P 0)).of_eq
+  apply (pullback U P 0 hc).of_eq
   intro p
   exact (hyp _ (valid U P 0 p)).trans (same_inputs U P R 0 p).1.symm
 
@@ -103,7 +110,7 @@ theorem no_period_decider (F : (ℕ × ℕ) → Prop)
     ¬ ComputablePred F := by
   intro hc
   apply ComputablePred.halting_problem 0
-  apply (hc.comp (reduction_computable U P 0)).of_eq
+  apply (pullback U P 0 hc).of_eq
   intro p
   exact (hyp _ (valid U P 0 p)).trans (same_inputs U P R 0 p).2.symm
 

@@ -31,7 +31,7 @@ theorem numbering [Finite A] (z : A) : Nonempty (Numbering z) := by
   classical
   let _ := Fintype.ofFinite A
   let e := Fintype.equivFin A
-  let i : Fin (Fintype.card A) := ⟨0, Nat.zero_lt_of_lt (e z).isLt⟩
+  let i : Fin (Fintype.card A) := ⟨0, lt_of_le_of_lt (Nat.zero_le _) (e z).isLt⟩
   let b := e.trans (Equiv.swap (e z) i)
   refine ⟨⟨Fintype.card A, fun a => (b a).val,
     fun n => if h : n < Fintype.card A then b.symm ⟨n, h⟩ else z, ?_, ?_, ?_⟩⟩

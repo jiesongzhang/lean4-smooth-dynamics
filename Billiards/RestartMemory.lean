@@ -44,7 +44,7 @@ theorem initial_tracks (m : Memory) : Tracks (initial m) m := by
   · intro j
     rw [show (initial m).head + (j : ℤ) = Int.ofNat j by
       change (0 : ℤ) + (j : ℤ) = _
-      omega]
+      exact zero_add (j : ℤ)]
     rfl
 
 theorem tail_getI (l : List ℕ) (j : ℕ) : l.tail.getI j = l.getI (j + 1) := by
@@ -131,15 +131,19 @@ end Tracks
 def Reaches (d : Description) : Prop :=
   ∃ j : ℕ, ((machine d.1).step^[j] (initial d.2.2)).state = d.2.1
 
+theorem reaches_re : REPred Reaches := by
+  apply search_part.dom_re.of_eq
+  intro d
+  apply (search_dom d).trans
+  apply exists_congr
+  intro j
+  rw [((initial_tracks d.2.2).iterate d.1 j).state]
+
 /-- The code produced from a table and input is independent of k. -/
 theorem compile_tables :
     ∃ f : Description → Nat.Partrec.Code, Primrec f ∧ Function.Injective f ∧
       ∀ d : Description, ∀ k : ℕ,
       ((f d).eval k).Dom ↔ Reaches d := by
-  obtain ⟨f, hf, hi, he⟩ := compile
-  refine ⟨f, hf, hi, fun d k => (he d k).trans ?_⟩
-  apply exists_congr
-  intro j
-  rw [((initial_tracks d.2.2).iterate d.1 j).state]
+  exact Domain.compile_re reaches_re
 
 end Billiards.Restart.Interpreter

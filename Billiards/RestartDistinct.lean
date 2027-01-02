@@ -33,11 +33,11 @@ theorem pos_injective : Function.Injective trPosNum := by
   | bit0 a ih =>
     intro y
     cases y <;> simp [trPosNum]
-    exact ih
+    exact fun e => ih e
   | bit1 a ih =>
     intro y
     cases y <;> simp [trPosNum, pos_nonempty]
-    exact ih
+    exact fun e => ih e
 
 theorem num_injective : Function.Injective trNum := by
   rintro (_ | a) (_ | b)
