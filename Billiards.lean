@@ -13,6 +13,7 @@ public import Billiards.Clock
 public import Billiards.ClosedSection
 public import Billiards.Compiler
 public import Billiards.Completion
+public import Billiards.ComputedSweep
 public import Billiards.Consequences
 public import Billiards.Contacts
 public import Billiards.Convex
@@ -320,3 +321,8 @@ public import Billiards.Walls
 #print axioms Billiards.Optics.Window.solution_names
 #print axioms Billiards.Optics.Rational.paired_solution
 #print axioms Billiards.Optics.Rational.reference_solution
+#print axioms Billiards.Optics.Rational.Rows.iterate_val
+#print axioms Billiards.Optics.Rational.finite_program
+#print axioms Billiards.Optics.Rational.limit_program
+#print axioms Billiards.Optics.Rational.computable_pair
+#print axioms Billiards.Optics.Rational.computable_reference
