@@ -2,9 +2,12 @@ module
 
 public import Billiards.Body
 public import Billiards.Branches
+public import Billiards.CapWall
 public import Billiards.Clamp
 public import Billiards.Clock
+public import Billiards.Completion
 public import Billiards.Consequences
+public import Billiards.Contacts
 public import Billiards.Convex
 public import Billiards.Cutoff
 public import Billiards.Cylinders
@@ -21,6 +24,8 @@ public import Billiards.EntropyBudget
 public import Billiards.EntropyChord
 public import Billiards.EntropyCircular
 public import Billiards.EntropyCount
+public import Billiards.EntropyCylinder
+public import Billiards.EntropyDiscrete
 public import Billiards.EntropyEnumeration
 public import Billiards.EntropyEuclidean
 public import Billiards.EntropyFlights
@@ -29,6 +34,7 @@ public import Billiards.EntropyGraphs
 public import Billiards.EntropyGrowth
 public import Billiards.EntropyHeight
 public import Billiards.EntropyInvariance
+public import Billiards.EntropyInverse
 public import Billiards.EntropyMatching
 public import Billiards.EntropyMirrors
 public import Billiards.EntropyOptics
@@ -36,6 +42,7 @@ public import Billiards.EntropyOrbit
 public import Billiards.EntropyOval
 public import Billiards.EntropyPhase
 public import Billiards.EntropyPieces
+public import Billiards.EntropyPlane
 public import Billiards.EntropyPolygon
 public import Billiards.EntropyPortions
 public import Billiards.EntropyReflection
@@ -49,6 +56,8 @@ public import Billiards.EntropyTangent
 public import Billiards.EntropyTape
 public import Billiards.EntropyTiming
 public import Billiards.EntropyUnique
+public import Billiards.EntropyWalk
+public import Billiards.ExtendWall
 public import Billiards.Extension
 public import Billiards.Gluing
 public import Billiards.Intervals
@@ -58,6 +67,7 @@ public import Billiards.LineCurvature
 public import Billiards.Modulus
 public import Billiards.Optics
 public import Billiards.OpticsBeam
+public import Billiards.OpticsBranches
 public import Billiards.OpticsCaps
 public import Billiards.OpticsCauchy
 public import Billiards.OpticsChain
@@ -65,12 +75,14 @@ public import Billiards.OpticsCompare
 public import Billiards.OpticsComplexAgree
 public import Billiards.OpticsComplexCaps
 public import Billiards.OpticsComplexChain
+public import Billiards.OpticsComplexDisks
 public import Billiards.OpticsComplexEval
 public import Billiards.OpticsComplexField
 public import Billiards.OpticsComplexLayout
 public import Billiards.OpticsComplexLimit
 public import Billiards.OpticsComplexMap
 public import Billiards.OpticsComplexODE
+public import Billiards.OpticsComplexPaired
 public import Billiards.OpticsComplexParam
 public import Billiards.OpticsComplexPicard
 public import Billiards.OpticsComplexReal
@@ -87,7 +99,10 @@ public import Billiards.OpticsPicard
 public import Billiards.OpticsReference
 public import Billiards.OpticsSides
 public import Billiards.OpticsStability
+public import Billiards.OpticsSupply
 public import Billiards.OpticsUniform
+public import Billiards.OpticsVariation
+public import Billiards.OpticsZeroReference
 public import Billiards.Packing
 public import Billiards.Paired
 public import Billiards.Parameters
@@ -104,8 +119,11 @@ public import Billiards.RestartFinite
 public import Billiards.RestartFlowChords
 public import Billiards.RestartFlowConstant
 public import Billiards.RestartFlowEnergy
+public import Billiards.RestartFlowInstalled
+public import Billiards.RestartFlowLaw
 public import Billiards.RestartFlowMotion
 public import Billiards.RestartFlowPolygon
+public import Billiards.RestartFlowReturn
 public import Billiards.RestartFlowRun
 public import Billiards.RestartFlowStrip
 public import Billiards.RestartHistory

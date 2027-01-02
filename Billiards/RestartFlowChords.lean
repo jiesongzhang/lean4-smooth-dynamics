@@ -79,11 +79,11 @@ theorem entry (hy : f.coord (1/2) y ∈ interior O.body) :
   refine ⟨lt_of_lt_of_le zero_lt_one h.entry_bound, ?_, he, hb, ?_⟩
   · exact inside_chord (interior_subset hy) (O.boundary_inside hb)
       (fun e => hb.2 (e ▸ hy)) (v := -f.H) he
-  · simpa only [incoming, if_pos rfl] using h.reflects 0 (Nat.zero_le _)
+  · simpa only [incoming, ite_eq_left rfl] using h.reflects 0 (Nat.zero_le _)
 
 theorem arrival (i : ℕ) (hi : i < n) :
     (advance (vertex f P n i) (leg P i)).1 = P (i+1) := by
-  simp only [advance, vertex, outgoing, if_neg hi.ne, leg, rescale_dir]
+  simp only [advance, vertex, outgoing, ite_eq_right hi.ne, leg, rescale_dir]
   abel
 
 theorem chord (i : ℕ) (hi : i < n) :
@@ -103,7 +103,7 @@ theorem chord (i : ℕ) (hi : i < n) :
 theorem last :
     advance (vertex f P n n) (exitTime f P n) = aim f z := by
   obtain ⟨b, _, hb⟩ := h.right
-  rw [vertex, outgoing, if_pos rfl, exitTime, hb, X_coord, horizontal, sub_sub_cancel]
+  rw [vertex, outgoing, ite_eq_left rfl, exitTime, hb, X_coord, horizontal, sub_sub_cancel]
   rfl
 
 theorem exit (hz : f.coord (1/2) z ∈ interior O.body) :

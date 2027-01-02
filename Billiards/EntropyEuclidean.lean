@@ -85,4 +85,22 @@ theorem CubeBound.euclidean_log (H : CubeBound F K) (hε : 0 < ε) :
   rw [← eq]
   exact bound n hn s hs sep.separated
 
+/-- The supremum defining the separation number is attained. Every
+separated set, even without a finiteness hypothesis, is finite and
+bounded by this number. -/
+theorem CubeBound.separation_number (H : CubeBound F K) (hε : 0 < ε) (hn : 0 < n) :
+    (∃ s : Set (E × E), s ⊆ K ∧ EuclideanSeparated F ε n s ∧ s.Finite ∧
+      s.ncard = sepNumber F K ε n) ∧
+    ∀ s : Set (E × E), s ⊆ K → EuclideanSeparated F ε n s →
+      s.Finite ∧ s.ncard ≤ sepNumber F K ε n := by
+  obtain ⟨_, records⟩ := H.at_length hε hn
+  obtain ⟨s, hs, hsep, hcard⟩ := records.largest.1
+  refine ⟨⟨s, hs, hsep, s.finite_toSet, by rwa [Set.ncard_coe_finset]⟩, ?_⟩
+  intro t ht sep
+  have hf := sep.finite ht records
+  refine ⟨hf, records.largest.2 ⟨hf.toFinset, ?_, ?_, ?_⟩⟩
+  · simpa only [Set.Finite.coe_toFinset] using ht
+  · simpa only [Set.Finite.coe_toFinset] using sep
+  · exact (Set.ncard_eq_toFinset_card t hf).symm
+
 end Billiards.Entropy

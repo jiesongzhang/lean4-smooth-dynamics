@@ -20,6 +20,7 @@ open Entropy Optics
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {O : Oval E} {f : Frame E} {P : ℕ → E} {n : ℕ} {y z δ : ℝ}
 
+omit [InnerProductSpace ℝ E] in
 theorem in_leg (P : ℕ → E) (n : ℕ) {s : ℝ} (hs : 0 ≤ s) (ht : s < subtotal P n) :
     ∃ i < n, subtotal P i ≤ s ∧ s < subtotal P i + leg P i := by
   induction n with
@@ -99,7 +100,7 @@ theorem observe (hδ : δ ≤ 1/64) (hz' : z ∈ Set.Ioo (-δ) δ)
     · have he := (h.at_vertex hy n le_rfl hs _).mpr (At.free a)
       rwa [show entryTime f P + subtotal P n + s = t by unfold s; ring] at he
     · obtain ⟨b, _, hb⟩ := h.right
-      rw [vertex, outgoing, if_pos rfl, hb, horizontal]
+      rw [vertex, outgoing, ite_eq_left rfl, hb, horizontal]
       rw [exitTime, hb, X_coord] at hs'
       simp only [Sample, X_coord, Y_coord]
       exact ⟨fun _ e => by linarith, fun _ _ => Or.inr rfl⟩

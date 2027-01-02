@@ -69,7 +69,7 @@ theorem clip_range (x : ℝ) : |J.clip x| ≤ J.b := by
     rw [hz,zero_mul,sub_eq_zero] at he
     rw [he]
     exact (J.abs_clip _).1.trans_eq (abs_of_pos hb)
-  · obtain ⟨u,hu,he⟩ := variation J.clip_deriv h
+  · obtain ⟨u,hu,he⟩ := variation J.clip_deriv (show x < -J.b by linarith)
     have hz : J.cut u = 0 := J.cut.zero_of_le_dist (by
       rw [Real.dist_eq,sub_zero,abs_of_neg (lt_trans hu.2 (neg_neg_of_pos hb))]
       change J.b ≤ -u

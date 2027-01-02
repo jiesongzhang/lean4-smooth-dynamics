@@ -33,7 +33,7 @@ theorem mixed_second {r : ℝ} (hr : 0 < r) {f g : ℝ → ℝ}
   have hw := ((weight_smooth r).differentiable (by simp) (f x - g x)).hasDerivAt
   have h := (hd x).add ((hw.comp x ((ha x).sub (hb x))).mul ((hc x).sub (hd x)))
   rw [e]
-  exact h.deriv.trans (by ring)
+  exact h.deriv.trans (by simp only [Pi.sub_apply,Function.comp_apply]; ring)
 
 theorem mixed_pos {r : ℝ} (hr : 0 < r) {f g : ℝ → ℝ}
     (hf : ContDiff ℝ ∞ f) (hg : ContDiff ℝ ∞ g) (x : ℝ)
@@ -65,7 +65,7 @@ theorem graph_second {g : ℝ → ℝ} (hg : ContDiff ℝ ∞ g) (a b c d x : �
   have eq := funext fun t ↦ (he t).deriv
   rw [eq]
   have hh := ((show ContDiff ℝ ∞ (deriv g) from hg.deriv').differentiable (by simp) (u x)).hasDerivAt.comp x (hu x)
-  exact ((he x).mul ((hh.mul_const b).add_const d)).deriv.trans (by unfold u; ring)
+  exact ((he x).mul ((hh.mul_const b).add_const d)).deriv.trans (by simp only [Function.comp_apply,u]; ring)
 
 theorem graph_pos {g : ℝ → ℝ} (hg : ContDiff ℝ ∞ g) (h : ∀ y, 0 < deriv (deriv g) y)
     (a b c d x : ℝ) (hn : b ≠ 0 ∨ d ≠ 0) :

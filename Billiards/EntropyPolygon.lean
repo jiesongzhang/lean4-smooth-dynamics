@@ -17,10 +17,10 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteS
   (hy : y ∈ Set.Ioo (-δ) δ) (hz : z ∈ Set.Ioo (-δ) δ)
 
 theorem positions_left : positions S d y z hy hz 0 = S.L y := by
-  simp [positions, phase, ports, Frame.ports]
+  simp [positions, phase, ports, Frame.ports, Endpoint.near]
 
 theorem positions_right : positions S d y z hy hz (d+2) = S.R z := by
-  simp [positions, phase, ports, Frame.ports]
+  simp [positions, phase, ports, Frame.ports, Endpoint.near]
 
 theorem positions_cap (i : ℕ) (hi : i ≤ d) :
     positions S d y z hy hz (i+1) =

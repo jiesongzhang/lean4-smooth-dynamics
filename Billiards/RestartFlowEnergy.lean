@@ -1,6 +1,7 @@
 module
 
 public import Billiards.RestartFlowPolygon
+public import Billiards.OpticsPath
 
 /-!
 # First variation of a reflected polygon
@@ -28,11 +29,11 @@ def Y (f : Frame E) (p : E) : ℝ := ⟪p, f.V⟫_ℝ
 @[simp] theorem X_coord (f : Frame E) (a y : ℝ) : X f (f.coord a y) = a := by
   have h : ⟪f.V, f.H⟫_ℝ = 0 := (real_inner_comm _ _).trans f.orth
   simp [X, Frame.coord, inner_add_left, real_inner_smul_left, h,
-    real_inner_self_eq_norm_sq, f.h_unit]
+    f.h_unit]
 
 @[simp] theorem Y_coord (f : Frame E) (a y : ℝ) : Y f (f.coord a y) = y := by
   simp [Y, Frame.coord, inner_add_left, real_inner_smul_left, f.orth,
-    real_inner_self_eq_norm_sq, f.v_unit]
+    f.v_unit]
 
 def leg (P : ℕ → E) (i : ℕ) : ℝ := ‖P (i+1) - P i‖
 
@@ -45,8 +46,10 @@ def exitTime (f : Frame E) (P : ℕ → E) (n : ℕ) : ℝ := X f (P n) - 1/2
 def duration (f : Frame E) (P : ℕ → E) (n : ℕ) : ℝ :=
   entryTime f P + subtotal P n + exitTime f P n
 
+omit [InnerProductSpace ℝ E] in
 @[simp] theorem subtotal_zero (P : ℕ → E) : subtotal P 0 = 0 := by simp [subtotal]
 
+omit [InnerProductSpace ℝ E] in
 theorem subtotal_succ (P : ℕ → E) (m : ℕ) :
     subtotal P (m+1) = subtotal P m + leg P m :=
   Finset.sum_range_succ _ _
@@ -105,7 +108,7 @@ theorem incidence (i : ℕ) (hi : i ≤ n) :
   by_cases he : i = 0
   · have hl : i < n := by have := h.count; omega
     have ho : ⟪outgoing f P n i, O.normal (P i)⟫_ℝ < 0 := by
-      rw [outgoing, if_neg hl.ne]
+      rw [outgoing, ite_eq_right hl.ne]
       exact O.transverse (h.boundary i hi) (h.boundary _ hl) (h.distinct i hl)
     rw [← h.reflects i hi, bounce, inner_sub_left, real_inner_smul_left,
       real_inner_self_eq_norm_sq, O.unit _ (h.boundary i hi)] at ho
@@ -116,14 +119,15 @@ theorem incidence (i : ℕ) (hi : i ≤ n) :
       exact e.symm
     have ho := O.transverse (h.boundary i hi) (h.boundary (i-1) (by omega)) he'
     rw [dir_flip, inner_neg_left] at ho
-    rw [incoming, if_neg he]
+    rw [incoming, ite_eq_right he]
     linarith
 
 theorem support (i : ℕ) (hi : i ≤ n) (q : E) (hq : q ∈ O.body) :
     ⟪q-P i, incoming f P i⟫_ℝ ≤ ⟪q-P i, outgoing f P n i⟫_ℝ := by
   rw [← h.reflects i hi, bounce, inner_sub_right, real_inner_smul_right]
-  exact le_sub_self_iff.mpr (mul_nonpos_of_nonneg_of_nonpos
-    (mul_nonneg (by norm_num) (h.incidence i hi)) (O.support _ (h.boundary i hi) q hq))
+  have he := mul_nonpos_of_nonneg_of_nonpos
+    (mul_nonneg (by norm_num : (0:ℝ) ≤ 2) (h.incidence i hi)) (O.support _ (h.boundary i hi) q hq)
+  linarith
 
 variable (k : Polygon O f n y' z' Q) {D : ℝ}
   (hd : ∀ i ≤ n, ‖Q i - P i‖ ≤ D)
@@ -138,7 +142,7 @@ theorem variation (m : ℕ) (hm : m ≤ n) :
   | succ m ih =>
     have le : m < n := hm
     have hs := h.support m le.le (Q m) (O.boundary_inside (k.boundary _ le.le))
-    rw [outgoing, if_neg le.ne] at hs
+    rw [outgoing, ite_eq_right le.ne] at hs
     have hv := length_error (v := P (m+1)-P m) (h.leg_bound m le) (Q (m+1)-Q m)
     have e : Q (m+1) - Q m - (P (m+1) - P m) =
         (Q (m+1) - P (m+1)) - (Q m - P m) := by abel
@@ -155,7 +159,7 @@ theorem duration_diff :
     duration f Q n - duration f P n ≤ (n : ℝ) * (16 * D^2) := by
   have hs := h.support n le_rfl (Q n) (O.boundary_inside (k.boundary _ le_rfl))
   have hv := h.variation k hd n le_rfl
-  rw [outgoing, if_pos rfl] at hs
+  rw [outgoing, ite_eq_left rfl] at hs
   simp only [inner_neg_right, inner_sub_left] at hs hv
   unfold duration entryTime exitTime X
   linarith

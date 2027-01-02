@@ -17,8 +17,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {f : Frame
 
 theorem graph_deriv (f : Frame E) (h : HasDerivAt L s y) :
     HasDerivAt (fun x => f.coord (L x) x) (f.tangent s) y := by
-  simpa only [Frame.coord, Frame.tangent, one_smul] using
-    (h.smul_const f.H).add ((hasDerivAt_id' y).smul_const f.V)
+  have hd := (h.smul_const f.H).add ((hasDerivAt_id' y).smul_const f.V)
+  rw [one_smul] at hd
+  exact hd
 
 theorem graph_smooth (f : Frame E) (h : ContDiffOn ℝ 1 L (Set.Icc (-δ) δ)) :
     ContDiffOn ℝ 1 (fun x => f.coord (L x) x) (Set.Icc (-δ) δ) :=
@@ -81,7 +82,7 @@ theorem Served.of_graph
   rw [left.eq_of_nhds, right.eq_of_nhds]
   exact path
 
-theorem Served.of_beam {v : Window} {a : ℝ} (beam : f.Beam S.radius d v L R)
+theorem Served.of_beam {v : Billiards.Optics.Window} {a : ℝ} (beam : f.Beam S.radius d v L R)
     (ha : a ∈ Set.Ioo (-2:ℝ) 2)
     (hy : y = v.a.1 + v.b.1 * a) (hz : z = v.a.2 + v.b.2 * a)
     (left : S.L =ᶠ[𝓝 y] fun u => f.coord (L u) u)

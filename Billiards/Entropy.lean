@@ -1,6 +1,8 @@
 module
 
 public import Billiards.EntropyOptics
+public import Billiards.EntropyDiscrete
+public import Billiards.EntropyPlane
 public import Billiards.EntropyEnumeration
 public import Billiards.EntropyMatching
 public import Billiards.EntropyFlow

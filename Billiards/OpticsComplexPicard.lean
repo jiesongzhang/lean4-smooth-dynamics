@@ -111,7 +111,8 @@ theorem Fits.slope (s : Scheme) (hρ : ‖ρ‖ < ε) :
       unfold height
       fun_prop
     have hx' : ‖x-center‖ < ε := by linarith [hv.side_bound hx]
-    exact (H.field_hol s hρ hx' (hv.height_bound hz)).comp (z,x) hc
+    exact DifferentiableAt.comp (f := fun p : ℂ × Point => (p.2,height v p.1))
+      (g := Function.uncurry (s.field ρ)) (z,x) (H.field_hol s hρ hx' (hv.height_bound hz)) hc
   · intro z hz x hx
     have hx' : ‖x-center‖ < ε := by linarith [hv.side_bound hx]
     exact (H.field_bound s hρ hx' (hv.height_bound hz)).trans H.le_const
