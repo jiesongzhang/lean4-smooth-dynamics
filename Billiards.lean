@@ -28,6 +28,7 @@ public import Billiards.Dyadic
 public import Billiards.Effective
 public import Billiards.EffectiveCutoff
 public import Billiards.EffectiveGluing
+public import Billiards.EffectiveODE
 public import Billiards.EffectiveRadial
 public import Billiards.EffectiveSeal
 public import Billiards.EffectiveWeights
@@ -311,3 +312,8 @@ public import Billiards.Walls
 #print axioms Billiards.Entropy.BeamChain.clock_from_vertices
 #print axioms Billiards.Optics.Rational.finite_error
 #print axioms Billiards.Optics.Rational.limit_error
+#print axioms Billiards.Optics.Window.euler_error
+#print axioms Billiards.Optics.GridField.lift
+#print axioms Billiards.Optics.Window.solution_names
+#print axioms Billiards.Optics.Rational.paired_solution
+#print axioms Billiards.Optics.Rational.reference_solution

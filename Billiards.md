@@ -137,15 +137,23 @@ from the harder question of computing the whole curve.
 
 1. [Rational optics](Billiards/OpticsRationalField.lean) gives rational
    approximants to the finite and limiting slope fields at rational
-   inputs, with proved error bounds. [The cutoff](Billiards/EffectiveCutoff.lean)
+   inputs, with proved error bounds. In [the ODE calculation](Billiards/EffectiveODE.lean),
+   `Optics.Window.solution_names` uses a rounded Euler scheme to turn a
+   grid algorithm for a slope field and names for the window data into
+   names for the ODE solution. The grid algorithm needs to work only
+   inside the optical box. The results `Optics.Rational.paired_solution`
+   and `Optics.Rational.reference_solution` use this scheme with the
+   two actual fields under the explicit `SweepNames` assumption on
+   the corresponding rational recurrence.
+2. [The cutoff](Billiards/EffectiveCutoff.lean)
    is evaluated using reciprocal search, exponentiation and certified
    Riemann sums, including at its flat endpoints.
-2. [`Gluing.OnDisks.effective`](Billiards/PatchEvaluation.lean) turns
+3. [`Gluing.OnDisks.effective`](Billiards/PatchEvaluation.lean) turns
    uniform samples of the individual masked corrections, listed by
    scale and padded with zeros, into a smooth name for the infinite
    sum. The [tail estimate](Billiards/Modulus.lean) and the [derivative
    sampler](Billiards/Jet.lean) are uniform in the derivative order.
-3. [`Optics.Gevrey.Seal.effective_install`](Billiards/EffectiveSeal.lean) treats the
+4. [`Optics.Gevrey.Seal.effective_install`](Billiards/EffectiveSeal.lean) treats the
    **Gevrey completion** with the longer collision schedule. Given names
    for the section scale and cap radius and local value algorithms for
    the two prepared Gevrey side graphs, it yields a regular periodic
@@ -153,16 +161,16 @@ from the harder question of computing the whole curve.
    differences](Billiards/WallSamples.lean) recover slopes without
    querying outside the strip. [Radial search](Billiards/EffectiveRadial.lean)
    uses strict inequalities, so it need not decide equality of real numbers.
-4. [`Flow.Family.computable_time`](Billiards/FlightNames.lean) adds
+5. [`Flow.Family.computable_time`](Billiards/FlightNames.lean) adds
    the lengths along the polygon at a single endpoint of each beam.
    [`Entropy.BeamChain.clock_from_vertices`](Billiards/CountNames.lean) computes
    the number of legs from the two head indices. The remaining numerical
    input is a uniform name for the vertex coordinates.
 
-**What remains.** For the actual tables one must prove the uniform
-computability statements for the reference and coupled optical solutions
-and supply the indexed numerical data to the correction and flight
-algorithms. For the quadratic schedule a proof of effective
+**What remains.** The rational sweep functions have certified error
+bounds. Their uniform computability in the signed-dyadic representation
+(`SweepNames`) and the assembly of the indexed numerical data for the
+actual corrections and flight vertices still need formal proofs. For the quadratic schedule a proof of effective
 parametrization must also use the appropriate smooth bounds. The
 simultaneous Gevrey estimates above use the longer schedule. Neither
 the existence of the smooth table nor local constancy of its clock
