@@ -167,13 +167,18 @@ from the harder question of computing the whole curve.
 5. [`Flow.Family.computable_time`](Billiards/FlightNames.lean) adds
    the lengths along the polygon at a single endpoint of each beam.
    [`Entropy.BeamChain.clock_from_vertices`](Billiards/CountNames.lean) computes
-   the number of legs from the two head indices. The remaining numerical
-   input is a uniform name for the vertex coordinates.
+   the number of legs from the two head indices.
+   [`Optics.Rational.optical_time`](Billiards/VertexClock.lean) computes
+   the duration directly from the two side points in the optical box
+   for a fixed rational radius and primitive recursive depth. The
+   intermediate cap vertices are obtained by the same rational sweep.
+   `window_time` specializes this computation to the initial point of
+   a numerical window.
 
 **What remains.** The next step is to apply the numerical ODE results
 to the windows and graph solutions chosen by the geometric construction.
 One must still produce the uniformly indexed data for the individual
-masked corrections and the flight vertices on these specific branches.
+masked corrections and the two side points on these specific branches.
 For the quadratic schedule the proof of effective parametrization must
 also use the appropriate smooth bounds. The simultaneous Gevrey
 estimates above use the longer schedule. Neither the existence of

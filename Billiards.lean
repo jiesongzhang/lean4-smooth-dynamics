@@ -39,6 +39,7 @@ public import Billiards.Entropy
 public import Billiards.EntropyAction
 public import Billiards.EntropyAssembly
 public import Billiards.EntropyBeams
+public import Billiards.EntropyBox
 public import Billiards.EntropyBudget
 public import Billiards.EntropyChart
 public import Billiards.EntropyChord
@@ -184,6 +185,7 @@ public import Billiards.OpticsSupply
 public import Billiards.OpticsTheorem
 public import Billiards.OpticsUniform
 public import Billiards.OpticsVariation
+public import Billiards.OpticsVertex
 public import Billiards.OpticsZeroReference
 public import Billiards.Oracle
 public import Billiards.Oval
@@ -262,6 +264,7 @@ public import Billiards.RestartSimulation
 public import Billiards.RestartSweep
 public import Billiards.RestartTables
 public import Billiards.RestartUniversal
+public import Billiards.RestartVertex
 public import Billiards.RestartWords
 public import Billiards.Restriction
 public import Billiards.Roots
