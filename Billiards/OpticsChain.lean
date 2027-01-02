@@ -1,4 +1,8 @@
-import Billiards.Optics
+module
+
+public import Billiards.Optics
+
+@[expose] public section
 
 /-!
 # Solving the Jacobi equations and exponential localization
@@ -54,7 +58,8 @@ theorem tail_tendsto : Tendsto tail atTop (𝓝 0) := by
   have hc : Tendsto (fun _ : ℕ => (2:ℝ)) atTop (𝓝 2) := tendsto_const_nhds
   have hp := tendsto_pow_atTop_nhds_zero_of_lt_one
     (show (0:ℝ) ≤ 1/2 by norm_num) (by norm_num)
-  simpa [tail] using hc.mul hp
+  change Tendsto (fun n : ℕ => 2 * ((1:ℝ)/2)^n) atTop (𝓝 0)
+  simpa only [mul_zero] using hc.mul hp
 
 variable {S T : ℤ → Site E} {ρ : ℝ} {x y : ℤ → E}
 

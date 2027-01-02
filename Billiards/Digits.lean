@@ -1,5 +1,7 @@
-import Mathlib.Analysis.Real.OfDigits
-import Mathlib.Tactic
+module
+
+public import Mathlib.Analysis.Real.OfDigits
+public import Mathlib.Tactic
 
 /-!
 # Fixed-coordinate tapes (§2.1)
@@ -8,6 +10,7 @@ The enumeration starts at zero. The paper's j(k) is idx k + 1.
 Even digits leave a full gap between consecutive children.
 The transition table plays no role in these formulas.
 -/
+@[expose] public section
 noncomputable section
 namespace Billiards.Coding
 

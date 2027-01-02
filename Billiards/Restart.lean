@@ -1,4 +1,6 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # Reversible one-tape machines and the restart construction
@@ -12,6 +14,8 @@ The restarted machine is total, including on tapes that never arise in the
 forward computation. Its time reversal exchanges the two copies of an
 ordinary state and backs up by the last move.
 -/
+
+@[expose] public section
 
 namespace Billiards.Restart
 

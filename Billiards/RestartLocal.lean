@@ -1,4 +1,6 @@
-import Billiards.Restart
+module
+
+public import Billiards.Restart
 
 /-!
 # Why injectivity of a one-tape step forces local reversibility
@@ -8,6 +10,8 @@ state and scanned symbol. By filling a common output tape in two ways one
 proves that an injective global step forces the move to factor through the
 new state. The map on local pairs is then itself injective.
 -/
+
+@[expose] public section
 
 namespace Billiards.Restart
 

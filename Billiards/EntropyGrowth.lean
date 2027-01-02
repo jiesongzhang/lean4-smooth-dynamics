@@ -154,6 +154,7 @@ theorem HasRecords.cover (H : HasRecords T S ε n b) (hne : S.Nonempty)
     exact mem_dynEntourage.mpr (fun i hi => hU (close a (c (tag a))
       (hc (tag a) a rfl).symm i hi))
 
+omit [MetricSpace X] in
 private theorem entropy_log_bound {U : SetRel X X} [U.IsSymm]
     (hS : Set.MapsTo T S S) (hne : S.Nonempty) (hn : 0 < n)
     {s : Finset X} (h : IsDynCoverOf T S U n (↑s : Set X)) :

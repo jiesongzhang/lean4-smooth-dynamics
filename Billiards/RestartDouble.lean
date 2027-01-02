@@ -1,4 +1,6 @@
-import Billiards.Restart
+module
+
+public import Billiards.Restart
 
 /-!
 # Restarting the same computation
@@ -11,6 +13,8 @@ The construction below doubles the ordinary states, makes the terminal
 state observable, and reverses the computation at that mark. Every
 transition is a single write followed by one move, including the reversal.
 -/
+
+@[expose] public section
 
 namespace Billiards.Restart
 

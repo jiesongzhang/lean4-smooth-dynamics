@@ -1,4 +1,6 @@
-import Billiards.Restart
+module
+
+public import Billiards.Restart
 
 /-!
 # Escape of the head
@@ -9,6 +11,8 @@ subword form an injective record of each distinct orbit point, since the
 complementary symbols have never been written. In particular escape holds
 also on infinite tapes.
 -/
+
+@[expose] public section
 
 namespace Billiards.Restart
 
@@ -119,7 +123,7 @@ theorem bounded_of_periodic (c : Config Q A)
   refine ⟨(Finset.range p).sup size, ?_⟩
   intro n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     by_cases hlt : n < p
     · exact Finset.le_sup (f := size) (Finset.mem_range.mpr hlt)
     · have hsm := ih (n - p) (by omega)
