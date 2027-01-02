@@ -88,7 +88,7 @@ private theorem lookup {Y : Type} [Finite Y] (code : Y → ℕ × ℕ)
       by_cases h : y = i
       · subst y
         simp
-      · rw [if_neg (hinj.ne h)]
+      · simp only [ite_eq_right (hinj.ne h)]
         exact hv y ((Finset.mem_insert.mp hy).resolve_left h)
   obtain ⟨F,hF,he⟩ := aux Finset.univ
   exact ⟨F,hF,fun y ↦ he y (Finset.mem_univ y)⟩
@@ -136,7 +136,7 @@ theorem instruction (h : Readable P c) (v : Q × A → ℕ) :
   obtain ⟨F,hF,hv⟩ := lookup code he v
   have hk := h.digit.comp (Computable.id.pair h.head)
   have ht : Computable (fun x ↦ (P.alphabet.digit ((c x).tape (c x).head)).val) := by
-    simpa only [cell_idx] using hk
+    simpa only [cell_idx,id_eq] using hk
   apply (hF.to_comp.comp (h.state.pair ht)).of_eq
   intro x
   exact hv ((c x).state,(c x).tape (c x).head)
