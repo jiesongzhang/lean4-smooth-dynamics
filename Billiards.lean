@@ -345,3 +345,5 @@ public import Billiards.Walls
 #print axioms Billiards.Entropy.BeamChain.clock_from_offsets
 #print axioms Billiards.Entropy.BeamChain.matched_names
 #print axioms Billiards.Entropy.BeamChain.clock_from_tapes
+#print axioms Billiards.Entropy.Readable.after
+#print axioms Billiards.Entropy.Readable.initial

@@ -1,6 +1,7 @@
 module
 
 public import Billiards.ReferenceClock
+public import Billiards.Universal
 
 /-!
 # The matched windows from the numerical tape data
@@ -61,6 +62,108 @@ theorem Readable.width (h : Readable P c) {n : X → ℕ} (hn : Computable n) :
     (mul.comp (Computable.const P.b) hn))
     (mul.comp (Computable.const 2) (Computable.succ.comp h.head)))
 
+namespace Readable
+
+theorem initial (U : UniversalReduction.Input)
+    (D : Parameters U.machine.A U.machine.Q U.machine.blank δ) :
+    Readable D (fun x : Compiler.Program × ℕ ↦ U.machine.start x.1 x.2) :=
+  ⟨Computable.const (idx 0),Computable.const (D.label U.machine.source),
+    (U.lookup (fun a ↦ (D.alphabet.digit a).val)).to_comp⟩
+
+/- One finite instruction preserves numerical access to the tape. -/
+private theorem lookup {Y : Type} [Finite Y] (code : Y → ℕ × ℕ)
+    (hinj : Function.Injective code) (v : Y → ℕ) :
+    ∃ F : ℕ × ℕ → ℕ, Primrec F ∧ ∀ y, F (code y) = v y := by
+  classical
+  let _ := Fintype.ofFinite Y
+  have aux : ∀ s : Finset Y, ∃ F : ℕ × ℕ → ℕ, Primrec F ∧ ∀ y ∈ s, F (code y) = v y := by
+    intro s
+    induction s using Finset.induction_on with
+    | empty => exact ⟨_,Primrec.const 0,by simp⟩
+    | @insert i s _ ih =>
+      obtain ⟨F,hF,hv⟩ := ih
+      refine ⟨fun z ↦ if z = code i then v i else F z,
+        Primrec.ite (Primrec.eq.comp Primrec.id (Primrec.const (code i))) (Primrec.const _) hF,?_⟩
+      intro y hy
+      by_cases h : y = i
+      · subst y
+        simp
+      · rw [if_neg (hinj.ne h)]
+        exact hv y ((Finset.mem_insert.mp hy).resolve_left h)
+  obtain ⟨F,hF,he⟩ := aux Finset.univ
+  exact ⟨F,hF,fun y ↦ he y (Finset.mem_univ y)⟩
+
+private def moveIndex (z : ℕ × ℕ) : ℕ :=
+  if z.2 = 1 then z.1 else
+  if z.2 = 0 then
+    if z.1 = 0 then 1 else if z.1 % 2 = 0 then z.1 - 2 else z.1 + 2
+  else if z.1 % 2 = 0 then z.1 + 2 else z.1 - 2
+
+private theorem moveIndex_prim : Primrec moveIndex := by
+  have hf : Primrec (fun z : ℕ × ℕ ↦ z.1) := Primrec.fst
+  have hs : Primrec (fun z : ℕ × ℕ ↦ z.2) := Primrec.snd
+  have even := Primrec.eq.comp (Primrec.nat_mod.comp hf (Primrec.const 2)) (Primrec.const 0)
+  have up := Primrec.nat_add.comp hf (Primrec.const 2)
+  have down := Primrec.nat_sub.comp hf (Primrec.const 2)
+  exact Primrec.ite (Primrec.eq.comp hs (Primrec.const 1)) hf
+    (Primrec.ite (Primrec.eq.comp hs (Primrec.const 0))
+      (Primrec.ite (Primrec.eq.comp hf (Primrec.const 0)) (Primrec.const 1)
+        (Primrec.ite even down up)) (Primrec.ite even up down))
+
+set_option maxHeartbeats 600000 in
+private theorem moveIndex_eq (k u : ℤ) (h : |u| ≤ 1) :
+    moveIndex (idx k,(u+1).toNat) = idx (k+u) := by
+  have b := abs_le.mp h
+  unfold moveIndex idx
+  split_ifs <;> omega
+
+private def readAfter (z : (ℕ × ℕ) × ℕ × ℕ) : ℕ :=
+  if z.1.1 = z.1.2 then z.2.1 else z.2.2
+
+private theorem readAfter_prim : Primrec readAfter :=
+  Primrec.ite (Primrec.eq.comp (Primrec.fst.comp Primrec.fst) (Primrec.snd.comp Primrec.fst))
+    (Primrec.fst.comp Primrec.snd) (Primrec.snd.comp Primrec.snd)
+
+variable [Finite Q] [Finite A]
+
+theorem instruction (h : Readable P c) (v : Q × A → ℕ) :
+    Computable (fun x ↦ v ((c x).state,(c x).tape (c x).head)) := by
+  let code (y : Q × A) := (P.label y.1,(P.alphabet.digit y.2).val)
+  have he : Function.Injective code := by
+    intro y z hy
+    exact Prod.ext (P.label.injective (congrArg Prod.fst hy))
+      (P.alphabet.digit.injective (Fin.ext (congrArg Prod.snd hy)))
+  obtain ⟨F,hF,hv⟩ := lookup code he v
+  have hk := h.digit.comp (Computable.id.pair h.head)
+  have ht : Computable (fun x ↦ (P.alphabet.digit ((c x).tape (c x).head)).val) := by
+    simpa only [cell_idx] using hk
+  apply (hF.to_comp.comp (h.state.pair ht)).of_eq
+  intro x
+  exact hv ((c x).state,(c x).tape (c x).head)
+
+theorem after (h : Readable P c) (T : Table Q A) :
+    Readable P (fun x ↦ T.step (c x)) := by
+  have hm := h.instruction (fun y ↦ (T.move (T.pair y).1 + 1).toNat)
+  have hw := h.instruction (fun y ↦ (P.alphabet.digit (T.pair y).2).val)
+  refine ⟨?_,h.instruction (fun y ↦ P.label (T.pair y).1),?_⟩
+  · apply (moveIndex_prim.to_comp.comp (h.head.pair hm)).of_eq
+    intro x
+    exact moveIndex_eq _ _ (T.unitMove _)
+  · have hp : Computable (fun z : X × ℕ ↦ (z.2,idx (c z.1).head)) :=
+      Computable.snd.pair (h.head.comp Computable.fst)
+    apply (readAfter_prim.to_comp.comp (hp.pair ((hw.comp Computable.fst).pair h.digit))).of_eq
+    intro z
+    have e : cell z.2 = (c z.1).head ↔ z.2 = idx (c z.1).head := by
+      constructor
+      · intro eq
+        rw [← eq,idx_cell]
+      · intro eq
+        rw [eq,cell_idx]
+    simp only [Table.step,write,e,readAfter]
+    split <;> rfl
+
+end Readable
+
 namespace BeamChain
 variable {T : Table Q A} {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {f : Frame E} (S : BeamChain T δ blank f)
@@ -80,8 +183,8 @@ theorem matched_names (h : Readable S.P c) (k : Readable S.P (fun x ↦ T.step (
 variable [CompleteSpace E] {r : ℚ} {O : Oval E}
   {hr : |(r:ℝ)| ≤ (1:ℝ)/1024} {L R : ℝ → ℝ}
 
-theorem clock_from_tapes (H : Installed S.sides O) (route : S.Routing)
-    (h : Readable S.P c) (k : Readable S.P (fun x ↦ T.step (c x)))
+theorem clock_from_tapes [Finite Q] [Finite A] (H : Installed S.sides O) (route : S.Routing)
+    (h : Readable S.P c)
     (er : S.sides.radius = (r:ℝ)) (ref : f.Reference hr L R)
     (I : X → SmallBeams) (ha : ∀ x, (I x).a = S.offsets (c x))
     (hl : ∀ x, S.sides.L ((S.beams.src (address (c x))).point 0) =
@@ -89,6 +192,7 @@ theorem clock_from_tapes (H : Installed S.sides O) (route : S.Routing)
     (hu : ∀ x, S.sides.R ((S.beams.dst (address (c x))).point 0) =
       f.coord (R (I x).a.2) (I x).a.2) :
     Names (fun x ↦ (S.returnFamily H H.height_bound route).time (address (c x))) := by
+  have k := h.after T
   have hn : PairNames (fun x ↦ (I x).a) := by
     simp only [ha]
     exact (S.matched_names h k).1
