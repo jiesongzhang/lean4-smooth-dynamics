@@ -47,6 +47,7 @@ theorem y_eq (f : Frame E) (x t : ℝ) :
 
 variable {L R C : Wall}
 
+set_option maxHeartbeats 600000 in
 theorem trackField (f : Frame E) (hs : IsCompact S) (hr : ContDiff ℝ ∞ r)
     (hL : Global L.g) (hR : Global R.g) (hC : Global C.g) :
     Track S r (fun t x => field f L R C (x • direction f t)) := by

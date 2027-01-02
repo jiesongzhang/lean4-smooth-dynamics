@@ -2,15 +2,7 @@ module
 
 public import Billiards.EntropyPeriodicLegs
 public import Billiards.RestartFlowOmega
-public import Billiards.Universal
-public import Billiards.Joined
-public import Billiards.EntropyConclusion
 
-@[expose] public section
-
-noncomputable section
-
--- FilePart_Limit
 /-! # The vertical omega-limit criterion, §5
 
 For nonperiodic inputs we use the late visits to central flights of the
@@ -18,6 +10,9 @@ long optical chains. For periodic inputs we use the *closed* finite union
 of flight segments, which includes incoming endpoint velocities.
 -/
 
+@[expose] public section
+
+noncomputable section
 namespace Billiards.Entropy.BeamChain
 
 open Billiards.Flow Billiards.Coding Billiards.Restart Billiards.Optics Filter
@@ -96,116 +91,3 @@ theorem nonhalting_iff_vertical [Finite Q] [Finite A] {halts : Prop}
   rw [S.vertical_omega_iff H routing c, restart]
 
 end Billiards.Entropy.BeamChain
-
--- FilePart_Universal
-/-!
-# One dyadic reduction for three dynamical observations
-
-On the very same valid inputs, containing the vertical orbit in the
-omega-limit set tests *nonhalting*. Even a semidecision procedure agreeing
-with this test just on the encoded dyadics would suffice to enumerate the
-complement of the halting problem.
--/
-
-namespace Billiards.Entropy
-
-open Billiards.Optics Billiards.Flow Billiards.Restart Billiards.UniversalReduction
-open Billiards.Restart.Compiler (Program)
-open Filter
-
-variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
-  {δ : ℝ} {f : Frame E} {O : Oval E} (U : Input)
-  (S : BeamChain U.machine.table δ U.machine.blank f) (H : Installed S.sides O)
-  (routing : S.Routing)
-
-def VerticalLimit (O : Oval E) (f : Frame E) (ρ : ℝ) (d : ℕ × ℕ) : Prop :=
-  project f '' Vertical f.vertical ρ ⊆
-    omegaLimit atTop (billiard O f) {Billiards.launch (value d)}
-
-include H routing
-
-theorem vertical_on_input (p : Program) (n : ℕ) :
-    ¬ (Nat.Partrec.Code.eval p n).Dom ↔
-      VerticalLimit O f S.sides.radius (reduction U S.P n p) := by
-  let _ := U.machine.finiteQ
-  let _ := U.machine.finiteA
-  rw [VerticalLimit, value_reduction]
-  exact S.nonhalting_iff_vertical H routing (U.machine.start p n) (U.machine.periodic p n)
-
-theorem three_tests (p : Program) (n : ℕ) :
-    let d := reduction U S.P n p
-    let halts := (Nat.Partrec.Code.eval p n).Dom
-    (halts ↔ Reaches (billiard O f) (detector U S.P) d) ∧
-    (halts ↔ Periodic (billiard O f) d) ∧
-    (¬ halts ↔ VerticalLimit O f S.sides.radius d) := by
-  obtain ⟨h₁,h₂⟩ := same_inputs U S.P (S.beamReturn H H.height_bound routing) n p
-  exact ⟨h₁,h₂,vertical_on_input U S H routing p n⟩
-
-theorem vertical_not_re (n : ℕ) (F : (ℕ × ℕ) → Prop)
-    (agrees : ∀ p : Program, F (reduction U S.P n p) ↔
-      VerticalLimit O f S.sides.radius (reduction U S.P n p)) :
-    ¬ REPred F := by
-  intro h
-  apply ComputablePred.halting_problem_not_re n
-  have pred : REPred (fun p => F (reduction U S.P n p)) := by
-    unfold REPred at h ⊢
-    exact h.comp (reduction_computable U S.P n)
-  exact pred.of_eq (fun p => (agrees p).trans (vertical_on_input U S H routing p n).symm)
-
-end Billiards.Entropy
-
--- FilePart_OneTable
-/-!
-# The same table for the three tests and both entropy conclusions
-
-The parameters of the reversible machine, section and optical construction
-in this theorem are existentially quantified. The set on which the collision
-entropy is measured uses the boundary hits of actual physical histories.
--/
-
-namespace Billiards.Entropy
-
-open Billiards.Restart Billiards.Coding Billiards.Flow Billiards.UniversalReduction
-open Billiards.Restart.Compiler (Program)
-
-def DiameterCriterion (O : Oval Plane) (ρ : ℝ) (e : Program × ℕ → ℕ × ℕ) : Prop :=
-  0 < ρ ∧
-  (∀ p ∈ Vertical standardFrame.vertical ρ,
-    physical O (2*diameterTime ρ) (project standardFrame p) = project standardFrame p) ∧
-  (∀ p n, ¬ (Nat.Partrec.Code.eval p n).Dom ↔ VerticalLimit O standardFrame ρ (e (p,n))) ∧
-  (∀ n (F : (ℕ × ℕ) → Prop),
-    (∀ p, F (e (p,n)) ↔ VerticalLimit O standardFrame ρ (e (p,n))) → ¬ REPred F)
-
-theorem diameter_test {δ : ℝ} (U : Input)
-    (P : Parameters U.machine.A U.machine.Q U.machine.blank δ)
-    (D : PhysicalTable P U.machine.table) :
-    DiameterCriterion D.O D.chain.sides.radius (fun x => reduction U P x.2 x.1) := by
-  refine ⟨D.installed.positive, ?_, ?_, ?_⟩
-  · intro p hp
-    rw [physical, billiard, standardFrame_full.embed_project,
-      vertical_periodic D.installed.circular D.installed.positive hp]
-  · intro p n
-    have h := vertical_on_input U D.chain D.installed D.routing p n
-    rwa [D.data] at h
-  · intro n F
-    have h := vertical_not_re U D.chain D.installed D.routing n F
-    rwa [D.data] at h
-
-theorem same_table_dynamics :
-    ∃ (a : ℕ) (U : Input) (P : Parameters U.machine.A U.machine.Q U.machine.blank ((2:ℝ)^a)⁻¹)
-      (D : PhysicalTable P U.machine.table),
-      let K := closure (D.chain.hits D.O)
-      let e := fun x : Program × ℕ => reduction U P x.2 x.1
-      Function.Injective (fun x => value (e x)) ∧
-      UniversalBilliard D.O ((2:ℝ)^a)⁻¹ (detector U P) e ∧
-      DiameterCriterion D.O D.chain.sides.radius e ∧
-      CollisionData D.O K ∧ SuspensionData D.O K := by
-  obtain ⟨a,U,P,D,γ,_,_,_,hc,hi,hb⟩ := one_table
-  let _ := U.machine.finiteQ
-  let _ := U.machine.finiteA
-  let c : Config U.machine.Q U.machine.A := ⟨fun _ => U.machine.blank,U.machine.source,0⟩
-  rw [← D.chain.hits_eq D.installed D.routing] at hc
-  exact ⟨a,U,P,D,hi,hb,diameter_test U P D,hc,
-    D.chain.suspended_hits D.installed D.routing c⟩
-
-end Billiards.Entropy

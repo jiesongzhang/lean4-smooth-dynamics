@@ -26,6 +26,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [ProperSpa
 
 namespace Seal
 
+set_option maxHeartbeats 500000 in
 theorem install (plane : Full f) (hr : 0 < ρ) (hs : |ρ| ≤ 1/1024)
     {hδ : 0 < δ} (hδ' : δ ≤ 1/64)
     (p : Prepared hδ A B) (hA : OnStrip δ A) (hB : OnStrip δ B) :

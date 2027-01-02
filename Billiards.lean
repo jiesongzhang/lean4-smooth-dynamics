@@ -2,6 +2,7 @@ module
 
 public import Billiards.Angle
 public import Billiards.AngleBudget
+public import Billiards.Arithmetic
 public import Billiards.Body
 public import Billiards.BoundaryNames
 public import Billiards.Brackets
@@ -24,6 +25,7 @@ public import Billiards.Directions
 public import Billiards.DiskPatches
 public import Billiards.Dyadic
 public import Billiards.Effective
+public import Billiards.EffectiveCutoff
 public import Billiards.EffectiveGluing
 public import Billiards.EffectiveRadial
 public import Billiards.EffectiveWeights
@@ -85,6 +87,7 @@ public import Billiards.EntropyUnique
 public import Billiards.EntropyUniversal
 public import Billiards.EntropyWalk
 public import Billiards.EuclideanLength
+public import Billiards.ExpNames
 public import Billiards.ExtendWall
 public import Billiards.Extension
 public import Billiards.Field
@@ -186,6 +189,7 @@ public import Billiards.Perturbation
 public import Billiards.PhysicalTable
 public import Billiards.Precision
 public import Billiards.Products
+public import Billiards.Quadrature
 public import Billiards.Quantitative
 public import Billiards.Radial
 public import Billiards.RayTest
@@ -258,6 +262,7 @@ public import Billiards.Serialization
 public import Billiards.Signed
 public import Billiards.Simulation
 public import Billiards.SmoothMax
+public import Billiards.SquareBudget
 public import Billiards.Support
 public import Billiards.Surface
 public import Billiards.Table

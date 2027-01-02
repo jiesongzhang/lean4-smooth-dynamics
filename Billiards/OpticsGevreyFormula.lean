@@ -24,7 +24,7 @@ theorem cap_jets {ρ : ℝ} (hr : 0 < ρ) :
   let S := {x : ℝ | |x| ≤ (Rounding.capCollar hr).b}
   have hs : IsCompact S := by
     rw [show S = Icc (-(Rounding.capCollar hr).b) (Rounding.capCollar hr).b from
-      Set.ext fun _ => abs_le]
+      Set.ext fun x => by simp only [S,mem_setOf_eq,mem_Icc,abs_le]]
     exact isCompact_Icc
   let g := fun x : ℝ => ρ^2-x^2
   have hg : Jets S g := by
@@ -38,7 +38,8 @@ theorem cap_jets {ρ : ℝ} (hr : 0 < ρ) :
   have hp := power_jets (hs.image_of_continuousOn hg.continuousOn)
     (by rintro _ ⟨x,hx,rfl⟩; exact hu x hx) (by norm_num : |(1:ℝ)/2| ≤ 1)
   have ht := hp.comp hg hs (mapsTo_image g S)
-  simpa only [power,← Real.sqrt_eq_rpow,Rounding.cap,g] using (const_jets S (-1)).sub ht
+  change Jets S (fun x => -1 - Real.sqrt (g x))
+  simpa only [power,← Real.sqrt_eq_rpow] using (const_jets S (-1)).sub ht
 
 namespace Seal
 

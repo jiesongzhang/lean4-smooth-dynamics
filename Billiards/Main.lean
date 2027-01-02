@@ -45,6 +45,7 @@ theorem rules_and_entropy (A Q : Type) [Finite A] [Finite Q] [Nonempty Q]
   exact ⟨T,D,ht,D.rule_data ⟨fun _ ↦ blank,Classical.arbitrary Q,0⟩⟩
 
 
+set_option maxHeartbeats 1800000 in
 /-- One fixed oval for finite instruction tables and finite tapes.
 The set K here is the closure of the physical impacts. The same
 input supplies all three dynamical tests. -/
