@@ -1,6 +1,6 @@
 name = "smoothDynamics"
 version = "0.1.0"
-defaultTargets = ["SmoothDynamics"]
+defaultTargets = ["Billiards", "SmoothDynamics"]
 
 [[require]]
 name = "mathlib"
@@ -10,3 +10,6 @@ rev = "v4.36.0"
 [[lean_lib]]
 name = "SmoothDynamics"
 moreLeanArgs = ["-Dweak.linter.mathlibStandardSet=true", "-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "Billiards"
