@@ -101,14 +101,16 @@ theorem Planar.angles_C1 (h : Planar f) (D : Row E) :
     ContDiffAt ℂ 1 angles (projectRow f D) := by
   have ha : 0 < ‖D.a‖ := lt_of_lt_of_le zero_lt_one D.leftLength
   have hb : 0 < ‖D.b‖ := lt_of_lt_of_le zero_lt_one D.rightLength
+  have h₁ : ContDiffAt ℂ 1 direction (projectRow f D).1 := direction_C1 (h.regular ha)
+  have h₂ : ContDiffAt ℂ 1 direction (projectRow f D).2 := direction_C1 (h.regular hb)
   have hd : ContDiffAt ℂ 1 (fun p : Point × Point => direction p.1 + direction p.2)
       (projectRow f D) :=
-    ((direction_C1 (h.regular ha)).comp _ contDiffAt_fst).add
-      ((direction_C1 (h.regular hb)).comp _ contDiffAt_snd)
+    (h₁.comp (projectRow f D) contDiffAt_fst).add (h₂.comp (projectRow f D) contDiffAt_snd)
   have hs : square (direction (proj f D.a) + direction (proj f D.b)) ∈ Complex.slitPlane := by
     rw [h.normalize ha, h.normalize hb, ← proj_add]
     exact h.regular (row_nonzero D)
-  exact (direction_C1 hs).comp _ hd
+  exact ContDiffAt.comp (f := fun p : Point × Point => direction p.1 + direction p.2)
+    (g := direction) (projectRow f D) (direction_C1 hs) hd
 
 theorem Planar.angles_bound (h : Planar f) (D : Row E) :
     ‖angles (projectRow f D)‖ ≤ 1 := by

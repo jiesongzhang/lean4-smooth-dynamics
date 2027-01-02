@@ -39,7 +39,7 @@ theorem flat_term (k : ℕ) (i : ι) {x : ℝ} (hx : x ∉ (B i).enlarged) :
 theorem series (k : ℕ) (x : ℝ) :
     iteratedFDeriv ℝ k (correction f) x = ∑' i, iteratedFDeriv ℝ k (f i) x :=
   iteratedFDeriv_tsum_apply (N := ⊤) (v := fun j i ↦ major C M j * (B i).width)
-    S.smooth (fun j _ ↦ S.width_summable.mul_left _)
+    S.smooth (fun _ _ ↦ S.width_summable.mul_left _)
     (fun j i y _ ↦ S.dominates j i y) (k := k) le_top x
 
 theorem flat (k : ℕ) {x : ℝ} (hx : ∀ i, x ∉ (B i).enlarged) :
@@ -83,9 +83,9 @@ theorem remainder_eq (s : Finset ι) :
       (fun hy ↦ Set.disjoint_left.mp (S.sep hj).disjoint hy hi)
     rw [(S.remainder s).on_beam i hi,S.on_beam i hi]
     by_cases hi' : i ∈ s
-    · rw [if_pos hi',Finset.sum_eq_single_of_mem i hi' (fun j _ ↦ hh j)]
+    · rw [ite_eq_left hi',Finset.sum_eq_single_of_mem i hi' (fun j _ ↦ hh j)]
       exact zero_add _
-    · rw [if_neg hi',Finset.sum_eq_zero (fun j hj ↦ hh j (fun he ↦ hi' (he ▸ hj))),add_zero]
+    · rw [ite_eq_right hi',Finset.sum_eq_zero (fun j hj ↦ hh j (fun he ↦ hi' (he ▸ hj))),add_zero]
   · push Not at h
     have eq : ∀ i, f i x = 0 := fun i ↦ S.support i x (h i)
     have eq' : ∀ i, (if i ∈ s then (0 : ℝ → ℝ) else f i) x = 0 :=

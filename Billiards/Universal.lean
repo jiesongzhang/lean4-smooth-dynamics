@@ -54,10 +54,14 @@ theorem joint_computable :
     (U.lookup (fun a ↦ (P.alphabet.digit a).val)).to_comp P.label U.machine.source 0
     ⟨1,P.a⟩ U.computable.to_comp
 
-theorem reduction_computable (n : ℕ) : Computable (reduction U P n) := by
-  have h : Computable (fun p : Program ↦ (p,n)) :=
+theorem fix_input {X Y : Type} [Primcodable X] [Primcodable Y] (f : ℕ → X → Y)
+    (hf : Computable (fun x : X × ℕ ↦ f x.2 x.1)) (n : ℕ) : Computable (f n) := by
+  have h : Computable (fun p : X ↦ (p,n)) :=
     (Primrec.pair Primrec.id (Primrec.const n)).to_comp
-  exact (joint_computable U P).comp h
+  exact hf.comp h
+
+theorem reduction_computable (n : ℕ) : Computable (reduction U P n) :=
+  fix_input (reduction U P) (joint_computable U P) n
 
 theorem pullback (n : ℕ) {F : (ℕ × ℕ) → Prop} (h : ComputablePred F) :
     ComputablePred (fun p ↦ F (reduction U P n p)) := by

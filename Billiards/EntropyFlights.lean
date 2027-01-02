@@ -75,7 +75,7 @@ theorem flight_cont (hc : ContinuousOn F K) : ContinuousOn (flightTime F) K := b
   have h : ContinuousOn (fun z : E × E => (F z).1) K := continuous_fst.comp_continuousOn hc
   have h' : ContinuousOn (fun z : E × E => ‖z.1 - (F z).1‖) K :=
     (continuous_fst.continuousOn.sub h).norm
-  simpa only [flightTime, dist_eq_norm] using h'
+  exact h'.congr (fun _ _ => dist_eq_norm _ _)
 
 omit [InnerProductSpace ℝ E] in
 theorem flight_upper {z : E × E} (hz : ‖z‖ ≤ 2) (hf : ‖F z‖ ≤ 2) :

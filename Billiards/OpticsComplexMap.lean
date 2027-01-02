@@ -88,7 +88,8 @@ theorem Regular.hol (h : Regular ρ p) (hx : ‖x‖ ≤ 2) (hy : ‖y‖ ≤ 2)
   obtain ⟨_,_,_,hc,hr,_,hp⟩ := h
   exact hc.hol _ (step_size hr hp hx hy hz)
 
-theorem step_hol {a : ℂ} {r : ℂ → ℂ} {D : ℂ → Inputs} {X Y Z : ℂ → Point}
+theorem step_hol {U : Type*} [NormedAddCommGroup U] [NormedSpace ℂ U]
+    {a : U} {r : U → ℂ} {D : U → Inputs} {X Y Z : U → Point}
     (h : Regular (r a) (D a))
     (hr : DifferentiableAt ℂ r a) (hD : DifferentiableAt ℂ D a)
     (hX : DifferentiableAt ℂ X a) (hY : DifferentiableAt ℂ Y a)

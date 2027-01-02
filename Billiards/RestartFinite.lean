@@ -55,8 +55,8 @@ def movement (i : ℤ) : ℕ := if i < 0 then 1 else if 0 < i then 2 else 0
 
 theorem movement_correct {i : ℤ} (h : |i| ≤ 1) : delta (movement i) = i := by
   rw [abs_le] at h
-  unfold movement delta
-  split_ifs <;> omega
+  have e : i = -1 ∨ i = 0 ∨ i = 1 := by omega
+  rcases e with rfl | rfl | rfl <;> norm_num [movement, delta]
 
 variable {q : Q} {a : A} (s : Numbering q) (b : Numbering a) (M : RawTable Q A)
 
@@ -86,7 +86,7 @@ theorem numbered_step (c : Config Q A) :
   rw [e]
   apply Config.same
   · funext i
-    simp [numbered, RawTable.step, instruction, p, write, apply_ite]
+    by_cases hi : i = c.head <;> simp [numbered, RawTable.step, instruction, p, write, hi]
   · rfl
   · exact congrArg (c.head + ·) (movement_correct (M.unitMove p))
 

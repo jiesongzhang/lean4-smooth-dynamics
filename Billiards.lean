@@ -8,6 +8,7 @@ public import Billiards.Convex
 public import Billiards.Cutoff
 public import Billiards.Cylinders
 public import Billiards.Digits
+public import Billiards.DiskPatches
 public import Billiards.Dyadic
 public import Billiards.Effective
 public import Billiards.Embedding
@@ -17,6 +18,7 @@ public import Billiards.EntropyAssembly
 public import Billiards.EntropyBeams
 public import Billiards.EntropyBudget
 public import Billiards.EntropyChord
+public import Billiards.EntropyCircular
 public import Billiards.EntropyCount
 public import Billiards.EntropyEuclidean
 public import Billiards.EntropyFlights
@@ -30,9 +32,11 @@ public import Billiards.EntropyOrbit
 public import Billiards.EntropyOval
 public import Billiards.EntropyPhase
 public import Billiards.EntropyPieces
+public import Billiards.EntropyPortions
 public import Billiards.EntropyReflection
 public import Billiards.EntropyRoof
 public import Billiards.EntropyScale
+public import Billiards.EntropySection
 public import Billiards.EntropyShadow
 public import Billiards.EntropySmooth
 public import Billiards.EntropySuspension
@@ -43,6 +47,7 @@ public import Billiards.EntropyUnique
 public import Billiards.Gluing
 public import Billiards.Intervals
 public import Billiards.Leibniz
+public import Billiards.LineCurvature
 public import Billiards.Modulus
 public import Billiards.Optics
 public import Billiards.OpticsBeam
@@ -50,7 +55,11 @@ public import Billiards.OpticsCaps
 public import Billiards.OpticsCauchy
 public import Billiards.OpticsChain
 public import Billiards.OpticsCompare
+public import Billiards.OpticsComplexAgree
+public import Billiards.OpticsComplexCaps
 public import Billiards.OpticsComplexChain
+public import Billiards.OpticsComplexLayout
+public import Billiards.OpticsComplexLimit
 public import Billiards.OpticsComplexMap
 public import Billiards.OpticsComplexODE
 public import Billiards.OpticsComplexParam
@@ -68,6 +77,7 @@ public import Billiards.OpticsSides
 public import Billiards.OpticsStability
 public import Billiards.OpticsUniform
 public import Billiards.Packing
+public import Billiards.Paired
 public import Billiards.Parameters
 public import Billiards.Realization
 public import Billiards.Restart
@@ -79,6 +89,8 @@ public import Billiards.RestartDouble
 public import Billiards.RestartEffective
 public import Billiards.RestartEscape
 public import Billiards.RestartFinite
+public import Billiards.RestartFlowMotion
+public import Billiards.RestartFlowPolygon
 public import Billiards.RestartHistory
 public import Billiards.RestartInput
 public import Billiards.RestartInterpreter
@@ -92,7 +104,9 @@ public import Billiards.RestartTables
 public import Billiards.RestartUniversal
 public import Billiards.RestartWords
 public import Billiards.Restriction
+public import Billiards.Rounding
 public import Billiards.Simulation
 public import Billiards.Support
+public import Billiards.Surface
 public import Billiards.Tail
 public import Billiards.Universal
