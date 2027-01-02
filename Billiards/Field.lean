@@ -31,8 +31,12 @@ theorem wall_pos (W : Wall) (A B : E → ℝ) (ha : ContDiff ℝ ∞ A) (hb : Co
     exact graph_pos W.smooth W.second _ _ _ _ _ (hn v hv)
 
 theorem field_positive : Positive (field f L R C) := by
-  have hx : ContDiff ℝ ∞ (X f) := by unfold X; fun_prop
-  have hy : ContDiff ℝ ∞ (Y f) := by unfold Y; fun_prop
+  have hx : ContDiff ℝ ∞ (X f) := by
+    rw [show X f = ⇑(innerSL ℝ f.H) from funext fun p ↦ real_inner_comm p f.H]
+    exact (innerSL ℝ f.H).contDiff
+  have hy : ContDiff ℝ ∞ (Y f) := by
+    rw [show Y f = ⇑(innerSL ℝ f.V) from funext fun p ↦ real_inner_comm p f.V]
+    exact (innerSL ℝ f.V).contDiff
   have lx (p v : E) (t : ℝ) : X f (p+t • v) = X f p + t*X f v := by
     simp only [X,inner_add_left,real_inner_smul_left]
   have ly (p v : E) (t : ℝ) : Y f (p+t • v) = Y f p + t*Y f v := by

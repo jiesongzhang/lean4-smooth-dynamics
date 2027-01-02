@@ -79,7 +79,7 @@ theorem observe (hδ : δ ≤ 1/64) (hz' : z ∈ Set.Ioo (-δ) δ)
   · refine ⟨_, At.free ((h.entry hy).clear ht before), ?_⟩
     rw [aim, horizontal]
     simp only [Sample, X_coord, Y_coord]
-    exact ⟨fun ht' e => by linarith, fun _ _ => Or.inl rfl⟩
+    exact ⟨fun ht' e => by linarith, fun _ _ => Or.inl trivial⟩
   rcases lt_or_ge (t - entryTime f P) (subtotal P n) with middle | last
   · obtain ⟨i, hi, hlo, hhi⟩ := in_leg P n (by linarith) middle
     let s := t - (entryTime f P + subtotal P i)
@@ -103,7 +103,7 @@ theorem observe (hδ : δ ≤ 1/64) (hz' : z ∈ Set.Ioo (-δ) δ)
       rw [vertex, outgoing, ite_eq_left rfl, hb, horizontal]
       rw [exitTime, hb, X_coord] at hs'
       simp only [Sample, X_coord, Y_coord]
-      exact ⟨fun _ e => by linarith, fun _ _ => Or.inr rfl⟩
+      exact ⟨fun _ e => by linarith, fun _ _ => Or.inr trivial⟩
 
 end Polygon
 end Billiards.Flow

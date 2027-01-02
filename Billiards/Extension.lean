@@ -17,7 +17,7 @@ namespace Billiards.Rounding
 open Set
 open scoped ContDiff Topology
 
-def collar (hδ : 0 < δ) : Collar := ⟨δ,2*δ,hδ,by linarith⟩
+def collar {δ : ℝ} (hδ : 0 < δ) : Collar := ⟨δ,2*δ,hδ,by linarith⟩
 
 structure Arc (J : Collar) (g : ℝ → ℝ) : Prop where
   smooth : ∀ t, |t| ≤ J.b → ContDiffAt ℝ ∞ g t
@@ -39,7 +39,7 @@ theorem velocity_smooth : ContDiff ℝ ∞ (velocity J g) := by
   have ha : ContDiff ℝ ∞ (deriv g ∘ J.clip) := by
     rw [contDiff_iff_contDiffAt]
     intro t
-    exact (show ContDiffAt ℝ ∞ (deriv g) (J.clip t) from (h.smooth _ (J.clip_range t)).deriv').comp t J.clip_smooth.contDiffAt
+    exact (show ContDiffAt ℝ ∞ (deriv g) (J.clip t) from (h.smooth _ (J.clip_range t)).derivWithin le_rfl).comp t J.clip_smooth.contDiffAt
   exact ha.add ((contDiff_id.sub J.clip_smooth).div_const _)
 
 theorem extended_smooth : ContDiff ℝ ∞ (extendGraph J g) :=
@@ -49,7 +49,7 @@ theorem extended_deriv (t : ℝ) : HasDerivAt (extendGraph J g) (velocity J g t)
   (primitive_deriv h.velocity_smooth.continuous _).const_add _
 
 theorem extended_second (t : ℝ) : 0 < deriv (deriv (extendGraph J g)) t := by
-  have hd := ((show ContDiffAt ℝ ∞ (deriv g) (J.clip t) from (h.smooth _ (J.clip_range t)).deriv').differentiableAt (by simp)).hasDerivAt
+  have hd := ((show ContDiffAt ℝ ∞ (deriv g) (J.clip t) from (h.smooth _ (J.clip_range t)).derivWithin le_rfl).differentiableAt (by simp)).hasDerivAt
   have hs := J.clip_deriv t
   have hv : HasDerivAt (velocity J g)
       (deriv (deriv g) (J.clip t) * J.cut t + (1-J.cut t)/32) t :=

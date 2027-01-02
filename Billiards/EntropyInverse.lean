@@ -36,8 +36,9 @@ theorem Oval.injective (O : Oval E) : Set.InjOn O.collision O.phases := by
   obtain ⟨e, h⟩ := eq
   dsimp only at e h hp hr
   subst s
-  have hd := congrArg (fun v => bounce v (O.normal q)) h
-  dsimp only at hd
+  have hd : bounce (bounce (dir (q-p)) (O.normal q)) (O.normal q) =
+      bounce (bounce (dir (q-r)) (O.normal q)) (O.normal q) :=
+    congrArg (fun v => bounce v (O.normal q)) h
   have hunit : ‖O.normal q‖ = 1 := O.unit _ hpq.1.2
   rw [bounce_twice _ hunit, bounce_twice _ hunit] at hd
   have hrev : dir (p-q) = dir (r-q) := by rw [dir_flip p q, dir_flip r q, hd]

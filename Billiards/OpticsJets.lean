@@ -76,8 +76,10 @@ theorem first_two_bounds (hw : 0 < w) (hw' : w ≤ 1) (hx : |x| ≤ w/4)
   have ha := h 1
   have hc := h 2
   rw [iteratedDeriv_one, iteratedDeriv_one, pow_one] at ha
-  rw [show (2:ℕ) = 1+1 from rfl, iteratedDeriv_succ, iteratedDeriv_succ,
-    iteratedDeriv_one,iteratedDeriv_one] at hc
+  have ht (u : ℝ → ℝ) : iteratedDeriv 2 u = deriv (deriv u) := by
+    change iteratedDeriv (1+1) u = _
+    rw [iteratedDeriv_succ,iteratedDeriv_one]
+  rw [ht g,ht b] at hc
   refine ⟨hg,ha.trans ?_,hc.trans ?_⟩
   · rw [div_le_iff₀ (by positivity : 0 < w/2)]
     norm_num [Nat.factorial]

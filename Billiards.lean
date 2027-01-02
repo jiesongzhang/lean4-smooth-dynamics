@@ -5,6 +5,7 @@ public import Billiards.Branches
 public import Billiards.CapWall
 public import Billiards.Clamp
 public import Billiards.Clock
+public import Billiards.Compiler
 public import Billiards.Completion
 public import Billiards.Consequences
 public import Billiards.Contacts
@@ -12,6 +13,7 @@ public import Billiards.Convex
 public import Billiards.Cutoff
 public import Billiards.Cylinders
 public import Billiards.Digits
+public import Billiards.Directions
 public import Billiards.DiskPatches
 public import Billiards.Dyadic
 public import Billiards.Effective
@@ -36,10 +38,13 @@ public import Billiards.EntropyFlow
 public import Billiards.EntropyGraphs
 public import Billiards.EntropyGrowth
 public import Billiards.EntropyHeight
+public import Billiards.EntropyImpact
 public import Billiards.EntropyInvariance
 public import Billiards.EntropyInverse
 public import Billiards.EntropyMatching
 public import Billiards.EntropyMirrors
+public import Billiards.EntropyMotion
+public import Billiards.EntropyOmega
 public import Billiards.EntropyOptics
 public import Billiards.EntropyOrbit
 public import Billiards.EntropyOval
@@ -65,9 +70,11 @@ public import Billiards.EntropyWalk
 public import Billiards.ExtendWall
 public import Billiards.Extension
 public import Billiards.Field
+public import Billiards.Geometric
 public import Billiards.Gluing
 public import Billiards.Implicit
 public import Billiards.Intervals
+public import Billiards.Joined
 public import Billiards.Leibniz
 public import Billiards.Level
 public import Billiards.LineCurvature
@@ -97,6 +104,7 @@ public import Billiards.OpticsComplexRow
 public import Billiards.OpticsComplexSlope
 public import Billiards.OpticsCurvature
 public import Billiards.OpticsField
+public import Billiards.OpticsGevrey
 public import Billiards.OpticsHolomorphic
 public import Billiards.OpticsJets
 public import Billiards.OpticsLocal
@@ -106,6 +114,9 @@ public import Billiards.OpticsPath
 public import Billiards.OpticsPhysical
 public import Billiards.OpticsPicard
 public import Billiards.OpticsRational
+public import Billiards.OpticsRationalChain
+public import Billiards.OpticsRationalField
+public import Billiards.OpticsRationalSlope
 public import Billiards.OpticsReference
 public import Billiards.OpticsSides
 public import Billiards.OpticsStability
@@ -117,8 +128,10 @@ public import Billiards.OpticsZeroReference
 public import Billiards.Packing
 public import Billiards.Paired
 public import Billiards.Parameters
+public import Billiards.Parametrization
 public import Billiards.Perturbation
 public import Billiards.PhysicalTable
+public import Billiards.Radial
 public import Billiards.Realization
 public import Billiards.Restart
 public import Billiards.RestartCompiler
@@ -135,11 +148,15 @@ public import Billiards.RestartFlowConstant
 public import Billiards.RestartFlowEnergy
 public import Billiards.RestartFlowInstalled
 public import Billiards.RestartFlowLaw
+public import Billiards.RestartFlowMiddle
 public import Billiards.RestartFlowMotion
+public import Billiards.RestartFlowOmega
+public import Billiards.RestartFlowPole
 public import Billiards.RestartFlowPolygon
 public import Billiards.RestartFlowReturn
 public import Billiards.RestartFlowRun
 public import Billiards.RestartFlowStrip
+public import Billiards.RestartFlowVisits
 public import Billiards.RestartFlowWindow
 public import Billiards.RestartHistory
 public import Billiards.RestartInput
