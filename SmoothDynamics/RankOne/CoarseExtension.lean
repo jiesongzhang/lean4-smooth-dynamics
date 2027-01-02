@@ -31,7 +31,7 @@ variable {E W : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ W]
 
 /-- A left inverse smooth on one neighborhood simultaneously for all orders. -/
-private theorem local_retraction {f : E → W} {a : E}
+theorem local_retraction {f : E → W} {a : E}
     (hf : ∀ᶠ u in 𝓝 a, ContDiffAt ℝ ∞ f u)
     (hi : Injective (fderiv ℝ f a)) :
     ∃ K : W → E, (∀ᶠ y in 𝓝 (f a), ContDiffAt ℝ ∞ K y) ∧
@@ -73,7 +73,7 @@ variable {M H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {e : M → W}
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ W] in
-private theorem smooth_near_chart {f : M → W} (hf : ContMDiff I 𝓘(ℝ, W) ∞ f) (x : M) :
+theorem smooth_near_chart {f : M → W} (hf : ContMDiff I 𝓘(ℝ, W) ∞ f) (x : M) :
     ∀ᶠ z in 𝓝 (extChartAt I x x), ContDiffAt ℝ ∞ (f ∘ (extChartAt I x).symm) z := by
   have ho := (chartAt H x).isOpen_extend_target (I := I)
   filter_upwards [ho.mem_nhds ((extChartAt I x).map_source (mem_extChartAt_source x))]

@@ -8,18 +8,21 @@ module
 
 public import SmoothDynamics.RankOne.CoarseLocalCriterion
 public import SmoothDynamics.RankOne.CoarseOpposite
+public import SmoothDynamics.RankOne.CoarseOpenProduct
+public import SmoothDynamics.RankOne.CoarseDiskPair
+import SmoothDynamics.RankOne.DensePlaques
 import Mathlib.Tactic.Choose
 
 /-!
 # The two signs of one Anosov element
 
-Use the stable and unstable disks of one element. The only dimension
-test is on the sum of their parameter dimensions.
+The two parameter dimensions are determined by the local product.
+Only the stable and unstable disks of one starting element are needed.
 -/
 
 @[expose] public section
 
-open Bundle Manifold Function Multiplicative
+open Bundle Manifold Function Multiplicative Set Metric
 open scoped Bundle ContDiff Manifold
 
 namespace SmoothDynamics.RankOne.Coarse.Realization
@@ -55,7 +58,7 @@ theorem anosov_iff_of_opposite_disks (R : Realization I M k Λ U) (l : L ≃ₜ 
     (ha : IsAnosov I (R.α a)) {c : ∀ i, M → J i → J i} {r : Bool → ℝ}
     (S : ∀ i : Bool, SmoothLocalStable I e (R.α (if i then a else -a)).toHomeomorph
       (p i) (c i) (r i))
-    (hd : Module.finrank ℝ (∀ i, J i) = Module.finrank ℝ E) (b : Fin k → ℤ) :
+    (b : Fin k → ℤ) :
     IsAnosov I (R.α b) ↔ ModelHyperbolic (realAction R.A (ofAdd b)) := by
   let := ha.1
   let : ∀ i, ProperSpace (J i) := fun i ↦ FiniteDimensional.proper ℝ (J i)
@@ -80,6 +83,27 @@ theorem anosov_iff_of_opposite_disks (R : Realization I M k Λ U) (l : L ≃ₜ 
     have hh : StableAtlas (R.α (-a)).toEquiv (q false) := T false
     rw [hneg] at hh
     exact hh
+  have hd : Module.finrank ℝ (∀ i, J i) = Module.finrank ℝ E := by
+    let y := R.m (QuotientGroup.mk (1 : G))
+    refine opposite_dimension (J := J) (p := q) ha he hi (T true) hQ
+      (fun i ↦ (S i).smooth_extension (hq i))
+      (fun i z ↦ (S i).immersion_extension (hq i) he hi z 0)
+      (fun i ↦ (T i).zero) ?_ y (R.open_product ha (hf false) (T true) (T false) y)
+    let := FiniteDimensional.completeSpace ℝ W
+    have hs (x) : ContDiff ℝ ∞ (e ∘ q false x) :=
+      contMDiff_iff_contDiff.mp (he.comp ((S false).smooth_extension (hq false) x))
+    have hc := he.continuous.comp (T false).joint
+    apply continuous_iff_continuousAt.mpr
+    rintro ⟨x, z⟩
+    let R' := ‖z‖ + 1
+    choose C hC using fun k ↦ (isCompact_univ.prod (isCompact_closedBall (0 : J false) R'))
+      |>.exists_bound_of_continuousOn
+        ((S false).derivatives (hq false) he k).continuousOn
+    have hD : DensePlaques (fun x ↦ e ∘ q false x) univ (ball 0 R') C :=
+      DensePlaques.of_continuousAt dense_univ isOpen_ball (fun _ _ _ ↦ hc.continuousAt)
+        (fun z _ _ _ ↦ (hs z).contDiffAt)
+        (fun k _ z _ v hv ↦ hC k (z, v) ⟨mem_univ _, ball_subset_closedBall hv⟩)
+    exact hD.continuousAt_fderiv x (by rw [mem_ball, dist_zero_right]; exact lt_add_one _)
   intro x
   have ht : (fun i ↦ centerTangent I (q i x) ((T i).zero x)) =
       (fun i ↦ centerTangent I (p i x) ((S i).zero x)) :=

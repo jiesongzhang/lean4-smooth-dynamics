@@ -36,16 +36,15 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
     {J : Bool → Type u} [∀ i, NormedAddCommGroup (J i)] [∀ i, NormedSpace ℝ (J i)]
     [∀ i, FiniteDimensional ℝ (J i)] {p : ∀ i, M → J i → M}
 
-/-- No transversality hypothesis is needed for stable and unstable
-disks of the correct total dimension. -/
-theorem opposite_frame (ha : IsAnosov I g)
+/-- Opposite stable plaques give independent tangent columns. -/
+theorem opposite_injective (ha : IsAnosov I g)
     (he : ContMDiff I 𝓘(ℝ, W) ∞ e) (hi : ∀ x, Injective (mfderiv I 𝓘(ℝ, W) e x))
     (P : StableAtlas g.toEquiv (p true)) (Q : StableAtlas g.toEquiv.symm (p false))
     (hp : ∀ i x, ContMDiff 𝓘(ℝ, J i) I ∞ (p i x))
     (hj : ∀ i x, Injective (fderiv ℝ (e ∘ p i x) 0))
     (hz : ∀ i x, p i x 0 = x)
-    (hd : Module.finrank ℝ (∀ i, J i) = Module.finrank ℝ E) (x : M) :
-    Bijective (assembleFrame J (fun i ↦ centerTangent I (p i x) (hz i x))) := by
+    (x : M) :
+    Injective (assembleFrame J (fun i ↦ centerTangent I (p i x) (hz i x))) := by
   obtain ⟨S, U, hs⟩ := ha.2
   let B := fun i ↦ centerTangent I (p i x) (hz i x)
   let A := assembleFrame J B
@@ -77,6 +76,20 @@ theorem opposite_frame (ha : IsAnosov I g)
     cases i with
     | false => rw [← hU, hv, hU]
     | true => rw [← hS, hv, hS]
+  exact hin
+
+/-- No transversality hypothesis is needed for stable and unstable
+disks of the correct total dimension. -/
+theorem opposite_frame (ha : IsAnosov I g)
+    (he : ContMDiff I 𝓘(ℝ, W) ∞ e) (hi : ∀ x, Injective (mfderiv I 𝓘(ℝ, W) e x))
+    (P : StableAtlas g.toEquiv (p true)) (Q : StableAtlas g.toEquiv.symm (p false))
+    (hp : ∀ i x, ContMDiff 𝓘(ℝ, J i) I ∞ (p i x))
+    (hj : ∀ i x, Injective (fderiv ℝ (e ∘ p i x) 0))
+    (hz : ∀ i x, p i x 0 = x)
+    (hd : Module.finrank ℝ (∀ i, J i) = Module.finrank ℝ E) (x : M) :
+    Bijective (assembleFrame J (fun i ↦ centerTangent I (p i x) (hz i x))) := by
+  let A := assembleFrame J (fun i ↦ centerTangent I (p i x) (hz i x))
+  have hin := opposite_injective (J := J) (p := p) ha he hi P Q hp hj hz x
   have hdim : Module.finrank ℝ (∀ i, J i) = Module.finrank ℝ (TangentSpace I x) := hd
   exact ⟨hin, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank
     (f := A.toLinearMap) hdim).mp hin⟩
