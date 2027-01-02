@@ -32,10 +32,10 @@ theorem wall_pos (W : Wall) (A B : E → ℝ) (ha : ContDiff ℝ ∞ A) (hb : Co
 
 theorem field_positive : Positive (field f L R C) := by
   have hx : ContDiff ℝ ∞ (X f) := by
-    rw [show X f = ⇑(innerSL ℝ f.H) from funext fun p ↦ real_inner_comm p f.H]
+    rw [show X f = ⇑(innerSL ℝ f.H) from funext fun p ↦ real_inner_comm f.H p]
     exact (innerSL ℝ f.H).contDiff
   have hy : ContDiff ℝ ∞ (Y f) := by
-    rw [show Y f = ⇑(innerSL ℝ f.V) from funext fun p ↦ real_inner_comm p f.V]
+    rw [show Y f = ⇑(innerSL ℝ f.V) from funext fun p ↦ real_inner_comm f.V p]
     exact (innerSL ℝ f.V).contDiff
   have lx (p v : E) (t : ℝ) : X f (p+t • v) = X f p + t*X f v := by
     simp only [X,inner_add_left,real_inner_smul_left]

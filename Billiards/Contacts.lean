@@ -48,8 +48,8 @@ theorem circle_coordinates (full : Full f) (u : E) (hu : ‖u‖ = 1) :
   have h : ⟪X f u • f.H + Y f u • f.V,u⟫_ℝ = 1 := by
     rw [show X f u • f.H + Y f u • f.V = u from (full u).symm,
       real_inner_self_eq_norm_sq,hu,one_pow]
-  rw [inner_add_left,real_inner_smul_left,real_inner_smul_left,real_inner_comm f.H,
-    real_inner_comm f.V] at h
+  rw [inner_add_left,real_inner_smul_left,real_inner_smul_left,real_inner_comm u f.H,
+    real_inner_comm u f.V] at h
   simpa only [X,Y,pow_two] using h
 
 theorem circular_patch (hr : 0 < ρ) (hs : ρ ≤ 1/1024) {x y : ℝ}

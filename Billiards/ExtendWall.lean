@@ -34,7 +34,7 @@ theorem equal_at_zero {F g : ℝ → ℝ} {a : ℝ} (h₀ : F 0 = g 0)
   have hh : ∀ t ∈ Icc u v, HasDerivAt (F-g) 0 t := fun t ht ↦ h t ((abs_between ht).trans hx)
   by_cases he : x = 0
   · rwa [he]
-  have hu : u < v := lt_of_le_of_ne (min_le_max _ _) (by
+  have hu : u < v := lt_of_le_of_ne min_le_max (by
     unfold u v
     intro e
     exact he (le_antisymm ((le_max_right _ _).trans (e.ge.trans (min_le_left _ _)))

@@ -21,7 +21,6 @@ open Entropy Optics
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-omit [InnerProductSpace ℝ E] in
 theorem advance_bound {p q : E × E} {s a : ℝ} (hs : 0 ≤ s) (hp : dist p q ≤ a) :
     dist (advance p s) (advance q s) ≤ (1+s)*a := by
   rw [Prod.dist_eq, max_le_iff] at hp ⊢
@@ -44,7 +43,6 @@ theorem flight_lower {p q u v : E × E} {a d : ℝ}
   rw [dist_comm] at hx
   linarith [hq.1, dist_triangle u.1 p.1 v.1, dist_triangle p.1 q.1 v.1]
 
-omit [InnerProductSpace ℝ E] in
 theorem pole_parity (e : Axis E) (ρ : ℝ) {i j : ℕ} (h : i % 2 = j % 2) :
     pole e ρ (i%2) = pole e ρ j := by
   have he : (((i%2:ℕ):ℤ)-1)%2 = ((j:ℤ)-1)%2 := by omega

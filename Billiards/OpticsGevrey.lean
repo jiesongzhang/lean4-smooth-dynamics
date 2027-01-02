@@ -30,7 +30,7 @@ theorem optimize {c : ℝ} (hc : 0 < c) {p : ℕ} (hp : 1 ≤ p)
   have ht : 0 ≤ t := by unfold t; positivity
   have hfac : 0 < (j.factorial:ℝ) := by positivity
   have h₁ : t^j ≤ Real.exp t * (j.factorial:ℝ) :=
-    (div_le_iff₀ hfac).mp (Real.pow_div_factorial_le_exp ht j)
+    (div_le_iff₀ hfac).mp (Real.pow_div_factorial_le_exp t ht j)
   have h₂ : Real.exp t ≤ (Real.exp t)^p :=
     le_self_pow₀ (Real.one_le_exp_iff.mpr ht) (by omega)
   have h₃ : (u^j * Real.exp (-t))^p ≤ c⁻¹ ^ j * (j.factorial:ℝ) := by

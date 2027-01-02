@@ -24,8 +24,8 @@ theorem planar_of_full {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ
   intro u
   have h : ⟪⟪u,f.H⟫_ℝ • f.H + ⟪u,f.V⟫_ℝ • f.V,u⟫_ℝ = ‖u‖^2 := by
     rw [← full u,real_inner_self_eq_norm_sq]
-  rw [inner_add_left,real_inner_smul_left,real_inner_smul_left,real_inner_comm f.H,
-    real_inner_comm f.V] at h
+  rw [inner_add_left,real_inner_smul_left,real_inner_smul_left,real_inner_comm u f.H,
+    real_inner_comm u f.V] at h
   simpa only [pow_two] using h
 
 variable {A Q : Type} {blank : A} {δ : ℝ}

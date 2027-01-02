@@ -29,31 +29,26 @@ def Vertical (e : Axis E) (ρ : ℝ) : Set (E × E) :=
   {q | ∃ j : ℕ, j < 2 ∧ ∃ s ∈ Set.Ico (0:ℝ) (diameterTime ρ),
     q = advance (pole e ρ j) s}
 
-omit [InnerProductSpace ℝ E] in
 theorem pole_next (e : Axis E) (ρ : ℝ) (j : ℕ) :
     pole e ρ (j+1) = (-(pole e ρ j).1, -(pole e ρ j).2) := by
   unfold pole
   rw [show ((↑(j+1) : ℤ)-1) = ((j:ℤ)-1)+1 by omega, Axis.alt_next]
   simp [smul_neg]
 
-omit [InnerProductSpace ℝ E] in
 theorem pole_repeat (e : Axis E) (ρ : ℝ) (j : ℕ) :
     pole e ρ (j+1+1) = pole e ρ j := by
   rw [pole_next, pole_next]
   simp
 
-omit [InnerProductSpace ℝ E] in
 theorem pole_speed (e : Axis E) (ρ : ℝ) (j : ℕ) : ‖(pole e ρ j).2‖ = 1 := by
   simp only [pole, norm_neg, Axis.unit]
 
-omit [InnerProductSpace ℝ E] in
 theorem pole_displacement (e : Axis E) (ρ : ℝ) (j : ℕ) :
     (pole e ρ (j+1)).1 - (pole e ρ j).1 = diameterTime ρ • (pole e ρ j).2 := by
   rw [pole_next]
   simp only [pole, diameterTime, smul_neg, mul_smul, two_smul ℝ]
   abel
 
-omit [InnerProductSpace ℝ E] in
 theorem pole_distance (hr : 0 < ρ) (j : ℕ) :
     dist (pole e ρ j).1 (pole e ρ (j+1)).1 = diameterTime ρ := by
   have h : 0 < diameterTime ρ := by unfold diameterTime; positivity

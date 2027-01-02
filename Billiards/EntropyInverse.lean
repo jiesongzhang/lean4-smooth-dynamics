@@ -1,6 +1,7 @@
 module
 
 public import Billiards.EntropyChord
+public import Billiards.OpticsPath
 
 /-!
 # Reversibility of the collision dynamics

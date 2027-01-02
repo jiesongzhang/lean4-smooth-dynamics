@@ -84,9 +84,9 @@ theorem radius (f : Frame E) (h : Positive F) (h₀ : F 0 < 1)
   · intro t
     have hd : HasDerivAt (fun x : ℝ ↦ x • direction f t) (direction f t) (r t) := by
       simpa using (hasDerivAt_id' (r t)).smul_const (direction f t)
-    have ht := ((h.smooth.differentiable (by simp) (r t • direction f t)).hasFDerivAt
-      .comp_hasDerivAt (r t) hd).deriv
-    exact ht.trans_ne (radial_positive h h₀ (hp t) (he t)).ne'
+    have ht := ((h.smooth.differentiable (by simp) (r t • direction f t)).hasFDerivAt.comp_hasDerivAt (r t) hd).deriv
+    intro hn
+    exact (radial_positive h h₀ (hp t) (he t)).ne' (ht.symm.trans hn)
   · intro t
     have hh := he (t + 2*π)
     rw [periodic_direction f t] at hh

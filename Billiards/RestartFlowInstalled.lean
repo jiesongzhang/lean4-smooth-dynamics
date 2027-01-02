@@ -35,7 +35,7 @@ def beamPath (S : SideCurves f δ) (d : ℕ) (I J : Beam) (x : ℝ) : ℕ → E 
 theorem beamPath_eq (S : SideCurves f δ) (d : ℕ) {I J : Beam} {x : ℝ}
     (hx : I.point x ∈ Set.Ioo (-δ) δ) (hx' : J.point x ∈ Set.Ioo (-δ) δ) :
     beamPath S d I J x = positions S d (I.point x) (J.point x) hx hx' := by
-  rw [beamPath, dif_pos ⟨hx, hx'⟩]
+  rw [beamPath, dite_eq_left ⟨hx, hx'⟩]
 
 theorem point_gap (I : Beam) (x u : ℝ) :
     |I.point x - I.point u| = I.width * |x-u| := by

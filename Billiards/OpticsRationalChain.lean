@@ -40,7 +40,8 @@ theorem local_rows {S T : ℤ → Data} (n : ℕ) (r : ℚ) (k : ℕ) (i : ℤ)
   induction k generalizing i with
   | zero => rfl
   | succ k ih =>
-    rw [iterate,iterate,h i (by omega) (by omega),
+    simp only [iterate]
+    rw [h i (by omega) (by omega),
       ih i (fun j _ _ => h j (by omega) (by omega)),
       ih (i-1) (fun j _ _ => h j (by omega) (by omega)),
       ih (i+1) (fun j _ _ => h j (by omega) (by omega))]
