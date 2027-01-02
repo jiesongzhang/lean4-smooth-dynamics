@@ -22,7 +22,7 @@ run_cmd do
       unless [`propext, `Classical.choice, `Quot.sound].contains ax do
         throwError "Unexpected axiom {ax} in {decl} ({mod})"
     n := n + 1
-  let mut files := 0
+  let mut files : Nat := 0
   for mod in env.header.moduleNames do
     unless (`Billiards).isPrefixOf mod && mod != `Billiards do continue
     if byModule.contains mod then files := files + 1
