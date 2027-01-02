@@ -174,7 +174,7 @@ variable {ρ : ℝ} {d : ℕ} {x : ℤ → E}
 theorem start_site (d : ℕ) : A.segment B d 0 = A.start := by simp [segment]
 
 theorem finish_site (hd : d%2 = 1) : A.segment B d d = B.finish := by
-  simp [segment, show (d:ℤ) ≠ 0 by omega]
+  rw [segment, if_neg (show (d:ℤ) ≠ 0 by omega), if_pos rfl]
 
 theorem core_site {i : ℤ} (hi : 0 < i) (hj : i < (d:ℤ)) :
     A.segment B d i = (e.alt i).core := by

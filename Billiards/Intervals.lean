@@ -47,7 +47,7 @@ def send (y : ℝ) : ℝ := J.point ((y-I.left)/I.width)
   unfold send point
   have := I.pos
   field_simp
-  <;> ring
+  ring
 
 theorem point_injective : Function.Injective I.point := by
   intro x y h

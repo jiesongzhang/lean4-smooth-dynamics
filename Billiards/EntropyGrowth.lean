@@ -9,7 +9,7 @@ public import Mathlib
 namespace Billiards.Entropy
 
 open Dynamics
-open scoped Uniformity SetRel
+open scoped Uniformity SetRel Topology
 
 variable {X : Type*} [MetricSpace X] {T : X → X} {S : Set X}
   {ε : ℝ} {n b : ℕ}
@@ -40,14 +40,21 @@ theorem HasRecords.truncate (H : HasRecords T S ε n b) {k : ℕ} (hk : k ≤ n)
 
 /-- Approximate each point in the closure for the finite time under consideration. -/
 theorem HasRecords.on_closure (H : HasRecords T S ε n b)
-    (hT : Continuous T) (hε : 0 < ε) :
+    (hT : ContinuousOn T (closure S)) (inv : Set.MapsTo T S S) (hε : 0 < ε) :
     HasRecords T (closure S) (3 * ε) n b := by
   have approx : ∀ x : closure S, ∃ y : S, ∀ i < n,
       dist (T^[i] y.val) (T^[i] x.val) < ε := by
     intro x
-    obtain ⟨y, hy⟩ := mem_closure_iff_nhds'.mp x.property _
-      (ball_dynEntourage_mem_nhds hT (Metric.dist_mem_uniformity hε) n x.val)
-    exact ⟨y, mem_ball_dynEntourage.mp hy⟩
+    haveI : (𝓝[S] x.val).NeBot := mem_closure_iff_nhdsWithin_neBot.mp x.property
+    have nearby : ∀ᶠ y in 𝓝[S] x.val,
+        ∀ j : Fin n, dist (T^[j.val] y) (T^[j.val] x.val) < ε := by
+      apply Filter.eventually_all.mpr
+      intro j
+      have hc := (hT.iterate (inv.closure_of_continuousOn hT) j.val x.val x.property).mono
+        (show S ⊆ closure S from subset_closure)
+      exact hc.preimage_mem_nhdsWithin (Metric.ball_mem_nhds _ hε)
+    obtain ⟨y, ys, hy⟩ := (eventually_mem_nhdsWithin.and nearby).exists
+    exact ⟨⟨y, ys⟩, fun i hi => hy ⟨i, hi⟩⟩
   choose a ha using approx
   obtain ⟨tag, h⟩ := H
   refine ⟨fun x => tag (a x), ?_⟩
@@ -60,12 +67,13 @@ theorem HasRecords.on_closure (H : HasRecords T S ε n b)
   have h₄ := dist_triangle (T^[i] (a x).val) (T^[i] (a y).val) (T^[i] y.val)
   linarith
 
-theorem CubeBound.on_closure (H : CubeBound T S) (hT : Continuous T) :
+theorem CubeBound.on_closure (H : CubeBound T S)
+    (hT : ContinuousOn T (closure S)) (inv : Set.MapsTo T S S) :
     CubeBound T (closure S) := by
   intro ε hε
   obtain ⟨B, hB, records⟩ := H (ε / 3) (by positivity)
   refine ⟨B, hB, fun m hm => ?_⟩
-  have h := (records m hm).on_closure hT (by positivity)
+  have h := (records m hm).on_closure hT inv (by positivity)
   rwa [show 3 * (ε / 3) = ε by ring] at h
 
 /-- Separation at at least one time before n. -/

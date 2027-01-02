@@ -83,9 +83,11 @@ theorem Agree.forward {c d : Config Q A} {n : ℕ} (h : Agree c d n)
     rw [h.read hi,h.state]
   constructor
   · simp only [Table.step,hp]
-  · simp only [Table.step,hp,h.head]
+  · simp only [Table.step,hp]
+    rw [h.head]
   · intro i hlt
-    simp only [Table.step,hp,h.head,write,h.word i hlt]
+    simp only [Table.step,hp]
+    simp only [h.head,write,h.word i hlt]
 
 theorem Agree.backward {c d : Config Q A} {n : ℕ} (T : Table Q A)
     (h : Agree (T.step c) (T.step d) n) (hi : idx c.head < n) :

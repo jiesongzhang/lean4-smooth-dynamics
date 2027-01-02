@@ -89,5 +89,97 @@ theorem simulate (c : Config (Option Q) A) (h : Hist Q A) (m : ℤ)
       (by omega) (by omega)
     exact e₁.join (by simp) (e₂.join (by simp) (e₃.join (by simp) (e₄.join (by simp) e₅)))
 
+/-- No simulated instruction can introduce an extra visit to the sink.
+The converse direction uses induction on *physical* instruction count. -/
+theorem simulation_halts (c : Config (Option Q) A) (h : Hist Q A) (m : ℤ)
+    (g : Good h m) (gap : c.head + 2 ≤ m) :
+    (∃ n : ℕ, 0 < n ∧ (U.step^[n] c).state = none) ↔ T.halts (pack c h) := by
+  constructor
+  · rintro ⟨n, hn, hit⟩
+    induction n generalizing c h m with
+    | zero => omega
+    | succ n ih =>
+      obtain ⟨h', g', gap', a, ha, ea, _⟩ := I.simulate c h m g gap
+      by_cases sink : (U.step c).state = none
+      · exact ⟨a, ha, by rw [ea]; exact (pack_eq_none _ _).mpr sink⟩
+      · rw [Function.iterate_succ_apply] at hit
+        have hn' : 0 < n := by
+          cases n with
+          | zero => exact (sink hit).elim
+          | succ j => omega
+        obtain ⟨j, hj, hj'⟩ := ih (U.step c) h' (m + 1) g' gap' hn' hit
+        exact ⟨j + a, by omega, by rw [Function.iterate_add_apply, ea]; exact hj'⟩
+  · rintro ⟨n, hn, hit⟩
+    induction n using Nat.strong_induction_on generalizing c h m with
+    | ind n ih =>
+      obtain ⟨h', g', gap', a, ha, ea, ia⟩ := I.simulate c h m g gap
+      rcases lt_trichotomy n a with lt | eq | gt
+      · exact (ia n hn lt hit).elim
+      · rw [eq, ea] at hit
+        exact ⟨1, by decide, (pack_eq_none _ _).mp hit⟩
+      · rw [show n = (n - a) + a by omega, Function.iterate_add_apply, ea] at hit
+        obtain ⟨j, hj, ej⟩ :=
+          ih (n - a) (by omega) (U.step c) h' (m + 1) g' gap' (by omega) hit
+        exact ⟨j + 1, by omega, by rwa [Function.iterate_succ_apply]⟩
+
 end Implements
+
+def initial (w : Work A) : Config (Option Q) A := ⟨w, none, 0⟩
+
+def emptyLog (i : ℤ) : Log Q A := if i = 2 then none else some none
+
+theorem good_empty : Good (emptyLog (Q := Q) (A := A)) 2 := by
+  constructor
+  · simp [emptyLog]
+  · intro i hi
+    exact ⟨none, by simp [emptyLog, hi]⟩
+  · intro i hi
+    simp [emptyLog, hi.ne']
+
+/-- The initial tape has two additional tracks, both blank except at
+cell 2 on the history track. This map uses no future computation. -/
+def seed (w : Work A) : Point Q A := pack (initial w) emptyLog
+
+def starts (w : Work A) : Config (Phase (Control Q A)) (Glyph Q A) :=
+  Table.enter (seed w)
+
+def halts (U : RawTable (Option Q) A) (w : Work A) : Prop :=
+  ∃ n : ℕ, 0 < n ∧ (U.step^[n] (initial w)).state = none
+
+theorem finite_starts (w : Work A) (blank : A)
+    (hw : (initial (Q := Q) w).finiteTape blank) :
+    (starts (Q := Q) w).finiteTape (blank, some none, false) := by
+  obtain ⟨N, hN⟩ := hw
+  refine ⟨N + 2, ?_⟩
+  intro i hi
+  have hi' : i ≠ 2 := by omega
+  have e : w i = blank := hN i (by omega)
+  change (w i, emptyLog i, false) = (blank, some none, false)
+  simp [e, emptyLog, hi']
+
+theorem Implements.halts_iff (I : Implements U T) (w : Work A) :
+    halts U w ↔ T.halts (seed w) :=
+  I.simulation_halts (initial w) emptyLog 2 good_empty (by simp [initial])
+
+theorem Implements.reaches_mark (I : Implements U T) (w : Work A) :
+    halts U w ↔ ∃ n : ℕ, (T.restart.step^[n] (starts w)).state = Phase.mark :=
+  (I.halts_iff w).trans (T.halts_iff_mark _)
+
+theorem Implements.periodic (I : Implements U T) (w : Work A) :
+    halts U w ↔ ∃ n : ℕ, 0 < n ∧ T.restart.step^[n] (starts w) = starts w :=
+  (I.halts_iff w).trans (T.halts_iff_periodic _ rfl)
+
+theorem Implements.escapes [Fintype Q] [Fintype A] (I : Implements U T) (w : Work A) :
+    ¬ halts U w ↔ ∀ N k : ℕ, ∃ n : ℕ, k ≤ n ∧ N < (T.restart.step^[n] (starts w)).head.natAbs :=
+  (not_congr (I.periodic w)).trans (T.restart.escape_iff_nonperiodic _).symm
+
+/-- The same total one-tape machine and the same inputs give the two
+decision problems. No injectivity assumption on U is required. -/
+theorem reversible_simulator [Fintype Q] [Fintype A] (U : RawTable (Option Q) A) :
+    ∃ T : Table (Phase (Control Q A)) (Glyph Q A), ∀ w : Work A,
+      (halts U w ↔ ∃ n : ℕ, (T.step^[n] (starts w)).state = Phase.mark) ∧
+      (halts U w ↔ ∃ n : ℕ, 0 < n ∧ T.step^[n] (starts w) = starts w) := by
+  obtain ⟨T, I⟩ := exists_completion U
+  exact ⟨T.restart, fun w => ⟨I.reaches_mark w, I.periodic w⟩⟩
+
 end Billiards.Restart.History

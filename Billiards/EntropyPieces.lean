@@ -85,6 +85,7 @@ theorem Middle.piece {z : Fin 2 → X} {δ : ℝ} {L : ℕ} (h : Middle B z δ L
 def FineOnBlocks (B : Config Q A → List X) {r : ℕ} (color : X → Fin r) (ε : ℝ) : Prop :=
   ∀ (c d : Config Q A) (x y : X), x ∈ B c → y ∈ B d → color x = color y → dist x y < ε
 
+omit [MetricSpace X] in
 private theorem read_color {u v : List X} {r i : ℕ} {color : X → Fin r}
     (hu : i < u.length) (hv : i < v.length)
     (h : u[i]?.map color = v[i]?.map color) : color u[i] = color v[i] := by
@@ -118,7 +119,6 @@ theorem pieceRecord_related {n L r : ℕ} {ε : ℝ} {z : Fin 2 → X} {color : 
     have hp' : (p.word B).length - 1 - j.val = i := by dsimp [j]; omega
     have hq' : (q.word B).length - 1 - j.val = i := by dsimp [j]; omega
     have hc := congrFun hend j
-    dsimp only at hc
     rw [hp', hq'] at hc
     exact read_color hi hj hc
 
@@ -144,8 +144,8 @@ theorem colors_of_compact {K : Set X} (compact : IsCompact K)
   have yK := inside d y hy
   have h : g x = g y := (Fintype.equivFin (Option ↥s)).injective he
   have heq : f ⟨x, xK⟩ = f ⟨y, yK⟩ := by simpa [g, xK, yK] using h
-  have a : dist x (f ⟨x, xK⟩).val < ε / 2 := hf _
-  have b : dist y (f ⟨y, yK⟩).val < ε / 2 := hf _
+  have a : dist x (f ⟨x, xK⟩).val < ε / 2 := hf ⟨x, xK⟩
+  have b : dist y (f ⟨y, yK⟩).val < ε / 2 := hf ⟨y, yK⟩
   rw [heq] at a
   rw [dist_comm] at b
   exact (dist_triangle _ (f ⟨y, yK⟩).val _).trans_lt (by linarith)
